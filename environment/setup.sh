@@ -16,17 +16,20 @@
 
 set -e
 
-if ! command -v uv >/dev/null 2>&1; then
-  python -m pip install uv
-fi
-
-python -m uv pip install --system \
-  numpy \
-  torch \
-  torchvision \
-  scipy \
-  tqdm \
-  timm \
-  einops \
-  matplotlib \
+packages=(
+  numpy
+  torch
+  torchvision
+  scipy
+  tqdm
+  timm
+  einops
+  matplotlib
   opencv-python-headless
+)
+
+if command -v uv >/dev/null 2>&1; then
+  uv pip install --system "${packages[@]}"
+else
+  python3 -m pip install "${packages[@]}"
+fi

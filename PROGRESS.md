@@ -22,6 +22,7 @@ No compute-node results yet. The next submitted job will train the compact WAFT 
 - Full paper-scale training uses very large datasets and long schedules, so the first reproduction run is scaled down to a deterministic procedural optical-flow benchmark.
 - The login-node Python environment does not currently include NumPy, so only syntax checks could be run locally; package installation is handled by `environment/setup.sh` for the compute container.
 - Audit fix on 2026-05-31: the synthetic pair generator now uses the same flow direction convention as WAFT-style backward feature warping, and the no-warp ablation uses the same initialization seed as the WAFT run.
+- Environment fix on 2026-05-31: setup failed because `python -m uv` was unavailable. `environment/setup.sh` now uses the `uv` executable when present and falls back to `python3 -m pip`.
 
 ## Deviations from Paper
 

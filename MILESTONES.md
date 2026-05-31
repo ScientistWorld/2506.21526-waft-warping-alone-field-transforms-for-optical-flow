@@ -15,4 +15,8 @@
 - Fixed the no-warp ablation to use the same initialization seed as the WAFT run.
 - Confirmed `python validate.py --reference-only` passes; no compute-node scores are available yet.
 
+### [2026-05-31 19:25] - none
+- Fixed environment setup after the scheduler reported `/usr/bin/python: No module named uv`.
+- Updated setup to call `uv` as an executable when available and otherwise use `python3 -m pip`.
+
 ## Stop Justification

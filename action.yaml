@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Smoke-test compact WAFT reproduction: generate procedural optical-flow data, train WAFT and no-warp ablation briefly, evaluate saved predictions, and run validate.py --compare."
+notes: "Retry after setup fix: install packages with uv executable or pip fallback, then run compact WAFT/no-warp reproduction and evaluate saved predictions."
