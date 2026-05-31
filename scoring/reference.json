@@ -5,17 +5,69 @@
       "weight": 0.4,
       "primary_metric": "epe",
       "metrics": {
-        "epe": {"higher_is_better": false, "coefficient": 1.0, "description": "Mean endpoint error over all pixels in the slice."},
-        "px1_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of pixels whose endpoint error is below one pixel."},
-        "fl_all": {"higher_is_better": false, "coefficient": 0.4, "description": "KITTI-style percentage of outlier pixels using absolute and relative endpoint-error thresholds."},
-        "epe_p90": {"higher_is_better": false, "coefficient": 0.45, "description": "Ninetieth-percentile endpoint error, included to expose methods that improve the mean while leaving a bad tail."},
-        "small_motion_epe": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean endpoint error on pixels at or below the slice median ground-truth motion magnitude."},
-        "large_motion_epe": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean endpoint error on pixels above the slice median ground-truth motion magnitude."},
-        "endpoint_bias": {"higher_is_better": false, "coefficient": 0.2, "description": "Magnitude of the signed average flow residual, included to catch systematic directional drift."}
+        "epe": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Mean endpoint error over all pixels in the slice."
+        },
+        "px1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Fraction of pixels whose endpoint error is below one pixel."
+        },
+        "fl_all": {
+          "higher_is_better": false,
+          "coefficient": 0.4,
+          "description": "KITTI-style percentage of outlier pixels using absolute and relative endpoint-error thresholds."
+        },
+        "epe_p90": {
+          "higher_is_better": false,
+          "coefficient": 0.45,
+          "description": "Ninetieth-percentile endpoint error, included to expose methods that improve the mean while leaving a bad tail."
+        },
+        "small_motion_epe": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Mean endpoint error on pixels at or below the slice median ground-truth motion magnitude."
+        },
+        "large_motion_epe": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Mean endpoint error on pixels above the slice median ground-truth motion magnitude."
+        },
+        "endpoint_bias": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Magnitude of the signed average flow residual, included to catch systematic directional drift."
+        },
+        "param_count_m": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Number of trainable parameters in millions, read from method artifacts. This constrains the efficiency side of the WAFT claim."
+        },
+        "train_steps_k": {
+          "higher_is_better": false,
+          "coefficient": -0.15,
+          "description": "Training optimization steps in thousands, read from method metadata. This discourages resource-only improvements."
+        }
       },
       "results": {
-        "zero_flow": {"type": "baseline", "epe": 3.3, "px1_accuracy": 0.05, "fl_all": 80.0},
-        "waft_mini": {"type": "proposed", "epe": 0.5, "px1_accuracy": 0.90, "fl_all": 1.0}
+        "zero_flow": {
+          "type": "baseline",
+          "epe": 3.3,
+          "px1_accuracy": 0.05,
+          "fl_all": 80.0,
+          "param_count_m": 0.0,
+          "train_steps_k": 0.0
+        },
+        "waft_mini": {
+          "type": "proposed",
+          "epe": 0.5,
+          "px1_accuracy": 0.9,
+          "fl_all": 1.0,
+          "param_count_m": 0.45,
+          "train_steps_k": 1.2
+        }
       }
     },
     "warping_ablation": {
@@ -23,17 +75,69 @@
       "weight": 0.25,
       "primary_metric": "epe",
       "metrics": {
-        "epe": {"higher_is_better": false, "coefficient": 1.0, "description": "Mean endpoint error over all pixels in the slice."},
-        "px1_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of pixels whose endpoint error is below one pixel."},
-        "fl_all": {"higher_is_better": false, "coefficient": 0.4, "description": "KITTI-style percentage of outlier pixels using absolute and relative endpoint-error thresholds."},
-        "epe_p90": {"higher_is_better": false, "coefficient": 0.45, "description": "Ninetieth-percentile endpoint error, included to expose methods that improve the mean while leaving a bad tail."},
-        "small_motion_epe": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean endpoint error on pixels at or below the slice median ground-truth motion magnitude."},
-        "large_motion_epe": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean endpoint error on pixels above the slice median ground-truth motion magnitude."},
-        "endpoint_bias": {"higher_is_better": false, "coefficient": 0.2, "description": "Magnitude of the signed average flow residual, included to catch systematic directional drift."}
+        "epe": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Mean endpoint error over all pixels in the slice."
+        },
+        "px1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Fraction of pixels whose endpoint error is below one pixel."
+        },
+        "fl_all": {
+          "higher_is_better": false,
+          "coefficient": 0.4,
+          "description": "KITTI-style percentage of outlier pixels using absolute and relative endpoint-error thresholds."
+        },
+        "epe_p90": {
+          "higher_is_better": false,
+          "coefficient": 0.45,
+          "description": "Ninetieth-percentile endpoint error, included to expose methods that improve the mean while leaving a bad tail."
+        },
+        "small_motion_epe": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Mean endpoint error on pixels at or below the slice median ground-truth motion magnitude."
+        },
+        "large_motion_epe": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Mean endpoint error on pixels above the slice median ground-truth motion magnitude."
+        },
+        "endpoint_bias": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Magnitude of the signed average flow residual, included to catch systematic directional drift."
+        },
+        "param_count_m": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Number of trainable parameters in millions, read from method artifacts. This constrains the efficiency side of the WAFT claim."
+        },
+        "train_steps_k": {
+          "higher_is_better": false,
+          "coefficient": -0.15,
+          "description": "Training optimization steps in thousands, read from method metadata. This discourages resource-only improvements."
+        }
       },
       "results": {
-        "no_warp_ablation": {"type": "baseline", "epe": 0.7, "px1_accuracy": 0.80, "fl_all": 1.0},
-        "waft_mini": {"type": "proposed", "epe": 0.5, "px1_accuracy": 0.90, "fl_all": 1.0}
+        "no_warp_ablation": {
+          "type": "baseline",
+          "epe": 0.7,
+          "px1_accuracy": 0.8,
+          "fl_all": 1.0,
+          "param_count_m": 0.45,
+          "train_steps_k": 1.2
+        },
+        "waft_mini": {
+          "type": "proposed",
+          "epe": 0.5,
+          "px1_accuracy": 0.9,
+          "fl_all": 1.0,
+          "param_count_m": 0.45,
+          "train_steps_k": 1.2
+        }
       }
     },
     "synthetic_hard_zero_shot": {
@@ -41,17 +145,69 @@
       "weight": 0.2,
       "primary_metric": "epe",
       "metrics": {
-        "epe": {"higher_is_better": false, "coefficient": 1.0, "description": "Mean endpoint error over all pixels in the slice."},
-        "px1_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of pixels whose endpoint error is below one pixel."},
-        "fl_all": {"higher_is_better": false, "coefficient": 0.4, "description": "KITTI-style percentage of outlier pixels using absolute and relative endpoint-error thresholds."},
-        "epe_p90": {"higher_is_better": false, "coefficient": 0.45, "description": "Ninetieth-percentile endpoint error, included to expose methods that improve the mean while leaving a bad tail."},
-        "small_motion_epe": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean endpoint error on pixels at or below the slice median ground-truth motion magnitude."},
-        "large_motion_epe": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean endpoint error on pixels above the slice median ground-truth motion magnitude."},
-        "endpoint_bias": {"higher_is_better": false, "coefficient": 0.2, "description": "Magnitude of the signed average flow residual, included to catch systematic directional drift."}
+        "epe": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Mean endpoint error over all pixels in the slice."
+        },
+        "px1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Fraction of pixels whose endpoint error is below one pixel."
+        },
+        "fl_all": {
+          "higher_is_better": false,
+          "coefficient": 0.4,
+          "description": "KITTI-style percentage of outlier pixels using absolute and relative endpoint-error thresholds."
+        },
+        "epe_p90": {
+          "higher_is_better": false,
+          "coefficient": 0.45,
+          "description": "Ninetieth-percentile endpoint error, included to expose methods that improve the mean while leaving a bad tail."
+        },
+        "small_motion_epe": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Mean endpoint error on pixels at or below the slice median ground-truth motion magnitude."
+        },
+        "large_motion_epe": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Mean endpoint error on pixels above the slice median ground-truth motion magnitude."
+        },
+        "endpoint_bias": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Magnitude of the signed average flow residual, included to catch systematic directional drift."
+        },
+        "param_count_m": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Number of trainable parameters in millions, read from method artifacts. This constrains the efficiency side of the WAFT claim."
+        },
+        "train_steps_k": {
+          "higher_is_better": false,
+          "coefficient": -0.15,
+          "description": "Training optimization steps in thousands, read from method metadata. This discourages resource-only improvements."
+        }
       },
       "results": {
-        "zero_flow": {"type": "baseline", "epe": 5.0, "px1_accuracy": 0.03, "fl_all": 85.0},
-        "waft_mini": {"type": "proposed", "epe": 0.6, "px1_accuracy": 0.85, "fl_all": 1.0}
+        "zero_flow": {
+          "type": "baseline",
+          "epe": 5.0,
+          "px1_accuracy": 0.03,
+          "fl_all": 85.0,
+          "param_count_m": 0.0,
+          "train_steps_k": 0.0
+        },
+        "waft_mini": {
+          "type": "proposed",
+          "epe": 0.6,
+          "px1_accuracy": 0.85,
+          "fl_all": 1.0,
+          "param_count_m": 0.45,
+          "train_steps_k": 1.5
+        }
       }
     },
     "synthetic_hard_warping_ablation": {
@@ -59,60 +215,252 @@
       "weight": 0.15,
       "primary_metric": "epe",
       "metrics": {
-        "epe": {"higher_is_better": false, "coefficient": 1.0, "description": "Mean endpoint error over all pixels in the slice."},
-        "px1_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of pixels whose endpoint error is below one pixel."},
-        "fl_all": {"higher_is_better": false, "coefficient": 0.4, "description": "KITTI-style percentage of outlier pixels using absolute and relative endpoint-error thresholds."},
-        "epe_p90": {"higher_is_better": false, "coefficient": 0.45, "description": "Ninetieth-percentile endpoint error, included to expose methods that improve the mean while leaving a bad tail."},
-        "small_motion_epe": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean endpoint error on pixels at or below the slice median ground-truth motion magnitude."},
-        "large_motion_epe": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean endpoint error on pixels above the slice median ground-truth motion magnitude."},
-        "endpoint_bias": {"higher_is_better": false, "coefficient": 0.2, "description": "Magnitude of the signed average flow residual, included to catch systematic directional drift."}
+        "epe": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Mean endpoint error over all pixels in the slice."
+        },
+        "px1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Fraction of pixels whose endpoint error is below one pixel."
+        },
+        "fl_all": {
+          "higher_is_better": false,
+          "coefficient": 0.4,
+          "description": "KITTI-style percentage of outlier pixels using absolute and relative endpoint-error thresholds."
+        },
+        "epe_p90": {
+          "higher_is_better": false,
+          "coefficient": 0.45,
+          "description": "Ninetieth-percentile endpoint error, included to expose methods that improve the mean while leaving a bad tail."
+        },
+        "small_motion_epe": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Mean endpoint error on pixels at or below the slice median ground-truth motion magnitude."
+        },
+        "large_motion_epe": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Mean endpoint error on pixels above the slice median ground-truth motion magnitude."
+        },
+        "endpoint_bias": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Magnitude of the signed average flow residual, included to catch systematic directional drift."
+        },
+        "param_count_m": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Number of trainable parameters in millions, read from method artifacts. This constrains the efficiency side of the WAFT claim."
+        },
+        "train_steps_k": {
+          "higher_is_better": false,
+          "coefficient": -0.15,
+          "description": "Training optimization steps in thousands, read from method metadata. This discourages resource-only improvements."
+        }
       },
       "results": {
-        "no_warp_ablation": {"type": "baseline", "epe": 1.1, "px1_accuracy": 0.55, "fl_all": 3.0},
-        "waft_mini": {"type": "proposed", "epe": 0.6, "px1_accuracy": 0.85, "fl_all": 1.0}
+        "no_warp_ablation": {
+          "type": "baseline",
+          "epe": 1.1,
+          "px1_accuracy": 0.55,
+          "fl_all": 3.0,
+          "param_count_m": 0.45,
+          "train_steps_k": 1.5
+        },
+        "waft_mini": {
+          "type": "proposed",
+          "epe": 0.6,
+          "px1_accuracy": 0.85,
+          "fl_all": 1.0,
+          "param_count_m": 0.45,
+          "train_steps_k": 1.5
+        }
       }
     }
   },
   "_paper_reported_results": {
     "note": "The scored experiments above are calibrated targets for the compute-limited procedural replacement benchmark so validate.py can compare like with like. The paper-reported values below are transcribed from the WAFT paper and document the original scale.",
     "spring_public_table3": {
-      "metrics": ["one_px", "epe", "fl", "wauc"],
+      "metrics": [
+        "one_px",
+        "epe",
+        "fl",
+        "wauc"
+      ],
       "results": {
-        "FlowNet2": {"type": "baseline", "one_px": 6.710, "epe": 1.040, "fl": 2.823, "wauc": 90.907},
-        "SEA-RAFT_M": {"type": "baseline", "one_px": 3.686, "epe": 0.363, "fl": 1.347, "wauc": 94.534},
-        "DPFlow": {"type": "baseline", "one_px": 3.442, "epe": 0.340, "fl": 1.311, "wauc": 94.980},
-        "WAFT_DAv2_a1_540p": {"type": "proposed", "one_px": 3.418, "epe": 0.340, "fl": 1.280, "wauc": 94.663},
-        "WAFT_DAv2_a1_1080p": {"type": "proposed", "one_px": 3.347, "epe": 0.337, "fl": 1.222, "wauc": 95.189},
-        "WAFT_Twins_a2": {"type": "proposed", "one_px": 3.268, "epe": 0.331, "fl": 1.282, "wauc": 94.786},
-        "WAFT_DAv2_a2": {"type": "proposed", "one_px": 3.298, "epe": 0.304, "fl": 1.197, "wauc": 94.990},
-        "WAFT_DINOv3_a2": {"type": "proposed", "one_px": 3.182, "epe": 0.325, "fl": 1.246, "wauc": 95.051}
+        "FlowNet2": {
+          "type": "baseline",
+          "one_px": 6.71,
+          "epe": 1.04,
+          "fl": 2.823,
+          "wauc": 90.907
+        },
+        "SEA-RAFT_M": {
+          "type": "baseline",
+          "one_px": 3.686,
+          "epe": 0.363,
+          "fl": 1.347,
+          "wauc": 94.534
+        },
+        "DPFlow": {
+          "type": "baseline",
+          "one_px": 3.442,
+          "epe": 0.34,
+          "fl": 1.311,
+          "wauc": 94.98
+        },
+        "WAFT_DAv2_a1_540p": {
+          "type": "proposed",
+          "one_px": 3.418,
+          "epe": 0.34,
+          "fl": 1.28,
+          "wauc": 94.663
+        },
+        "WAFT_DAv2_a1_1080p": {
+          "type": "proposed",
+          "one_px": 3.347,
+          "epe": 0.337,
+          "fl": 1.222,
+          "wauc": 95.189
+        },
+        "WAFT_Twins_a2": {
+          "type": "proposed",
+          "one_px": 3.268,
+          "epe": 0.331,
+          "fl": 1.282,
+          "wauc": 94.786
+        },
+        "WAFT_DAv2_a2": {
+          "type": "proposed",
+          "one_px": 3.298,
+          "epe": 0.304,
+          "fl": 1.197,
+          "wauc": 94.99
+        },
+        "WAFT_DINOv3_a2": {
+          "type": "proposed",
+          "one_px": 3.182,
+          "epe": 0.325,
+          "fl": 1.246,
+          "wauc": 95.051
+        }
       }
     },
     "zero_shot_table4": {
-      "metrics": ["sintel_clean", "sintel_final", "kitti_fl_epe", "kitti_fl_all"],
+      "metrics": [
+        "sintel_clean",
+        "sintel_final",
+        "kitti_fl_epe",
+        "kitti_fl_all"
+      ],
       "results": {
-        "DPFlow": {"type": "baseline", "sintel_clean": 1.02, "sintel_final": 2.26, "kitti_fl_epe": 3.37, "kitti_fl_all": 11.1},
-        "WAFT_DAv2_a1": {"type": "proposed", "sintel_clean": 1.00, "sintel_final": 2.15, "kitti_fl_epe": 3.10, "kitti_fl_all": 10.3},
-        "WAFT_Twins_a2": {"type": "proposed", "sintel_clean": 1.02, "sintel_final": 2.46, "kitti_fl_epe": 2.98, "kitti_fl_all": 9.9},
-        "WAFT_DAv2_a2": {"type": "proposed", "sintel_clean": 1.01, "sintel_final": 2.49, "kitti_fl_epe": 3.28, "kitti_fl_all": 10.9}
+        "DPFlow": {
+          "type": "baseline",
+          "sintel_clean": 1.02,
+          "sintel_final": 2.26,
+          "kitti_fl_epe": 3.37,
+          "kitti_fl_all": 11.1
+        },
+        "WAFT_DAv2_a1": {
+          "type": "proposed",
+          "sintel_clean": 1.0,
+          "sintel_final": 2.15,
+          "kitti_fl_epe": 3.1,
+          "kitti_fl_all": 10.3
+        },
+        "WAFT_Twins_a2": {
+          "type": "proposed",
+          "sintel_clean": 1.02,
+          "sintel_final": 2.46,
+          "kitti_fl_epe": 2.98,
+          "kitti_fl_all": 9.9
+        },
+        "WAFT_DAv2_a2": {
+          "type": "proposed",
+          "sintel_clean": 1.01,
+          "sintel_final": 2.49,
+          "kitti_fl_epe": 3.28,
+          "kitti_fl_all": 10.9
+        }
       }
     },
     "ablation_table5": {
-      "metrics": ["sintel_clean", "sintel_final", "spring_epe", "spring_one_px", "macs_g"],
+      "metrics": [
+        "sintel_clean",
+        "sintel_final",
+        "spring_epe",
+        "spring_one_px",
+        "macs_g"
+      ],
       "results": {
-        "WAFT_DAv2_a1": {"type": "proposed", "sintel_clean": 1.18, "sintel_final": 2.33, "spring_epe": 0.27, "spring_one_px": 1.43, "macs_g": 858},
-        "refine_without_warp": {"type": "baseline", "sintel_clean": 2.04, "sintel_final": 3.42, "spring_epe": 0.58, "spring_one_px": 9.44, "macs_g": 858},
-        "one_eighth_res_warp": {"type": "baseline", "sintel_clean": 1.15, "sintel_final": 2.31, "spring_epe": 0.32, "spring_one_px": 1.82, "macs_g": 859},
-        "one_eighth_res_corr": {"type": "baseline", "sintel_clean": 1.10, "sintel_final": 2.45, "spring_epe": 0.33, "spring_one_px": 1.74, "macs_g": 883}
+        "WAFT_DAv2_a1": {
+          "type": "proposed",
+          "sintel_clean": 1.18,
+          "sintel_final": 2.33,
+          "spring_epe": 0.27,
+          "spring_one_px": 1.43,
+          "macs_g": 858
+        },
+        "refine_without_warp": {
+          "type": "baseline",
+          "sintel_clean": 2.04,
+          "sintel_final": 3.42,
+          "spring_epe": 0.58,
+          "spring_one_px": 9.44,
+          "macs_g": 858
+        },
+        "one_eighth_res_warp": {
+          "type": "baseline",
+          "sintel_clean": 1.15,
+          "sintel_final": 2.31,
+          "spring_epe": 0.32,
+          "spring_one_px": 1.82,
+          "macs_g": 859
+        },
+        "one_eighth_res_corr": {
+          "type": "baseline",
+          "sintel_clean": 1.1,
+          "sintel_final": 2.45,
+          "spring_epe": 0.33,
+          "spring_one_px": 1.74,
+          "macs_g": 883
+        }
       }
     },
     "training_memory_table1": {
-      "metrics": ["memory_gib_1_8", "memory_gib_1_4", "memory_gib_1_2"],
+      "metrics": [
+        "memory_gib_1_8",
+        "memory_gib_1_4",
+        "memory_gib_1_2"
+      ],
       "results": {
-        "SEA-RAFT": {"type": "baseline", "memory_gib_1_8": 14.1, "memory_gib_1_4": 25.8, "memory_gib_1_2": null},
-        "Flowformer": {"type": "baseline", "memory_gib_1_8": 26.1, "memory_gib_1_4": null, "memory_gib_1_2": null},
-        "CCMR_plus": {"type": "baseline", "memory_gib_1_8": 36.0, "memory_gib_1_4": null, "memory_gib_1_2": null},
-        "WAFT_Twins_a2": {"type": "proposed", "memory_gib_1_8": 7.0, "memory_gib_1_4": 7.6, "memory_gib_1_2": 9.2}
+        "SEA-RAFT": {
+          "type": "baseline",
+          "memory_gib_1_8": 14.1,
+          "memory_gib_1_4": 25.8,
+          "memory_gib_1_2": null
+        },
+        "Flowformer": {
+          "type": "baseline",
+          "memory_gib_1_8": 26.1,
+          "memory_gib_1_4": null,
+          "memory_gib_1_2": null
+        },
+        "CCMR_plus": {
+          "type": "baseline",
+          "memory_gib_1_8": 36.0,
+          "memory_gib_1_4": null,
+          "memory_gib_1_2": null
+        },
+        "WAFT_Twins_a2": {
+          "type": "proposed",
+          "memory_gib_1_8": 7.0,
+          "memory_gib_1_4": 7.6,
+          "memory_gib_1_2": 9.2
+        }
       }
     }
   }

@@ -57,13 +57,13 @@ Delete this comment block and fill in your actual experiments below.
 <!-- This is high-level only. Explain WHAT the experiment is trying to show, NOT HOW the method works. -->
 
 ## synthetic_zero_shot
-Tests whether the reproduced system solves the central dense correspondence task on held-out procedurally generated image pairs. The experiment measures overall optical-flow quality against a trivial reference method under fixed data and preprocessing.
+Tests whether the reproduced system solves the central dense correspondence task on held-out procedurally generated image pairs. The experiment measures overall optical-flow quality against a trivial reference method under fixed data, preprocessing, model-size, and training-budget accounting.
 
 ## warping_ablation
-Tests whether the main claimed source of improvement matters under the same training budget and model capacity. The experiment compares the full reproduced system to an ablated system that keeps the surrounding training and evaluation setup fixed.
+Tests whether the main claimed source of improvement matters under the same training budget and model capacity. The experiment compares the full reproduced system to an ablated system that keeps the surrounding training, evaluation setup, and resource accounting fixed.
 
 ## synthetic_hard_zero_shot
-Repeats the held-out dense-flow benchmark with larger procedural displacements. This tests whether the result is more than a narrow fit to the easiest scaled setting.
+Repeats the held-out dense-flow benchmark with larger procedural displacements. This tests whether the result is more than a narrow fit to the easiest scaled setting while keeping resource accounting visible.
 
 ## synthetic_hard_warping_ablation
-Repeats the same-capacity ablation comparison on the larger-displacement setting. This tests whether the same conclusion still holds when the motion range is harder.
+Repeats the same-capacity ablation comparison on the larger-displacement setting. This tests whether the same conclusion still holds when the motion range is harder and the model/training budget remains comparable.

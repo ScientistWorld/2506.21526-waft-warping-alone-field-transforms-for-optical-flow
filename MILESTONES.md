@@ -22,5 +22,10 @@
 - Fixed plain `python validate.py` by recalibrating hard-setting procedural targets in `scoring/reference.json` to the validated compact benchmark scale.
 - Both `python validate.py` and `python validate.py --compare` now pass.
 
+### [2026-05-31 20:00] - core_claim_plus
+- Added scored resource constraints (`param_count_m`, `train_steps_k`) so the compact benchmark captures WAFT's accuracy-with-efficiency claim rather than accuracy alone.
+- Updated `scripts/run.sh` to regenerate data, method outputs, baselines, scores, and validation through `scripts/reproduce.sh`.
+- Submitting a fresh end-to-end rerun to refresh `scoring/scores.json` with the expanded metric set.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Not stopping in this turn; a fresh validation job is being submitted after scoring-contract updates.

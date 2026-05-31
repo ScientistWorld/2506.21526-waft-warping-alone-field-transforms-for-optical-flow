@@ -47,18 +47,22 @@ Delete this comment block and fill in your actual targets below.
 
 <!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
 
-## Primary: synthetic_zero_shot
+## Primary + Constraint: synthetic_zero_shot
 Tests whether a dense-flow model can estimate nontrivial held-out motion fields under the scaled benchmark setting.
 - **Metric**: epe (lower is better)
+- **Constraint metrics**: param_count_m and train_steps_k (lower is better)
 
-## Ablation: warping_ablation
+## Ablation + Constraint: warping_ablation
 Tests whether the claimed correspondence mechanism improves accuracy over a same-capacity recurrent model that does not use current-flow feature indexing.
 - **Metric**: epe (lower is better)
+- **Constraint metrics**: param_count_m and train_steps_k (lower is better)
 
-## Primary: synthetic_hard_zero_shot
+## Primary + Constraint: synthetic_hard_zero_shot
 Tests whether a dense-flow estimator remains useful when held-out motion has a larger displacement range.
 - **Metric**: epe (lower is better)
+- **Constraint metrics**: param_count_m and train_steps_k (lower is better)
 
-## Ablation: synthetic_hard_warping_ablation
+## Ablation + Constraint: synthetic_hard_warping_ablation
 Tests whether the same-capacity ablation falls behind under the harder displacement setting.
 - **Metric**: epe (lower is better)
+- **Constraint metrics**: param_count_m and train_steps_k (lower is better)

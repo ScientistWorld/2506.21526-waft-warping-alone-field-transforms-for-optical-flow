@@ -19,12 +19,13 @@
 - Continuation audit fix on 2026-05-31 19:19 UTC: the compact scored implementation now includes the paper-specific 6-channel residual-flow/uncertainty head, Mixture-of-Laplace negative log-likelihood, and learned convex 2x upsampling. The next submitted job reruns the two-setting benchmark from scratch with this closer implementation.
 - Fourth compute-node run restored `core_claim_plus` with the patched implementation. On max displacement 4, WAFT EPE was 0.395 versus zero-flow 3.372 and no-warp 0.751. On max displacement 6, WAFT EPE was 0.566 versus zero-flow 5.059 and no-warp 1.093. The same run passed `python validate.py --compare`.
 - Validation fix on 2026-05-31: `scoring/reference.json` hard-setting procedural targets were recalibrated to the patched compact run scale so plain `python validate.py` no longer treats a better-than-target EPE as a paper-consistency error. Original paper leaderboard numbers remain preserved in `_paper_reported_results`.
+- Scoring audit on 2026-05-31: active experiments now include resource constraint metrics (`param_count_m`, `train_steps_k`) in addition to optical-flow quality metrics, and `scripts/run.sh` now runs the full end-to-end reproduction path instead of only evaluating pre-existing artifacts.
 
 ## Remaining
 
 - Full paper-scale training and benchmark submission remain out of scope for this compact reproduction because they require large public optical-flow datasets, pretrained encoders, and long schedules.
 - Higher milestones would require reproducing additional paper tables such as full Sintel/KITTI/Spring leaderboard evaluations and memory/latency comparisons.
-- The current packaged environment is complete for `core_claim_plus` and can be reused by future agents to improve the compact WAFT reproduction.
+- The next submitted job refreshes `scoring/scores.json` from scratch with the newly added resource metrics.
 
 ## Issues
 
@@ -35,6 +36,7 @@
 - Reproduction iteration on 2026-05-31: the first completed job showed near-zero-flow predictions. The compact update module now receives explicit normalized coordinates, matching the positional information available in transformer dense-prediction backbones, and the next job uses a smaller displacement range.
 - Reproduction iteration on 2026-05-31: the second completed job validated the scaled core claim. Evaluation now supports named multi-setting score merges, and the next job runs both the validated setting and a harder displacement setting.
 - Reproduction iteration on 2026-05-31: the third completed job validated the harder displacement setting. `scripts/reproduce.sh` now runs the full two-setting suite by default.
+- Packaging audit on 2026-05-31: root-level `README.md` and `manifest.json` are device nodes in this environment, so they were marked skip-worktree locally; tracked generated `trajectory/` logs are removed because `trajectory/` is gitignored.
 
 ## Deviations from Paper
 

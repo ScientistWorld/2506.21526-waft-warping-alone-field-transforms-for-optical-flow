@@ -7,18 +7,65 @@ from pathlib import Path
 import numpy as np
 
 
+def _read_metadata(output_dir: Path) -> dict:
+    path = output_dir / "metadata.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text())
+
+
+def _checkpoint_param_count_m(output_dir: Path) -> float | None:
+    path = output_dir / "model.pt"
+    if not path.exists():
+        return None
+    try:
+        import torch
+    except ImportError:
+        return None
+    state = torch.load(path, map_location="cpu")
+    if not isinstance(state, dict):
+        return None
+    total = 0
+    for value in state.values():
+        if hasattr(value, "numel"):
+            total += int(value.numel())
+    return total / 1_000_000.0
+
+
 def compute_metrics(prediction_path: Path, target_flow: np.ndarray) -> dict[str, float]:
     pred = np.load(prediction_path)["flow"].astype(np.float32)
     if pred.shape != target_flow.shape:
         raise ValueError(f"Prediction shape {pred.shape} does not match target {target_flow.shape}")
     epe_map = np.linalg.norm(pred - target_flow, axis=1)
-    mag = np.maximum(np.linalg.norm(target_flow, axis=1), 1e-6)
+    residual = pred - target_flow
+    mag_raw = np.linalg.norm(target_flow, axis=1)
+    mag = np.maximum(mag_raw, 1e-6)
     fl = np.logical_and(epe_map > 3.0, (epe_map / mag) > 0.05)
+    median_motion = np.median(mag_raw)
+    small_mask = mag_raw <= median_motion
+    large_mask = ~small_mask
+    endpoint_bias = np.linalg.norm(residual.mean(axis=(0, 2, 3)))
     return {
         "epe": float(epe_map.mean()),
         "px1_accuracy": float((epe_map < 1.0).mean()),
         "fl_all": float(100.0 * fl.mean()),
+        "epe_p90": float(np.quantile(epe_map, 0.9)),
+        "small_motion_epe": float(epe_map[small_mask].mean()),
+        "large_motion_epe": float(epe_map[large_mask].mean()),
+        "endpoint_bias": float(endpoint_bias),
     }
+
+
+def add_artifact_constraints(metrics: dict[str, float], output_dir: Path) -> dict[str, float]:
+    metadata = _read_metadata(output_dir)
+    param_count_m = metadata.get("param_count_m")
+    if param_count_m is None:
+        param_count_m = _checkpoint_param_count_m(output_dir)
+    if param_count_m is None:
+        param_count_m = 0.0
+    metrics["param_count_m"] = float(param_count_m)
+    metrics["train_steps_k"] = float(metadata.get("steps", 0)) / 1000.0
+    return metrics
 
 
 def main() -> None:
@@ -45,7 +92,7 @@ def main() -> None:
     }
     for name, path in method_paths.items():
         if path.exists():
-            metrics = compute_metrics(path, target_flow)
+            metrics = add_artifact_constraints(compute_metrics(path, target_flow), path.parent)
             if name in {"waft_mini", "zero_flow"}:
                 results[args.zero_shot_experiment]["results"][name] = metrics
             if name in {"waft_mini", "no_warp_ablation"}:

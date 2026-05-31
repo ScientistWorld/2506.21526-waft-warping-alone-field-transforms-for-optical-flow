@@ -127,6 +127,7 @@ def main() -> None:
         "batch_size": args.batch_size,
         "dim": args.dim,
         "iters": args.iters,
+        "param_count_m": sum(p.numel() for p in model.parameters()) / 1_000_000.0,
         "seed": args.seed,
         "loss": "mixture_of_laplace",
         "var_min": args.var_min,
