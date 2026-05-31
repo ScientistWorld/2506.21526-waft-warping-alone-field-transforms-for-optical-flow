@@ -23,4 +23,4 @@
 - Both `python validate.py` and `python validate.py --compare` now pass.
 
 ## Stop Justification
-- Completed `core_claim_plus`: the paper's core computation is implemented and validated on two settings with benefit and constraint/ablation metrics.
+- Completed at milestone `core_claim_plus`.

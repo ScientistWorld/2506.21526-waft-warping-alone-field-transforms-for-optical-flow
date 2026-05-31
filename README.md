@@ -167,12 +167,36 @@ Run the method to write dense flow predictions for `data/synthetic_flow/val.npz`
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 6m | **GPU**: 0.1h
+- **Jobs**: 4 total (4 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-31 19:16] - core_claim_plus
+- Verified the existing WAFT reproduction scaffold, official WAFT reference code, method/eval separation, and scored outputs.
+- `python validate.py --compare` passes, and `scoring/scores.json` shows WAFT-style recurrent feature warping beating zero-flow and no-warp ablations on two synthetic dense-flow settings.
+
+### [2026-05-31 19:19] - core_claim
+- Continuing audit reset the milestone to `core_claim`.
+- Patched the compact scored implementation to match more paper-specific WAFT computation: 6-channel flow/uncertainty head, Mixture-of-Laplace training loss, and learned convex 2x upsampling.
+- Submitted a rerun to verify whether the closer implementation restores `core_claim_plus`.
+
+### [2026-05-31 19:29] - core_claim_plus
+- Job `ae880c04-3f0` completed successfully with the patched WAFT-style implementation.
+- The method beats zero-flow and no-warp baselines on both procedural displacement settings: EPE 0.395 vs 3.372/0.751 on the base setting, and EPE 0.566 vs 5.059/1.093 on the harder setting.
+- `python validate.py --compare` passed after the rerun, so the compact reproduction is usable as a scored research gym.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
