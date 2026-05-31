@@ -26,13 +26,16 @@ def main() -> None:
     parser.add_argument("--data-dir", default="data/synthetic_flow")
     parser.add_argument("--outputs-dir", default="outputs")
     parser.add_argument("--scores", default="scoring/scores.json")
+    parser.add_argument("--zero-shot-experiment", default="synthetic_zero_shot")
+    parser.add_argument("--ablation-experiment", default="warping_ablation")
+    parser.add_argument("--merge", action="store_true")
     args = parser.parse_args()
 
     target_flow = np.load(Path(args.data_dir) / "val.npz")["flow"].astype(np.float32)
     outputs_dir = Path(args.outputs_dir)
     results: dict[str, dict[str, dict[str, float]]] = {
-        "synthetic_zero_shot": {"results": {}},
-        "warping_ablation": {"results": {}},
+        args.zero_shot_experiment: {"results": {}},
+        args.ablation_experiment: {"results": {}},
     }
 
     method_paths = {
@@ -44,12 +47,19 @@ def main() -> None:
         if path.exists():
             metrics = compute_metrics(path, target_flow)
             if name in {"waft_mini", "zero_flow"}:
-                results["synthetic_zero_shot"]["results"][name] = metrics
+                results[args.zero_shot_experiment]["results"][name] = metrics
             if name in {"waft_mini", "no_warp_ablation"}:
-                results["warping_ablation"]["results"][name] = metrics
+                results[args.ablation_experiment]["results"][name] = metrics
 
-    Path(args.scores).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.scores).write_text(json.dumps({"experiments": results}, indent=2) + "\n")
+    score_path = Path(args.scores)
+    if args.merge and score_path.exists():
+        payload = json.loads(score_path.read_text())
+        merged = payload.get("experiments", {})
+        merged.update(results)
+        results = merged
+
+    score_path.parent.mkdir(parents=True, exist_ok=True)
+    score_path.write_text(json.dumps({"experiments": results}, indent=2) + "\n")
     print(json.dumps({"experiments": results}, indent=2))
 
 

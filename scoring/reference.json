@@ -2,7 +2,7 @@
   "experiments": {
     "synthetic_zero_shot": {
       "description": "Scaled optical-flow benchmark for the reproduction. Reference values are target ranges for the procedural substitute, not paper leaderboard numbers; paper-reported values are documented in briefing/evaluation.md and PROGRESS.md.",
-      "weight": 0.55,
+      "weight": 0.4,
       "primary_metric": "epe",
       "metrics": {
         "epe": {"higher_is_better": false, "coefficient": 1.0},
@@ -16,7 +16,7 @@
     },
     "warping_ablation": {
       "description": "Ablation testing whether current-flow feature-space warping improves iterative refinement under the same model size and training budget. Paper Table 5 reports the same qualitative ablation: WAFT-DAv2-a1 Spring sub-val EPE 0.27 versus refine-without-warp EPE 0.58.",
-      "weight": 0.45,
+      "weight": 0.25,
       "primary_metric": "epe",
       "metrics": {
         "epe": {"higher_is_better": false, "coefficient": 1.0},
@@ -26,6 +26,34 @@
       "results": {
         "no_warp_ablation": {"type": "baseline", "epe": 3.0, "px1_accuracy": 0.12, "fl_all": 70.0},
         "waft_mini": {"type": "proposed", "epe": 2.0, "px1_accuracy": 0.30, "fl_all": 55.0}
+      }
+    },
+    "synthetic_hard_zero_shot": {
+      "description": "Harder scaled optical-flow benchmark with larger procedural displacements. Reference values are target ranges for the procedural substitute.",
+      "weight": 0.2,
+      "primary_metric": "epe",
+      "metrics": {
+        "epe": {"higher_is_better": false, "coefficient": 1.0},
+        "px1_accuracy": {"higher_is_better": true, "coefficient": 0.3},
+        "fl_all": {"higher_is_better": false, "coefficient": 0.4}
+      },
+      "results": {
+        "zero_flow": {"type": "baseline", "epe": 5.0, "px1_accuracy": 0.03, "fl_all": 85.0},
+        "waft_mini": {"type": "proposed", "epe": 3.0, "px1_accuracy": 0.20, "fl_all": 65.0}
+      }
+    },
+    "synthetic_hard_warping_ablation": {
+      "description": "Harder displacement ablation testing whether current-flow feature-space warping improves iterative refinement under the same model size and training budget.",
+      "weight": 0.15,
+      "primary_metric": "epe",
+      "metrics": {
+        "epe": {"higher_is_better": false, "coefficient": 1.0},
+        "px1_accuracy": {"higher_is_better": true, "coefficient": 0.3},
+        "fl_all": {"higher_is_better": false, "coefficient": 0.4}
+      },
+      "results": {
+        "no_warp_ablation": {"type": "baseline", "epe": 4.2, "px1_accuracy": 0.08, "fl_all": 78.0},
+        "waft_mini": {"type": "proposed", "epe": 3.0, "px1_accuracy": 0.20, "fl_all": 65.0}
       }
     }
   }

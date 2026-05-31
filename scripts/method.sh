@@ -10,8 +10,11 @@ set -e
 
 cd /home/user
 
+DATA_DIR="${DATA_DIR:-data/synthetic_flow}"
+OUTPUTS_DIR="${OUTPUTS_DIR:-outputs}"
+
 python data/synthetic_flow.py \
-  --output-dir data/synthetic_flow \
+  --output-dir "${DATA_DIR}" \
   --train "${TRAIN_SAMPLES:-256}" \
   --val "${VAL_SAMPLES:-64}" \
   --size "${IMAGE_SIZE:-64}" \
@@ -19,8 +22,8 @@ python data/synthetic_flow.py \
   --seed 123
 
 python method/train_mini_waft.py \
-  --data-dir data/synthetic_flow \
-  --output-dir outputs/waft \
+  --data-dir "${DATA_DIR}" \
+  --output-dir "${OUTPUTS_DIR}/waft" \
   --steps "${STEPS:-700}" \
   --batch-size "${BATCH_SIZE:-16}" \
   --dim "${MODEL_DIM:-64}" \

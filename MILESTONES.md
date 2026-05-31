@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -23,5 +23,10 @@
 - Job `78e06d19-4f9` completed with exit code 0.
 - The compact WAFT method, zero-flow baseline, no-warp ablation, and evaluator all ran end-to-end and wrote `scoring/scores.json`.
 - Results did not support the core claim yet: WAFT was tied with zero-flow and no-warp, so the next job increases learnability and training budget before claiming `core_claim`.
+
+### [2026-05-31 20:20] - core_claim
+- Job `39800ae1-f47` completed with exit code 0 and wrote real scores from saved predictions.
+- WAFT beat zero-flow on the scaled benchmark: EPE 0.458 versus 3.372, with Fl-all 0.034 versus 60.176.
+- WAFT beat the same-capacity no-warp ablation: EPE 0.458 versus 0.656, supporting the paper's central feature-warping claim at reduced scale.
 
 ## Stop Justification

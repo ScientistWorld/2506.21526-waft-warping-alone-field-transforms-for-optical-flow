@@ -54,3 +54,11 @@ Tests whether a dense-flow model can estimate nontrivial held-out motion fields 
 ## Ablation: warping_ablation
 Tests whether the claimed correspondence mechanism improves accuracy over a same-capacity recurrent model that does not use current-flow feature indexing.
 - **Metric**: epe (lower is better)
+
+## Primary: synthetic_hard_zero_shot
+Tests whether a dense-flow estimator remains useful when held-out motion has a larger displacement range.
+- **Metric**: epe (lower is better)
+
+## Ablation: synthetic_hard_warping_ablation
+Tests whether the same-capacity ablation falls behind under the harder displacement setting.
+- **Metric**: epe (lower is better)

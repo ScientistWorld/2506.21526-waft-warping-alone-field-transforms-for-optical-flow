@@ -26,4 +26,16 @@ cd /home/user
 
 mkdir -p scoring
 
-python eval/evaluate_predictions.py "$@"
+eval_args=(
+  --data-dir "${DATA_DIR:-data/synthetic_flow}"
+  --outputs-dir "${OUTPUTS_DIR:-outputs}"
+  --scores "${SCORES_PATH:-scoring/scores.json}"
+  --zero-shot-experiment "${ZERO_SHOT_EXPERIMENT:-synthetic_zero_shot}"
+  --ablation-experiment "${ABLATION_EXPERIMENT:-warping_ablation}"
+)
+
+if [ "${EVAL_MERGE:-0}" = "1" ]; then
+  eval_args+=(--merge)
+fi
+
+python eval/evaluate_predictions.py "${eval_args[@]}" "$@"

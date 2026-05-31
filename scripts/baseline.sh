@@ -17,10 +17,13 @@ set -e
 
 cd /home/user
 
-python baseline/zero_flow.py --data-dir data/synthetic_flow --output-dir outputs/zero_flow
+DATA_DIR="${DATA_DIR:-data/synthetic_flow}"
+OUTPUTS_DIR="${OUTPUTS_DIR:-outputs}"
+
+python baseline/zero_flow.py --data-dir "${DATA_DIR}" --output-dir "${OUTPUTS_DIR}/zero_flow"
 python method/train_mini_waft.py \
-  --data-dir data/synthetic_flow \
-  --output-dir outputs/no_warp \
+  --data-dir "${DATA_DIR}" \
+  --output-dir "${OUTPUTS_DIR}/no_warp" \
   --steps "${STEPS:-700}" \
   --batch-size "${BATCH_SIZE:-16}" \
   --dim "${MODEL_DIM:-64}" \

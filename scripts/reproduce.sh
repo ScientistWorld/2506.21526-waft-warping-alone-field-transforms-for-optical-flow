@@ -18,7 +18,9 @@ set -e
 
 cd /home/user
 
-rm -rf outputs/waft outputs/no_warp outputs/zero_flow
+OUTPUTS_DIR="${OUTPUTS_DIR:-outputs}"
+
+rm -rf "${OUTPUTS_DIR}/waft" "${OUTPUTS_DIR}/no_warp" "${OUTPUTS_DIR}/zero_flow"
 bash scripts/method.sh
 bash scripts/baseline.sh
 bash scripts/evaluate.sh

@@ -10,13 +10,14 @@
 ## Results
 
 - First compute-node run completed end-to-end, reaching `method_runs`, but did not support the core claim. With 300 steps on the initial synthetic setting, WAFT EPE was 6.834, zero-flow EPE was 6.745, and the no-warp ablation EPE was 6.836.
-- The poor result indicates the scaled training task/model was underpowered rather than a runtime failure. The next run adds explicit positional channels to the compact DPT-style update and uses a smaller maximum displacement with a longer training budget.
+- Second compute-node run reached `core_claim` on the scaled benchmark. WAFT EPE was 0.458 versus zero-flow EPE 3.372, and WAFT EPE was 0.458 versus no-warp ablation EPE 0.656. WAFT also improved Fl-all from 60.176 for zero-flow and 0.163 for no-warp to 0.034.
+- The next run adds a larger-displacement setting and writes both settings into `scoring/scores.json` to test whether the result reaches `core_claim_plus`.
 
 ## Remaining
 
-- Run the stronger compact reproduction job.
-- Inspect whether WAFT improves over zero-flow and no-warp baselines on EPE and Fl-all.
-- If the WAFT run still does not clearly beat the baselines, continue adjusting scale/training budget while keeping feature-space warping and recurrent transformer updates intact.
+- Run the multi-setting reproduction job.
+- Inspect whether WAFT remains ahead of zero-flow and no-warp baselines on the harder displacement setting.
+- If the harder run succeeds, update the milestone to `core_claim_plus`; otherwise keep `core_claim` and tune the harder setting without changing the algorithm.
 
 ## Issues
 
@@ -25,6 +26,7 @@
 - Audit fix on 2026-05-31: the synthetic pair generator now uses the same flow direction convention as WAFT-style backward feature warping, and the no-warp ablation uses the same initialization seed as the WAFT run.
 - Environment fix on 2026-05-31: setup failed because `python -m uv` was unavailable. `environment/setup.sh` now uses the `uv` executable when present and falls back to `python3 -m pip`.
 - Reproduction iteration on 2026-05-31: the first completed job showed near-zero-flow predictions. The compact update module now receives explicit normalized coordinates, matching the positional information available in transformer dense-prediction backbones, and the next job uses a smaller displacement range.
+- Reproduction iteration on 2026-05-31: the second completed job validated the scaled core claim. Evaluation now supports named multi-setting score merges, and the next job runs both the validated setting and a harder displacement setting.
 
 ## Deviations from Paper
 

@@ -61,3 +61,9 @@ Tests whether the reproduced system solves the central dense correspondence task
 
 ## warping_ablation
 Tests whether the main claimed source of improvement matters under the same training budget and model capacity. The experiment compares the full reproduced system to an ablated system that keeps the surrounding training and evaluation setup fixed.
+
+## synthetic_hard_zero_shot
+Repeats the held-out dense-flow benchmark with larger procedural displacements. This tests whether the result is more than a narrow fit to the easiest scaled setting.
+
+## synthetic_hard_warping_ablation
+Repeats the same-capacity ablation comparison on the larger-displacement setting. This tests whether the same conclusion still holds when the motion range is harder.
