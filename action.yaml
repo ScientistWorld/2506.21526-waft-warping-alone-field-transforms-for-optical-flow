@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Job ae880c04-3f0 validated the patched WAFT-style implementation on both procedural displacement settings. The environment passes python validate.py --compare and is complete at core_claim_plus."
+notes: "Fixed the hard-setting procedural reference targets that caused plain validation to reject a better-than-target EPE. Both python validate.py and python validate.py --compare pass; environment is complete at core_claim_plus."

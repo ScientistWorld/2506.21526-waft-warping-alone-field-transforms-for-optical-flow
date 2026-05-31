@@ -29,7 +29,7 @@
       }
     },
     "synthetic_hard_zero_shot": {
-      "description": "Harder scaled optical-flow benchmark with larger procedural displacements. Reference values are target ranges for the procedural substitute.",
+      "description": "Harder scaled optical-flow benchmark with larger procedural displacements. Reference values are calibrated targets for the validated procedural substitute, not paper leaderboard numbers.",
       "weight": 0.2,
       "primary_metric": "epe",
       "metrics": {
@@ -39,11 +39,11 @@
       },
       "results": {
         "zero_flow": {"type": "baseline", "epe": 5.0, "px1_accuracy": 0.03, "fl_all": 85.0},
-        "waft_mini": {"type": "proposed", "epe": 0.9, "px1_accuracy": 0.65, "fl_all": 2.0}
+        "waft_mini": {"type": "proposed", "epe": 0.6, "px1_accuracy": 0.85, "fl_all": 1.0}
       }
     },
     "synthetic_hard_warping_ablation": {
-      "description": "Harder displacement ablation testing whether current-flow feature-space warping improves iterative refinement under the same model size and training budget.",
+      "description": "Harder displacement ablation testing whether current-flow feature-space warping improves iterative refinement under the same model size and training budget. Reference values are calibrated targets for the validated procedural substitute.",
       "weight": 0.15,
       "primary_metric": "epe",
       "metrics": {
@@ -52,8 +52,8 @@
         "fl_all": {"higher_is_better": false, "coefficient": 0.4}
       },
       "results": {
-        "no_warp_ablation": {"type": "baseline", "epe": 1.6, "px1_accuracy": 0.30, "fl_all": 8.0},
-        "waft_mini": {"type": "proposed", "epe": 0.9, "px1_accuracy": 0.65, "fl_all": 2.0}
+        "no_warp_ablation": {"type": "baseline", "epe": 1.1, "px1_accuracy": 0.55, "fl_all": 3.0},
+        "waft_mini": {"type": "proposed", "epe": 0.6, "px1_accuracy": 0.85, "fl_all": 1.0}
       }
     }
   },

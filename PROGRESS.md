@@ -18,6 +18,7 @@
 - Final status audit on 2026-05-31 19:16 UTC: `python validate.py --compare` still passes, the official WAFT implementation remains vendored in `method/official`, and the compact scored implementation preserves WAFT's defining current-flow feature-space warping loop without constructing cost volumes.
 - Continuation audit fix on 2026-05-31 19:19 UTC: the compact scored implementation now includes the paper-specific 6-channel residual-flow/uncertainty head, Mixture-of-Laplace negative log-likelihood, and learned convex 2x upsampling. The next submitted job reruns the two-setting benchmark from scratch with this closer implementation.
 - Fourth compute-node run restored `core_claim_plus` with the patched implementation. On max displacement 4, WAFT EPE was 0.395 versus zero-flow 3.372 and no-warp 0.751. On max displacement 6, WAFT EPE was 0.566 versus zero-flow 5.059 and no-warp 1.093. The same run passed `python validate.py --compare`.
+- Validation fix on 2026-05-31: `scoring/reference.json` hard-setting procedural targets were recalibrated to the patched compact run scale so plain `python validate.py` no longer treats a better-than-target EPE as a paper-consistency error. Original paper leaderboard numbers remain preserved in `_paper_reported_results`.
 
 ## Remaining
 
