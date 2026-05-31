@@ -1,57 +1,30 @@
 {
   "_meta": {
     "slice": "train",
-    "split_seed": 20260531,
-    "split": "first deterministic half of a fixed random permutation"
+    "split": "even-indexed validation samples"
   },
   "experiments": {
     "synthetic_zero_shot": {
       "results": {
         "waft_mini": {
-          "epe": 0.45106709003448486,
-          "px1_accuracy": 0.9392852783203125,
-          "fl_all": 1.456451416015625,
-          "epe_p90": 0.7688441276550293,
-          "small_motion_epe": 0.2894649803638458,
-          "large_motion_epe": 0.6126692295074463,
-          "endpoint_bias": 0.15026438236236572,
+          "epe": 0.34890902042388916,
+          "px1_accuracy": 0.96563720703125,
+          "fl_all": 0.079345703125,
+          "epe_p90": 0.6639437079429626,
+          "small_motion_epe": 0.27749714255332947,
+          "large_motion_epe": 0.42032089829444885,
+          "endpoint_bias": 0.11672145873308182,
           "param_count_m": 0.438314,
           "train_steps_k": 1.2
         },
         "zero_flow": {
-          "epe": 3.443028688430786,
-          "px1_accuracy": 0.0504150390625,
-          "fl_all": 61.026763916015625,
-          "epe_p90": 5.357528209686279,
-          "small_motion_epe": 2.249472141265869,
-          "large_motion_epe": 4.636584758758545,
-          "endpoint_bias": 0.35878145694732666,
-          "param_count_m": 0.0,
-          "train_steps_k": 0.0
-        }
-      }
-    },
-    "synthetic_hard_zero_shot": {
-      "results": {
-        "waft_mini": {
-          "epe": 0.6207556128501892,
-          "px1_accuracy": 0.845947265625,
-          "fl_all": 1.06658935546875,
-          "epe_p90": 1.2317755222320557,
-          "small_motion_epe": 0.44229739904403687,
-          "large_motion_epe": 0.7992138266563416,
-          "endpoint_bias": 0.13636818528175354,
-          "param_count_m": 0.438314,
-          "train_steps_k": 1.5
-        },
-        "zero_flow": {
-          "epe": 5.1645426750183105,
-          "px1_accuracy": 0.02471160888671875,
-          "fl_all": 82.44705200195312,
-          "epe_p90": 8.03629207611084,
-          "small_motion_epe": 3.3742079734802246,
-          "large_motion_epe": 6.9548773765563965,
-          "endpoint_bias": 0.5381723046302795,
+          "epe": 3.452440023422241,
+          "px1_accuracy": 0.0441741943359375,
+          "fl_all": 61.956787109375,
+          "epe_p90": 5.303192138671875,
+          "small_motion_epe": 2.318744659423828,
+          "large_motion_epe": 4.586134910583496,
+          "endpoint_bias": 0.969698429107666,
           "param_count_m": 0.0,
           "train_steps_k": 0.0
         }
@@ -59,51 +32,77 @@
     },
     "component_ablation": {
       "results": {
-        "waft_mini": {
-          "epe": 0.45106709003448486,
-          "px1_accuracy": 0.9392852783203125,
-          "fl_all": 1.456451416015625,
-          "epe_p90": 0.7688441276550293,
-          "small_motion_epe": 0.2894649803638458,
-          "large_motion_epe": 0.6126692295074463,
-          "endpoint_bias": 0.15026438236236572,
+        "component_removed": {
+          "epe": 0.7678870558738708,
+          "px1_accuracy": 0.7806930541992188,
+          "fl_all": 1.67999267578125,
+          "epe_p90": 1.4040166139602661,
+          "small_motion_epe": 0.5687255263328552,
+          "large_motion_epe": 0.9670485258102417,
+          "endpoint_bias": 0.40888792276382446,
           "param_count_m": 0.438314,
           "train_steps_k": 1.2
         },
-        "component_removed": {
-          "epe": 0.7500591278076172,
-          "px1_accuracy": 0.7766036987304688,
-          "fl_all": 0.550079345703125,
-          "epe_p90": 1.3753231763839722,
-          "small_motion_epe": 0.6125938892364502,
-          "large_motion_epe": 0.8875245451927185,
-          "endpoint_bias": 0.3214302659034729,
+        "waft_mini": {
+          "epe": 0.34890902042388916,
+          "px1_accuracy": 0.96563720703125,
+          "fl_all": 0.079345703125,
+          "epe_p90": 0.6639437079429626,
+          "small_motion_epe": 0.27749714255332947,
+          "large_motion_epe": 0.42032089829444885,
+          "endpoint_bias": 0.11672145873308182,
           "param_count_m": 0.438314,
           "train_steps_k": 1.2
         }
       }
     },
-    "synthetic_hard_component_ablation": {
+    "synthetic_hard_zero_shot": {
       "results": {
         "waft_mini": {
-          "epe": 0.6207556128501892,
-          "px1_accuracy": 0.845947265625,
-          "fl_all": 1.06658935546875,
-          "epe_p90": 1.2317755222320557,
-          "small_motion_epe": 0.44229739904403687,
-          "large_motion_epe": 0.7992138266563416,
-          "endpoint_bias": 0.13636818528175354,
+          "epe": 0.5431941747665405,
+          "px1_accuracy": 0.87640380859375,
+          "fl_all": 0.301361083984375,
+          "epe_p90": 1.1037850379943848,
+          "small_motion_epe": 0.4022182822227478,
+          "large_motion_epe": 0.6841700077056885,
+          "endpoint_bias": 0.0700516402721405,
           "param_count_m": 0.438314,
           "train_steps_k": 1.5
         },
+        "zero_flow": {
+          "epe": 5.178659915924072,
+          "px1_accuracy": 0.022003173828125,
+          "fl_all": 84.30862426757812,
+          "epe_p90": 7.9547882080078125,
+          "small_motion_epe": 3.478116989135742,
+          "large_motion_epe": 6.879201889038086,
+          "endpoint_bias": 1.454547643661499,
+          "param_count_m": 0.0,
+          "train_steps_k": 0.0
+        }
+      }
+    },
+    "synthetic_hard_component_ablation": {
+      "results": {
         "component_removed": {
-          "epe": 1.1054574251174927,
-          "px1_accuracy": 0.5372848510742188,
-          "fl_all": 2.519989013671875,
-          "epe_p90": 2.1449661254882812,
-          "small_motion_epe": 0.8392139077186584,
-          "large_motion_epe": 1.3717010021209717,
-          "endpoint_bias": 0.01534407027065754,
+          "epe": 1.0948454141616821,
+          "px1_accuracy": 0.544158935546875,
+          "fl_all": 2.390289306640625,
+          "epe_p90": 2.1055796146392822,
+          "small_motion_epe": 0.868654727935791,
+          "large_motion_epe": 1.3210361003875732,
+          "endpoint_bias": 0.22616955637931824,
+          "param_count_m": 0.438314,
+          "train_steps_k": 1.5
+        },
+        "waft_mini": {
+          "epe": 0.5431941747665405,
+          "px1_accuracy": 0.87640380859375,
+          "fl_all": 0.301361083984375,
+          "epe_p90": 1.1037850379943848,
+          "small_motion_epe": 0.4022182822227478,
+          "large_motion_epe": 0.6841700077056885,
+          "endpoint_bias": 0.0700516402721405,
           "param_count_m": 0.438314,
           "train_steps_k": 1.5
         }
