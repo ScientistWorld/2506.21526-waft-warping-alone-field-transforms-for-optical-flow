@@ -6,12 +6,12 @@ Do NOT describe the paper's method or solution here — only the problem itself.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Estimate dense optical flow: for two adjacent RGB frames, predict the 2D displacement vector for every pixel in the first frame. The challenge is to obtain accurate motion fields, including sharp boundaries and moderately large displacements, while keeping memory and computation practical.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Optical flow is a core signal for video understanding, 3D reconstruction, frame interpolation, and autonomous driving. Better flow estimators improve downstream systems that depend on precise pixel correspondences.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system produces low endpoint error and low outlier rates on held-out image pairs, improves clearly over trivial or ablated baselines, and does so under fixed data, model size, and evaluation preprocessing.

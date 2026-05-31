@@ -2,36 +2,28 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis is complete for the core claim.
+- `method/official` contains the official WAFT implementation cloned from the authors' repository.
+- `method/mini_waft.py` implements a compact WAFT variant that preserves the paper's defining computation: no cost volume, feature-space warping using the current flow estimate, and recurrent transformer-based flow updates.
+- `eval/evaluate_predictions.py` scores saved flow predictions without importing from `method/`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute-node results yet. The next submitted job will train the compact WAFT model and the no-warp ablation and write `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the submitted reproduction job.
+- Inspect `scoring/scores.json` and compare WAFT against zero-flow and no-warp baselines.
+- If the WAFT run does not clearly beat the baselines, adjust scale or training budget while keeping the same algorithm.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Full paper-scale training uses very large datasets and long schedules, so the first reproduction run is scaled down to a deterministic procedural optical-flow benchmark.
+- The login-node Python environment does not currently include NumPy, so only syntax checks could be run locally; package installation is handled by `environment/setup.sh` for the compute container.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- **Datasets**: the paper trains on TartanAir, FlyingChairs, FlyingThings, KITTI, Sintel, HD1K, and Spring. The initial reproduction uses deterministic procedural image pairs with exact dense flow because the paper-scale datasets and schedules are too large for a first validation job.
+- **Model scale**: the paper uses large pretrained encoders such as Twins, Depth Anything v2, and DINOv3 with a DPT-style update module. The initial reproduction uses a compact encoder and one-layer transformer update to fit the compute budget while preserving WAFT's computation: feature-space warping by current flow and recurrent updates without a cost volume.
+- **Training schedule**: the paper uses tens to hundreds of thousands of steps. The initial job uses a smaller step budget to establish `method_runs` and, if the effect is clear, `core_claim` on the scaled benchmark.

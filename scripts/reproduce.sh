@@ -18,7 +18,7 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+rm -rf outputs/waft outputs/no_warp outputs/zero_flow
+bash scripts/method.sh
+bash scripts/baseline.sh
+bash scripts/evaluate.sh

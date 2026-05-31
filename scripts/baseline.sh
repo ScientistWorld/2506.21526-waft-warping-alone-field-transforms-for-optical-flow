@@ -17,4 +17,15 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+python baseline/zero_flow.py --data-dir data/synthetic_flow --output-dir outputs/zero_flow
+python method/train_mini_waft.py \
+  --data-dir data/synthetic_flow \
+  --output-dir outputs/no_warp \
+  --steps "${STEPS:-700}" \
+  --batch-size "${BATCH_SIZE:-16}" \
+  --dim "${MODEL_DIM:-64}" \
+  --iters "${ITERS:-5}" \
+  --seed 11 \
+  --no-warp
+
+bash scripts/evaluate.sh

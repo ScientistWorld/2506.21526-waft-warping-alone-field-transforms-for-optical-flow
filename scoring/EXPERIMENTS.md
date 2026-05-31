@@ -56,4 +56,8 @@ Delete this comment block and fill in your actual experiments below.
 
 <!-- This is high-level only. Explain WHAT the experiment is trying to show, NOT HOW the method works. -->
 
-<!-- The experiment headings here should EXACTLY match the experiment-name keys in your scores.json. -->
+## synthetic_zero_shot
+Tests whether the reproduced system solves the central dense correspondence task on held-out procedurally generated image pairs. The experiment measures overall optical-flow quality against a trivial reference method under fixed data and preprocessing.
+
+## warping_ablation
+Tests whether the main claimed source of improvement matters under the same training budget and model capacity. The experiment compares the full reproduced system to an ablated system that keeps the surrounding training and evaluation setup fixed.

@@ -47,4 +47,10 @@ Delete this comment block and fill in your actual targets below.
 
 <!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
 
-<!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+## Primary: synthetic_zero_shot
+Tests whether a dense-flow model can estimate nontrivial held-out motion fields under the scaled benchmark setting.
+- **Metric**: epe (lower is better)
+
+## Ablation: warping_ablation
+Tests whether the claimed correspondence mechanism improves accuracy over a same-capacity recurrent model that does not use current-flow feature indexing.
+- **Metric**: epe (lower is better)

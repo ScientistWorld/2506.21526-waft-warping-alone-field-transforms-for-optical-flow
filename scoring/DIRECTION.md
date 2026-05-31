@@ -90,5 +90,14 @@ sequence-processing component. ...
   dynamics. Stay on the paper's research question.
  - ...
 
-Delete this comment block and fill in your actual direction below.
--->
+## Research Problem
+This benchmark studies dense optical-flow estimation under a fixed compute-limited setting. The core question is how to improve pixel correspondence accuracy between two frames without relying on large cost-volume construction.
+
+## Core Contribution
+The paper's contribution is current-flow feature-space indexing inside an iterative optical-flow model. Work in this environment should improve or analyze that class of warping-based iterative refinement, not replace it with a cost-volume or direct-regression paradigm.
+
+## Approach Scope
+Improvements should stay within recurrent optical-flow models that update a dense flow field over multiple iterations and use frame-to-frame feature sampling as the correspondence operation. Changes to feature encoders, update modules, losses, schedules, or regularization are in scope when the iterative warping formulation remains central.
+
+## Out of Bounds
+Constructing all-pairs or local cost volumes as the main correspondence representation is out of bounds for claims about improving this paper's method. One-shot direct flow regression, classical non-learning solvers, ensembles, or using external training data to overwhelm the benchmark also sidestep the research question.
