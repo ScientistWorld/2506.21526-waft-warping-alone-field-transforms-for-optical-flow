@@ -1,7 +1,7 @@
 {
   "experiments": {
     "synthetic_zero_shot": {
-      "description": "Scaled optical-flow benchmark for the reproduction. Reference values are target ranges for the procedural substitute, not paper leaderboard numbers; paper-reported values are documented in briefing/evaluation.md and PROGRESS.md.",
+      "description": "Scaled optical-flow benchmark for the reproduction. Reference values are target ranges for the procedural substitute, not paper leaderboard numbers; paper-reported values are archived in _paper_reported_results and PROGRESS.md.",
       "weight": 0.4,
       "primary_metric": "epe",
       "metrics": {
@@ -43,7 +43,7 @@
         "param_count_m": {
           "higher_is_better": false,
           "coefficient": -0.25,
-          "description": "Number of trainable parameters in millions, read from method artifacts. This constrains the efficiency side of the WAFT claim."
+          "description": "Number of trainable parameters in millions, read from method artifacts. This constrains the efficiency side of the claim."
         },
         "train_steps_k": {
           "higher_is_better": false,
@@ -71,7 +71,7 @@
       }
     },
     "warping_ablation": {
-      "description": "Ablation testing whether current-flow feature-space warping improves iterative refinement under the same model size and training budget. Paper Table 5 reports the same qualitative ablation: WAFT-DAv2-a1 Spring sub-val EPE 0.27 versus refine-without-warp EPE 0.58.",
+      "description": "Ablation testing whether the key refinement component improves dense-flow accuracy under the same model size and training budget. Paper Table 5 reports the same qualitative ablation at full scale.",
       "weight": 0.25,
       "primary_metric": "epe",
       "metrics": {
@@ -113,7 +113,7 @@
         "param_count_m": {
           "higher_is_better": false,
           "coefficient": -0.25,
-          "description": "Number of trainable parameters in millions, read from method artifacts. This constrains the efficiency side of the WAFT claim."
+          "description": "Number of trainable parameters in millions, read from method artifacts. This constrains the efficiency side of the claim."
         },
         "train_steps_k": {
           "higher_is_better": false,
@@ -183,7 +183,7 @@
         "param_count_m": {
           "higher_is_better": false,
           "coefficient": -0.25,
-          "description": "Number of trainable parameters in millions, read from method artifacts. This constrains the efficiency side of the WAFT claim."
+          "description": "Number of trainable parameters in millions, read from method artifacts. This constrains the efficiency side of the claim."
         },
         "train_steps_k": {
           "higher_is_better": false,
@@ -211,7 +211,7 @@
       }
     },
     "synthetic_hard_warping_ablation": {
-      "description": "Harder displacement ablation testing whether current-flow feature-space warping improves iterative refinement under the same model size and training budget. Reference values are calibrated targets for the validated procedural substitute.",
+      "description": "Harder displacement ablation testing whether the key refinement component improves dense-flow accuracy under the same model size and training budget. Reference values are calibrated targets for the validated procedural substitute.",
       "weight": 0.15,
       "primary_metric": "epe",
       "metrics": {
@@ -253,7 +253,7 @@
         "param_count_m": {
           "higher_is_better": false,
           "coefficient": -0.25,
-          "description": "Number of trainable parameters in millions, read from method artifacts. This constrains the efficiency side of the WAFT claim."
+          "description": "Number of trainable parameters in millions, read from method artifacts. This constrains the efficiency side of the claim."
         },
         "train_steps_k": {
           "higher_is_better": false,

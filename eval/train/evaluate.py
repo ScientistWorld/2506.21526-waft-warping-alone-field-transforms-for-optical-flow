@@ -39,6 +39,24 @@ def load_json(path: Path) -> dict:
     return json.loads(path.read_text())
 
 
+def checkpoint_param_count_m(output_dir: Path) -> float | None:
+    path = output_dir / "model.pt"
+    if not path.exists():
+        return None
+    try:
+        import torch
+    except ImportError:
+        return None
+    state = torch.load(path, map_location="cpu")
+    if not isinstance(state, dict):
+        return None
+    total = 0
+    for value in state.values():
+        if hasattr(value, "numel"):
+            total += int(value.numel())
+    return total / 1_000_000.0
+
+
 def canonical_method_name(prediction_path: Path, metadata: dict) -> str:
     raw_name = metadata.get("method") or prediction_path.parent.name
     raw_name = str(raw_name).strip() or prediction_path.parent.name
@@ -106,6 +124,18 @@ def compute_metrics(prediction_path: Path, target_flow: np.ndarray, indices: np.
     }
 
 
+def add_artifact_constraints(metrics: dict[str, float], method: MethodOutput) -> dict[str, float]:
+    metadata = load_json(method.path.parent / "metadata.json")
+    param_count_m = metadata.get("param_count_m")
+    if param_count_m is None:
+        param_count_m = checkpoint_param_count_m(method.path.parent)
+    if param_count_m is None:
+        param_count_m = 0.0
+    metrics["param_count_m"] = float(param_count_m)
+    metrics["train_steps_k"] = float(metadata.get("steps", 0)) / 1000.0
+    return metrics
+
+
 def default_cases(args: argparse.Namespace) -> list[EvalCase]:
     if args.single_case:
         return [
@@ -152,7 +182,7 @@ def score_cases(cases: Iterable[EvalCase]) -> dict[str, dict[str, dict[str, dict
         results.setdefault(case.zero_shot_experiment, {"results": {}})
         results.setdefault(case.ablation_experiment, {"results": {}})
         for method in methods.values():
-            metrics = compute_metrics(method.path, target_flow, indices)
+            metrics = add_artifact_constraints(compute_metrics(method.path, target_flow, indices), method)
             for experiment_name in experiment_names_for_method(method, case):
                 results[experiment_name]["results"][method.name] = metrics
     return results

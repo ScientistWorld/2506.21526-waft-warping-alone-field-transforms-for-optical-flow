@@ -2,9 +2,32 @@ from __future__ import annotations
 
 import argparse
 import json
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Iterable
 
 import numpy as np
+
+
+@dataclass(frozen=True)
+class EvalCase:
+    data_dir: Path
+    outputs_dir: Path
+    zero_shot_experiment: str
+    ablation_experiment: str
+
+
+@dataclass(frozen=True)
+class MethodOutput:
+    name: str
+    path: Path
+    role: str
+
+
+KNOWN_NAME_ALIASES = {
+    "waft": "waft_mini",
+    "no_warp": "no_warp_ablation",
+}
 
 
 def _read_metadata(output_dir: Path) -> dict:
@@ -30,6 +53,41 @@ def _checkpoint_param_count_m(output_dir: Path) -> float | None:
         if hasattr(value, "numel"):
             total += int(value.numel())
     return total / 1_000_000.0
+
+
+def canonical_method_name(prediction_path: Path, metadata: dict) -> str:
+    raw_name = metadata.get("method") or prediction_path.parent.name
+    raw_name = str(raw_name).strip() or prediction_path.parent.name
+    return KNOWN_NAME_ALIASES.get(raw_name, raw_name)
+
+
+def infer_role(name: str, metadata: dict) -> str:
+    if name == "zero_flow":
+        return "zero_shot"
+    if metadata.get("use_warp") is False or "no_warp" in name:
+        return "ablation"
+    return "proposed"
+
+
+def discover_methods(outputs_dir: Path) -> dict[str, MethodOutput]:
+    methods: dict[str, MethodOutput] = {}
+    for prediction_path in sorted(outputs_dir.glob("*/predictions.npz")):
+        metadata = _read_metadata(prediction_path.parent)
+        name = canonical_method_name(prediction_path, metadata)
+        methods[name] = MethodOutput(
+            name=name,
+            path=prediction_path,
+            role=infer_role(name, metadata),
+        )
+    return methods
+
+
+def experiment_names_for_method(method: MethodOutput, case: EvalCase) -> list[str]:
+    if method.role == "zero_shot":
+        return [case.zero_shot_experiment]
+    if method.role == "ablation":
+        return [case.ablation_experiment]
+    return [case.zero_shot_experiment, case.ablation_experiment]
 
 
 def compute_metrics(prediction_path: Path, target_flow: np.ndarray) -> dict[str, float]:
@@ -68,6 +126,64 @@ def add_artifact_constraints(metrics: dict[str, float], output_dir: Path) -> dic
     return metrics
 
 
+def score_case(case: EvalCase) -> dict[str, dict[str, dict[str, float]]]:
+    target_flow = np.load(case.data_dir / "val.npz")["flow"].astype(np.float32)
+    results: dict[str, dict[str, dict[str, float]]] = {
+        case.zero_shot_experiment: {"results": {}},
+        case.ablation_experiment: {"results": {}},
+    }
+
+    for method in discover_methods(case.outputs_dir).values():
+        metrics = add_artifact_constraints(compute_metrics(method.path, target_flow), method.path.parent)
+        for experiment_name in experiment_names_for_method(method, case):
+            results[experiment_name]["results"][method.name] = metrics
+    return results
+
+
+def default_cases(args: argparse.Namespace) -> list[EvalCase]:
+    if args.single_case:
+        return [
+            EvalCase(
+                data_dir=Path(args.data_dir),
+                outputs_dir=Path(args.outputs_dir),
+                zero_shot_experiment=args.zero_shot_experiment,
+                ablation_experiment=args.ablation_experiment,
+            )
+        ]
+
+    cases: list[EvalCase] = []
+    standard = [
+        ("data/synthetic_flow", "outputs/synthetic_flow", "synthetic_zero_shot", "warping_ablation"),
+        (
+            "data/synthetic_flow_hard",
+            "outputs/synthetic_flow_hard",
+            "synthetic_hard_zero_shot",
+            "synthetic_hard_warping_ablation",
+        ),
+    ]
+    for data_dir, outputs_dir, zero_exp, ablation_exp in standard:
+        if Path(data_dir, "val.npz").exists() and any(Path(outputs_dir).glob("*/predictions.npz")):
+            cases.append(EvalCase(Path(data_dir), Path(outputs_dir), zero_exp, ablation_exp))
+
+    if not cases:
+        cases.append(
+            EvalCase(
+                data_dir=Path(args.data_dir),
+                outputs_dir=Path(args.outputs_dir),
+                zero_shot_experiment=args.zero_shot_experiment,
+                ablation_experiment=args.ablation_experiment,
+            )
+        )
+    return cases
+
+
+def score_cases(cases: Iterable[EvalCase]) -> dict[str, dict[str, dict[str, float]]]:
+    merged_results: dict[str, dict[str, dict[str, float]]] = {}
+    for case in cases:
+        merged_results.update(score_case(case))
+    return merged_results
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", default="data/synthetic_flow")
@@ -75,28 +191,11 @@ def main() -> None:
     parser.add_argument("--scores", default="scoring/scores.json")
     parser.add_argument("--zero-shot-experiment", default="synthetic_zero_shot")
     parser.add_argument("--ablation-experiment", default="warping_ablation")
+    parser.add_argument("--single-case", action="store_true")
     parser.add_argument("--merge", action="store_true")
     args = parser.parse_args()
 
-    target_flow = np.load(Path(args.data_dir) / "val.npz")["flow"].astype(np.float32)
-    outputs_dir = Path(args.outputs_dir)
-    results: dict[str, dict[str, dict[str, float]]] = {
-        args.zero_shot_experiment: {"results": {}},
-        args.ablation_experiment: {"results": {}},
-    }
-
-    method_paths = {
-        "waft_mini": outputs_dir / "waft" / "predictions.npz",
-        "no_warp_ablation": outputs_dir / "no_warp" / "predictions.npz",
-        "zero_flow": outputs_dir / "zero_flow" / "predictions.npz",
-    }
-    for name, path in method_paths.items():
-        if path.exists():
-            metrics = add_artifact_constraints(compute_metrics(path, target_flow), path.parent)
-            if name in {"waft_mini", "zero_flow"}:
-                results[args.zero_shot_experiment]["results"][name] = metrics
-            if name in {"waft_mini", "no_warp_ablation"}:
-                results[args.ablation_experiment]["results"][name] = metrics
+    results = score_cases(default_cases(args))
 
     score_path = Path(args.scores)
     if args.merge and score_path.exists():

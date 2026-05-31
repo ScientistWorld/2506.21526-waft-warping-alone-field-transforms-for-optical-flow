@@ -39,6 +39,24 @@ def load_json(path: Path) -> dict:
     return json.loads(path.read_text())
 
 
+def checkpoint_param_count_m(output_dir: Path) -> float | None:
+    path = output_dir / "model.pt"
+    if not path.exists():
+        return None
+    try:
+        import torch
+    except ImportError:
+        return None
+    state = torch.load(path, map_location="cpu")
+    if not isinstance(state, dict):
+        return None
+    total = 0
+    for value in state.values():
+        if hasattr(value, "numel"):
+            total += int(value.numel())
+    return total / 1_000_000.0
+
+
 def canonical_method_name(prediction_path: Path, metadata: dict) -> str:
     raw_name = metadata.get("method") or prediction_path.parent.name
     raw_name = str(raw_name).strip() or prediction_path.parent.name
@@ -104,6 +122,18 @@ def compute_metrics(prediction_path: Path, target_flow: np.ndarray, indices: np.
         "large_motion_epe": float(epe_map[large_motion].mean()),
         "endpoint_bias": float(signed_bias),
     }
+
+
+def add_artifact_constraints(metrics: dict[str, float], method: MethodOutput) -> dict[str, float]:
+    metadata = load_json(method.path.parent / "metadata.json")
+    param_count_m = metadata.get("param_count_m")
+    if param_count_m is None:
+        param_count_m = checkpoint_param_count_m(method.path.parent)
+    if param_count_m is None:
+        param_count_m = 0.0
+    metrics["param_count_m"] = float(param_count_m)
+    metrics["train_steps_k"] = float(metadata.get("steps", 0)) / 1000.0
+    return metrics
 
 
 def train_roster(train_scores: Path) -> dict[str, set[str]]:
@@ -184,7 +214,7 @@ def score_cases(
                 missing.extend(f"{experiment_name}:{name}" for name in sorted(allowed_names - present))
 
             for method in selected:
-                metrics = compute_metrics(method.path, target_flow, indices)
+                metrics = add_artifact_constraints(compute_metrics(method.path, target_flow, indices), method)
                 results[experiment_name]["results"][method.name] = metrics
 
     for experiment_name, expected_names in roster.items():

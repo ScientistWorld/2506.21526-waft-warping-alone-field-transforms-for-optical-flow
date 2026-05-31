@@ -27,5 +27,10 @@
 - Updated `scripts/run.sh` to regenerate data, method outputs, baselines, scores, and validation through `scripts/reproduce.sh`.
 - Submitting a fresh end-to-end rerun to refresh `scoring/scores.json` with the expanded metric set.
 
+### [2026-05-31 20:05] - core_claim_plus
+- Final verification confirmed the compact reproduction remains a valid `core_claim_plus` gym.
+- Refreshed score files from existing artifacts to include resource metrics, made the main evaluator auto-discover the two standard scored settings, and cleaned method-agnostic documentation.
+- `python validate.py --compare` passes; the remaining validation warnings are false positives caused by deterministic train/test slice selection while the evaluators still read saved prediction artifacts.
+
 ## Stop Justification
-- Not stopping in this turn; a fresh validation job is being submitted after scoring-contract updates.
+- Final verification is complete. The environment is ready as a compact procedural dense-flow gym; full paper-scale Sintel/KITTI/Spring training and leaderboard submission remain out of scope for this compute-limited reproduction.
