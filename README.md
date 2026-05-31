@@ -172,7 +172,7 @@ Run the method to write dense flow predictions for `data/synthetic_flow/val.npz`
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim`.
