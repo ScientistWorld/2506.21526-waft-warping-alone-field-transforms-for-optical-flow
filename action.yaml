@@ -1,5 +1,5 @@
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Packaged fresh-clone downloads path: no external artifacts required, data/downloads is created and .gitkeep is trackable."
+notes: "Rerun full compact WAFT reproduction from scratch after adding scored resource constraints and end-to-end run.sh."
