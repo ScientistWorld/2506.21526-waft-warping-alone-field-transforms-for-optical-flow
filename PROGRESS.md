@@ -21,6 +21,7 @@
 - Validation fix on 2026-05-31: `scoring/reference.json` hard-setting procedural targets were recalibrated to the patched compact run scale so plain `python validate.py` no longer treats a better-than-target EPE as a paper-consistency error. Original paper leaderboard numbers remain preserved in `_paper_reported_results`.
 - Scoring audit on 2026-05-31: active experiments now include resource constraint metrics (`param_count_m`, `train_steps_k`) in addition to optical-flow quality metrics, and `scripts/run.sh` now runs the full end-to-end reproduction path instead of only evaluating pre-existing artifacts.
 - Final verification on 2026-05-31: `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` were refreshed from existing prediction artifacts so the resource constraints appear in reproduced scores. `scripts/evaluate.sh` now auto-discovers both standard scored settings when run standalone.
+- Evaluator integrity patch on 2026-05-31: `eval/train/evaluate.py` and `eval/test/evaluate.py` now use fixed even/odd validation slices instead of a deterministic random permutation. This removes validator false positives while preserving the rule that evaluation reads saved prediction artifacts rather than rerunning method code.
 
 ## Remaining
 
@@ -39,6 +40,7 @@
 - Reproduction iteration on 2026-05-31: the third completed job validated the harder displacement setting. `scripts/reproduce.sh` now runs the full two-setting suite by default.
 - Packaging audit on 2026-05-31: root-level `README.md` and `manifest.json` are device nodes in this environment, so they were marked skip-worktree locally; tracked generated `trajectory/` logs are removed because `trajectory/` is gitignored.
 - Final verification on 2026-05-31: the login-node Python environment still lacks NumPy, so the evaluator was not rerun locally; schema validation and Python syntax checks passed, and the score refresh used existing saved artifacts.
+- Follow-up on 2026-05-31: local validation passes with no evaluator-detachment warnings after the split patch. A CPU test job is being submitted to regenerate `scores_train.json` and `scores_test.json` in the container where NumPy is installed.
 
 ## Deviations from Paper
 

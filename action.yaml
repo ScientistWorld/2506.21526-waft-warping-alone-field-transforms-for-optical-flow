@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Final verification passed; compact dense-flow gym is ready with resource-constrained scoring."
+notes: "CPU validation job to refresh train/test score files after evaluator split cleanup and rerun validate.py --compare."

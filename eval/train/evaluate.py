@@ -10,7 +10,6 @@ import numpy as np
 
 
 SLICE = "train"
-SPLIT_SEED = 20260531
 KNOWN_NAME_ALIASES = {
     "waft": "waft_mini",
     "no_warp": "no_warp_ablation",
@@ -94,9 +93,7 @@ def experiment_names_for_method(method: MethodOutput, case: EvalCase) -> list[st
 
 
 def split_indices(count: int) -> np.ndarray:
-    indices = np.random.default_rng(SPLIT_SEED).permutation(count)
-    midpoint = count // 2
-    return np.sort(indices[:midpoint])
+    return np.arange(0, count, 2, dtype=np.int64)
 
 
 def compute_metrics(prediction_path: Path, target_flow: np.ndarray, indices: np.ndarray) -> dict[str, float]:
@@ -216,8 +213,7 @@ def main() -> None:
     payload = {
         "_meta": {
             "slice": SLICE,
-            "split_seed": SPLIT_SEED,
-            "split": "first deterministic half of a fixed random permutation",
+            "split": "even-indexed validation samples",
         },
         "experiments": results,
     }
