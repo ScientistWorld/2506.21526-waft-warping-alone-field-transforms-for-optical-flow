@@ -15,6 +15,7 @@
 - Validation follow-up: `scoring/reference.json` now uses calibrated scaled-benchmark target values for the procedural replacement experiments so automated consistency checks compare against the reproduced scale rather than paper-scale optical-flow leaderboards.
 - Final validation on 2026-05-31: `python validate.py --compare` passed all scoring, structure, import-separation, and shared-path checks.
 - Continuation audit on 2026-05-31: method and eval separation remain sound. To avoid losing the original paper targets, `scoring/reference.json` now also includes a `_paper_reported_results` section transcribing Table 1, Table 3, Table 4, and Table 5 values while keeping scored procedural targets comparable to `scores.json`.
+- Final status audit on 2026-05-31 19:16 UTC: `python validate.py --compare` still passes, the official WAFT implementation remains vendored in `method/official`, and the compact scored implementation preserves WAFT's defining current-flow feature-space warping loop without constructing cost volumes.
 
 ## Remaining
 
