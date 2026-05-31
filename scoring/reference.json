@@ -5,9 +5,13 @@
       "weight": 0.4,
       "primary_metric": "epe",
       "metrics": {
-        "epe": {"higher_is_better": false, "coefficient": 1.0},
-        "px1_accuracy": {"higher_is_better": true, "coefficient": 0.3},
-        "fl_all": {"higher_is_better": false, "coefficient": 0.4}
+        "epe": {"higher_is_better": false, "coefficient": 1.0, "description": "Mean endpoint error over all pixels in the slice."},
+        "px1_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of pixels whose endpoint error is below one pixel."},
+        "fl_all": {"higher_is_better": false, "coefficient": 0.4, "description": "KITTI-style percentage of outlier pixels using absolute and relative endpoint-error thresholds."},
+        "epe_p90": {"higher_is_better": false, "coefficient": 0.45, "description": "Ninetieth-percentile endpoint error, included to expose methods that improve the mean while leaving a bad tail."},
+        "small_motion_epe": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean endpoint error on pixels at or below the slice median ground-truth motion magnitude."},
+        "large_motion_epe": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean endpoint error on pixels above the slice median ground-truth motion magnitude."},
+        "endpoint_bias": {"higher_is_better": false, "coefficient": 0.2, "description": "Magnitude of the signed average flow residual, included to catch systematic directional drift."}
       },
       "results": {
         "zero_flow": {"type": "baseline", "epe": 3.3, "px1_accuracy": 0.05, "fl_all": 80.0},
@@ -19,9 +23,13 @@
       "weight": 0.25,
       "primary_metric": "epe",
       "metrics": {
-        "epe": {"higher_is_better": false, "coefficient": 1.0},
-        "px1_accuracy": {"higher_is_better": true, "coefficient": 0.3},
-        "fl_all": {"higher_is_better": false, "coefficient": 0.4}
+        "epe": {"higher_is_better": false, "coefficient": 1.0, "description": "Mean endpoint error over all pixels in the slice."},
+        "px1_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of pixels whose endpoint error is below one pixel."},
+        "fl_all": {"higher_is_better": false, "coefficient": 0.4, "description": "KITTI-style percentage of outlier pixels using absolute and relative endpoint-error thresholds."},
+        "epe_p90": {"higher_is_better": false, "coefficient": 0.45, "description": "Ninetieth-percentile endpoint error, included to expose methods that improve the mean while leaving a bad tail."},
+        "small_motion_epe": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean endpoint error on pixels at or below the slice median ground-truth motion magnitude."},
+        "large_motion_epe": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean endpoint error on pixels above the slice median ground-truth motion magnitude."},
+        "endpoint_bias": {"higher_is_better": false, "coefficient": 0.2, "description": "Magnitude of the signed average flow residual, included to catch systematic directional drift."}
       },
       "results": {
         "no_warp_ablation": {"type": "baseline", "epe": 0.7, "px1_accuracy": 0.80, "fl_all": 1.0},
@@ -33,9 +41,13 @@
       "weight": 0.2,
       "primary_metric": "epe",
       "metrics": {
-        "epe": {"higher_is_better": false, "coefficient": 1.0},
-        "px1_accuracy": {"higher_is_better": true, "coefficient": 0.3},
-        "fl_all": {"higher_is_better": false, "coefficient": 0.4}
+        "epe": {"higher_is_better": false, "coefficient": 1.0, "description": "Mean endpoint error over all pixels in the slice."},
+        "px1_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of pixels whose endpoint error is below one pixel."},
+        "fl_all": {"higher_is_better": false, "coefficient": 0.4, "description": "KITTI-style percentage of outlier pixels using absolute and relative endpoint-error thresholds."},
+        "epe_p90": {"higher_is_better": false, "coefficient": 0.45, "description": "Ninetieth-percentile endpoint error, included to expose methods that improve the mean while leaving a bad tail."},
+        "small_motion_epe": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean endpoint error on pixels at or below the slice median ground-truth motion magnitude."},
+        "large_motion_epe": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean endpoint error on pixels above the slice median ground-truth motion magnitude."},
+        "endpoint_bias": {"higher_is_better": false, "coefficient": 0.2, "description": "Magnitude of the signed average flow residual, included to catch systematic directional drift."}
       },
       "results": {
         "zero_flow": {"type": "baseline", "epe": 5.0, "px1_accuracy": 0.03, "fl_all": 85.0},
@@ -47,9 +59,13 @@
       "weight": 0.15,
       "primary_metric": "epe",
       "metrics": {
-        "epe": {"higher_is_better": false, "coefficient": 1.0},
-        "px1_accuracy": {"higher_is_better": true, "coefficient": 0.3},
-        "fl_all": {"higher_is_better": false, "coefficient": 0.4}
+        "epe": {"higher_is_better": false, "coefficient": 1.0, "description": "Mean endpoint error over all pixels in the slice."},
+        "px1_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of pixels whose endpoint error is below one pixel."},
+        "fl_all": {"higher_is_better": false, "coefficient": 0.4, "description": "KITTI-style percentage of outlier pixels using absolute and relative endpoint-error thresholds."},
+        "epe_p90": {"higher_is_better": false, "coefficient": 0.45, "description": "Ninetieth-percentile endpoint error, included to expose methods that improve the mean while leaving a bad tail."},
+        "small_motion_epe": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean endpoint error on pixels at or below the slice median ground-truth motion magnitude."},
+        "large_motion_epe": {"higher_is_better": false, "coefficient": 0.35, "description": "Mean endpoint error on pixels above the slice median ground-truth motion magnitude."},
+        "endpoint_bias": {"higher_is_better": false, "coefficient": 0.2, "description": "Magnitude of the signed average flow residual, included to catch systematic directional drift."}
       },
       "results": {
         "no_warp_ablation": {"type": "baseline", "epe": 1.1, "px1_accuracy": 0.55, "fl_all": 3.0},

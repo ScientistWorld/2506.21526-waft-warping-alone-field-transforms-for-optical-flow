@@ -87,13 +87,22 @@ def compute_metrics(prediction_path: Path, target_flow: np.ndarray, indices: np.
         raise ValueError(f"Prediction shape {pred.shape} does not match target {target_flow.shape}")
     pred_slice = pred[indices]
     target_slice = target_flow[indices]
-    epe_map = np.linalg.norm(pred_slice - target_slice, axis=1)
+    residual = pred_slice - target_slice
+    epe_map = np.linalg.norm(residual, axis=1)
     mag = np.maximum(np.linalg.norm(target_slice, axis=1), 1e-6)
     fl = np.logical_and(epe_map > 3.0, (epe_map / mag) > 0.05)
+    motion_threshold = float(np.median(mag))
+    small_motion = mag <= motion_threshold
+    large_motion = mag > motion_threshold
+    signed_bias = np.linalg.norm(residual.mean(axis=(0, 2, 3)))
     return {
         "epe": float(epe_map.mean()),
         "px1_accuracy": float((epe_map < 1.0).mean()),
         "fl_all": float(100.0 * fl.mean()),
+        "epe_p90": float(np.quantile(epe_map, 0.90)),
+        "small_motion_epe": float(epe_map[small_motion].mean()),
+        "large_motion_epe": float(epe_map[large_motion].mean()),
+        "endpoint_bias": float(signed_bias),
     }
 
 
