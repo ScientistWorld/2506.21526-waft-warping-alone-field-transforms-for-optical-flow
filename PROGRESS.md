@@ -4,7 +4,7 @@
 
 - Paper analysis is complete for the core claim.
 - `method/official` contains the official WAFT implementation cloned from the authors' repository.
-- `method/mini_waft.py` implements a compact WAFT variant that preserves the paper's defining computation: no cost volume, feature-space warping using the current flow estimate, and recurrent transformer-based flow updates.
+- `method/mini_waft.py` implements a compact WAFT variant that preserves the paper's defining computation: no cost volume, feature-space warping using the current flow estimate, recurrent transformer-based flow updates, the paper-style 6-channel flow/uncertainty head, Mixture-of-Laplace training loss, and learned convex upsampling.
 - `eval/evaluate_predictions.py` scores saved flow predictions without importing from `method/`.
 
 ## Results
@@ -17,11 +17,13 @@
 - Continuation audit on 2026-05-31: method and eval separation remain sound. To avoid losing the original paper targets, `scoring/reference.json` now also includes a `_paper_reported_results` section transcribing Table 1, Table 3, Table 4, and Table 5 values while keeping scored procedural targets comparable to `scores.json`.
 - Final status audit on 2026-05-31 19:16 UTC: `python validate.py --compare` still passes, the official WAFT implementation remains vendored in `method/official`, and the compact scored implementation preserves WAFT's defining current-flow feature-space warping loop without constructing cost volumes.
 - Continuation audit fix on 2026-05-31 19:19 UTC: the compact scored implementation now includes the paper-specific 6-channel residual-flow/uncertainty head, Mixture-of-Laplace negative log-likelihood, and learned convex 2x upsampling. The next submitted job reruns the two-setting benchmark from scratch with this closer implementation.
+- Fourth compute-node run restored `core_claim_plus` with the patched implementation. On max displacement 4, WAFT EPE was 0.395 versus zero-flow 3.372 and no-warp 0.751. On max displacement 6, WAFT EPE was 0.566 versus zero-flow 5.059 and no-warp 1.093. The same run passed `python validate.py --compare`.
 
 ## Remaining
 
 - Full paper-scale training and benchmark submission remain out of scope for this compact reproduction because they require large public optical-flow datasets, pretrained encoders, and long schedules.
 - Higher milestones would require reproducing additional paper tables such as full Sintel/KITTI/Spring leaderboard evaluations and memory/latency comparisons.
+- The current packaged environment is complete for `core_claim_plus` and can be reused by future agents to improve the compact WAFT reproduction.
 
 ## Issues
 
