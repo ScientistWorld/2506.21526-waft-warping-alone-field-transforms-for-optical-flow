@@ -13,6 +13,7 @@
 - Second compute-node run reached `core_claim` on the scaled benchmark. WAFT EPE was 0.458 versus zero-flow EPE 3.372, and WAFT EPE was 0.458 versus no-warp ablation EPE 0.656. WAFT also improved Fl-all from 60.176 for zero-flow and 0.163 for no-warp to 0.034.
 - Third compute-node run reached `core_claim_plus` by reproducing the effect on two displacement settings. On max displacement 4, WAFT EPE was 0.444 versus zero-flow 3.372 and no-warp 0.644. On max displacement 6, WAFT EPE was 0.812 versus zero-flow 5.059 and no-warp 1.500.
 - Validation follow-up: `scoring/reference.json` now uses calibrated scaled-benchmark target values for the procedural replacement experiments so automated consistency checks compare against the reproduced scale rather than paper-scale optical-flow leaderboards.
+- Final validation on 2026-05-31: `python validate.py --compare` passed all scoring, structure, import-separation, and shared-path checks.
 
 ## Remaining
 
