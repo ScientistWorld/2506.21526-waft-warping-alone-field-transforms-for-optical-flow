@@ -42,5 +42,12 @@
 - Renamed the scored ablation surface to method-neutral component-ablation names while preserving the same metrics and reproduced values.
 - Submitting a CPU refresh job because the login-node Python lacks NumPy and train/test score files must be regenerated under the patched evaluator.
 
+### [2026-05-31 20:23] - core_claim_plus
+- CPU refresh job `ab799b5d-768` completed successfully and regenerated train/test evaluation artifacts in the packaged container.
+- `python validate.py` and `python validate.py --compare` both pass with import separation, artifact-driven evaluation, train/test independence, and shared-path checks all OK.
+- Final wrap-up documentation was completed for targets, experiment descriptions, scientist constraints, research direction, progress, and verification.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim_plus`. The compact reproduction implements the paper's core WAFT-style computation and demonstrates the central claim on two deterministic procedural dense-flow settings: the full reproduced method improves endpoint error over trivial zero-flow baselines and over a same-budget component ablation, while reporting parameter-count and training-step constraints.
+- The workspace is ready as a compact research gym: data generation is self-contained, evaluation reads saved prediction artifacts, method/eval/data boundaries validate cleanly, and train/test scoring artifacts are present.
+- Work stops short of `secondary_claims` or higher because full paper-scale Sintel/KITTI/Spring/TartanAir training, pretrained encoder comparisons, and leaderboard evaluations require substantially larger datasets and schedules than the available budget.

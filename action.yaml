@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim_plus
-notes: "CPU validation job to refresh train/test scores after method-neutral ablation rename and evaluator split cleanup."
+notes: "Final verification passed; compact core_claim_plus research gym is packaged and documented."
