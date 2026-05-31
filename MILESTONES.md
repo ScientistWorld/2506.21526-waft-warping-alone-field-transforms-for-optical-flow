@@ -16,4 +16,3 @@
 
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
-- Full paper-scale benchmark reproduction remains out of scope for this compact environment because it requires large optical-flow datasets, pretrained encoders, and long training schedules, but the implemented method and benchmark support the paper's central claim beyond the minimum setting.
