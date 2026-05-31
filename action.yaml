@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "CPU post-hoc scoring: run evaluate_train.sh and evaluate_test.sh over saved final method outputs."
+notes: "Deterministic 50/50 synthetic validation split; 56 train metrics, 56 test metrics; train/test EPE comparable with waft_mini test easier by ~18-25%, baselines stable; no nulls or roster mismatches."
