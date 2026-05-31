@@ -35,5 +35,4 @@
 - On the harder max-displacement-6 setting, WAFT reached EPE 0.812 versus zero-flow 5.059 and no-warp 1.500, extending the central claim beyond the minimum experiment.
 
 ## Stop Justification
-
-Stopped at `core_claim_plus` after reproducing the central WAFT feature-warping claim on two deterministic dense-flow settings with honest saved-output evaluation. Further progress would require much larger paper-scale dataset training and benchmark-specific evaluations, which are outside the compact compute budget for this reusable environment.
+- Completed at milestone `core_claim_plus`.
