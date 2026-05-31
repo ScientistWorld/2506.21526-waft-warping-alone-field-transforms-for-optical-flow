@@ -33,4 +33,4 @@
 - `python validate.py --compare` passes; the remaining validation warnings are false positives caused by deterministic train/test slice selection while the evaluators still read saved prediction artifacts.
 
 ## Stop Justification
-- Final verification is complete. The environment is ready as a compact procedural dense-flow gym; full paper-scale Sintel/KITTI/Spring training and leaderboard submission remain out of scope for this compute-limited reproduction.
+- Completed at milestone `core_claim_plus`.
