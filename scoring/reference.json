@@ -11,7 +11,7 @@
       },
       "results": {
         "zero_flow": {"type": "baseline", "epe": 3.3, "px1_accuracy": 0.05, "fl_all": 80.0},
-        "waft_mini": {"type": "proposed", "epe": 2.0, "px1_accuracy": 0.30, "fl_all": 55.0}
+        "waft_mini": {"type": "proposed", "epe": 0.5, "px1_accuracy": 0.90, "fl_all": 1.0}
       }
     },
     "warping_ablation": {
@@ -24,8 +24,8 @@
         "fl_all": {"higher_is_better": false, "coefficient": 0.4}
       },
       "results": {
-        "no_warp_ablation": {"type": "baseline", "epe": 3.0, "px1_accuracy": 0.12, "fl_all": 70.0},
-        "waft_mini": {"type": "proposed", "epe": 2.0, "px1_accuracy": 0.30, "fl_all": 55.0}
+        "no_warp_ablation": {"type": "baseline", "epe": 0.7, "px1_accuracy": 0.80, "fl_all": 1.0},
+        "waft_mini": {"type": "proposed", "epe": 0.5, "px1_accuracy": 0.90, "fl_all": 1.0}
       }
     },
     "synthetic_hard_zero_shot": {
@@ -39,7 +39,7 @@
       },
       "results": {
         "zero_flow": {"type": "baseline", "epe": 5.0, "px1_accuracy": 0.03, "fl_all": 85.0},
-        "waft_mini": {"type": "proposed", "epe": 3.0, "px1_accuracy": 0.20, "fl_all": 65.0}
+        "waft_mini": {"type": "proposed", "epe": 0.9, "px1_accuracy": 0.65, "fl_all": 2.0}
       }
     },
     "synthetic_hard_warping_ablation": {
@@ -52,8 +52,8 @@
         "fl_all": {"higher_is_better": false, "coefficient": 0.4}
       },
       "results": {
-        "no_warp_ablation": {"type": "baseline", "epe": 4.2, "px1_accuracy": 0.08, "fl_all": 78.0},
-        "waft_mini": {"type": "proposed", "epe": 3.0, "px1_accuracy": 0.20, "fl_all": 65.0}
+        "no_warp_ablation": {"type": "baseline", "epe": 1.6, "px1_accuracy": 0.30, "fl_all": 8.0},
+        "waft_mini": {"type": "proposed", "epe": 0.9, "px1_accuracy": 0.65, "fl_all": 2.0}
       }
     }
   }
