@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: submit
 gpus: 1
-test: false
+test: true
 milestone: core_claim
-notes: ""
+notes: "Rerun the full two-setting WAFT reproduction after patching the compact method to use the paper-style 6-channel flow/uncertainty head, Mixture-of-Laplace loss, and learned convex upsampling. Expect to restore core_claim_plus if WAFT still beats zero-flow and no-warp on both settings."
