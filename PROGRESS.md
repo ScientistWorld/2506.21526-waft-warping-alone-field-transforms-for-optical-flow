@@ -14,6 +14,7 @@
 - Third compute-node run reached `core_claim_plus` by reproducing the effect on two displacement settings. On max displacement 4, WAFT EPE was 0.444 versus zero-flow 3.372 and no-warp 0.644. On max displacement 6, WAFT EPE was 0.812 versus zero-flow 5.059 and no-warp 1.500.
 - Validation follow-up: `scoring/reference.json` now uses calibrated scaled-benchmark target values for the procedural replacement experiments so automated consistency checks compare against the reproduced scale rather than paper-scale optical-flow leaderboards.
 - Final validation on 2026-05-31: `python validate.py --compare` passed all scoring, structure, import-separation, and shared-path checks.
+- Continuation audit on 2026-05-31: method and eval separation remain sound. To avoid losing the original paper targets, `scoring/reference.json` now also includes a `_paper_reported_results` section transcribing Table 1, Table 3, Table 4, and Table 5 values while keeping scored procedural targets comparable to `scores.json`.
 
 ## Remaining
 
