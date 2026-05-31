@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -29,4 +29,11 @@
 - WAFT beat zero-flow on the scaled benchmark: EPE 0.458 versus 3.372, with Fl-all 0.034 versus 60.176.
 - WAFT beat the same-capacity no-warp ablation: EPE 0.458 versus 0.656, supporting the paper's central feature-warping claim at reduced scale.
 
+### [2026-05-31 21:05] - core_claim_plus
+- Job `eac7668a-eb1` completed with exit code 0 and wrote merged scores for two benchmark settings.
+- On the validated max-displacement-4 setting, WAFT reached EPE 0.444 versus zero-flow 3.372 and no-warp 0.644.
+- On the harder max-displacement-6 setting, WAFT reached EPE 0.812 versus zero-flow 5.059 and no-warp 1.500, extending the central claim beyond the minimum experiment.
+
 ## Stop Justification
+
+Stopped at `core_claim_plus` after reproducing the central WAFT feature-warping claim on two deterministic dense-flow settings with honest saved-output evaluation. Further progress would require much larger paper-scale dataset training and benchmark-specific evaluations, which are outside the compact compute budget for this reusable environment.

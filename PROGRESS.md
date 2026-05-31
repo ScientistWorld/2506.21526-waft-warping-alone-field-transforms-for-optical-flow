@@ -11,13 +11,12 @@
 
 - First compute-node run completed end-to-end, reaching `method_runs`, but did not support the core claim. With 300 steps on the initial synthetic setting, WAFT EPE was 6.834, zero-flow EPE was 6.745, and the no-warp ablation EPE was 6.836.
 - Second compute-node run reached `core_claim` on the scaled benchmark. WAFT EPE was 0.458 versus zero-flow EPE 3.372, and WAFT EPE was 0.458 versus no-warp ablation EPE 0.656. WAFT also improved Fl-all from 60.176 for zero-flow and 0.163 for no-warp to 0.034.
-- The next run adds a larger-displacement setting and writes both settings into `scoring/scores.json` to test whether the result reaches `core_claim_plus`.
+- Third compute-node run reached `core_claim_plus` by reproducing the effect on two displacement settings. On max displacement 4, WAFT EPE was 0.444 versus zero-flow 3.372 and no-warp 0.644. On max displacement 6, WAFT EPE was 0.812 versus zero-flow 5.059 and no-warp 1.500.
 
 ## Remaining
 
-- Run the multi-setting reproduction job.
-- Inspect whether WAFT remains ahead of zero-flow and no-warp baselines on the harder displacement setting.
-- If the harder run succeeds, update the milestone to `core_claim_plus`; otherwise keep `core_claim` and tune the harder setting without changing the algorithm.
+- Full paper-scale training and benchmark submission remain out of scope for this compact reproduction because they require large public optical-flow datasets, pretrained encoders, and long schedules.
+- Higher milestones would require reproducing additional paper tables such as full Sintel/KITTI/Spring leaderboard evaluations and memory/latency comparisons.
 
 ## Issues
 
@@ -27,9 +26,10 @@
 - Environment fix on 2026-05-31: setup failed because `python -m uv` was unavailable. `environment/setup.sh` now uses the `uv` executable when present and falls back to `python3 -m pip`.
 - Reproduction iteration on 2026-05-31: the first completed job showed near-zero-flow predictions. The compact update module now receives explicit normalized coordinates, matching the positional information available in transformer dense-prediction backbones, and the next job uses a smaller displacement range.
 - Reproduction iteration on 2026-05-31: the second completed job validated the scaled core claim. Evaluation now supports named multi-setting score merges, and the next job runs both the validated setting and a harder displacement setting.
+- Reproduction iteration on 2026-05-31: the third completed job validated the harder displacement setting. `scripts/reproduce.sh` now runs the full two-setting suite by default.
 
 ## Deviations from Paper
 
 - **Datasets**: the paper trains on TartanAir, FlyingChairs, FlyingThings, KITTI, Sintel, HD1K, and Spring. The initial reproduction uses deterministic procedural image pairs with exact dense flow because the paper-scale datasets and schedules are too large for a first validation job.
 - **Model scale**: the paper uses large pretrained encoders such as Twins, Depth Anything v2, and DINOv3 with a DPT-style update module. The initial reproduction uses a compact encoder and one-layer transformer update to fit the compute budget while preserving WAFT's computation: feature-space warping by current flow and recurrent updates without a cost volume.
-- **Training schedule**: the paper uses tens to hundreds of thousands of steps. The initial job uses a smaller step budget to establish `method_runs` and, if the effect is clear, `core_claim` on the scaled benchmark.
+- **Training schedule**: the paper uses tens to hundreds of thousands of steps. The compact suite uses 1200 steps for the max-displacement-4 setting and 1500 steps for the max-displacement-6 setting.
