@@ -1,7 +1,7 @@
 {
   "experiments": {
     "synthetic_zero_shot": {
-      "description": "Scaled optical-flow benchmark using deterministic procedural data; compares recurrent flow prediction against a trivial zero-flow baseline.",
+      "description": "Scaled optical-flow benchmark for the reproduction. Reference values are target ranges for the procedural substitute, not paper leaderboard numbers; paper-reported values are documented in briefing/evaluation.md and PROGRESS.md.",
       "weight": 0.55,
       "primary_metric": "epe",
       "metrics": {
@@ -15,7 +15,7 @@
       }
     },
     "warping_ablation": {
-      "description": "Ablation testing whether current-flow feature-space warping improves iterative refinement under the same model size and training budget.",
+      "description": "Ablation testing whether current-flow feature-space warping improves iterative refinement under the same model size and training budget. Paper Table 5 reports the same qualitative ablation: WAFT-DAv2-a1 Spring sub-val EPE 0.27 versus refine-without-warp EPE 0.58.",
       "weight": 0.45,
       "primary_metric": "epe",
       "metrics": {

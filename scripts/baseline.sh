@@ -25,7 +25,7 @@ python method/train_mini_waft.py \
   --batch-size "${BATCH_SIZE:-16}" \
   --dim "${MODEL_DIM:-64}" \
   --iters "${ITERS:-5}" \
-  --seed 11 \
+  --seed 7 \
   --no-warp
 
 bash scripts/evaluate.sh

@@ -85,10 +85,13 @@ def make_dataset(count: int, size: int, max_disp: float, seed: int) -> dict[str,
     for _ in range(count):
         img = _make_texture(rng, size)
         flo = _make_flow(rng, size, max_disp)
+        # Construct frame 2 so that sampling I2 at p + flow(p) reconstructs
+        # I1(p), matching the feature-warping convention used by optical-flow
+        # estimators such as RAFT and WAFT.
         with torch.no_grad():
             warped = backward_warp(
                 torch.from_numpy(img[None]),
-                torch.from_numpy(flo[None]),
+                torch.from_numpy((-flo)[None]),
             )[0].numpy()
         image1.append(img)
         image2.append(warped.astype(np.float32))

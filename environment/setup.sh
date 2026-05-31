@@ -16,7 +16,11 @@
 
 set -e
 
-uv pip install --system \
+if ! command -v uv >/dev/null 2>&1; then
+  python -m pip install uv
+fi
+
+python -m uv pip install --system \
   numpy \
   torch \
   torchvision \
