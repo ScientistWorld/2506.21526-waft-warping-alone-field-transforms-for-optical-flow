@@ -25,11 +25,16 @@ class FlowDataset(Dataset):
         return self.image1[index], self.image2[index], self.flow[index]
 
 
-def sequence_loss(predictions: list[torch.Tensor], flow: torch.Tensor, gamma: float = 0.85) -> torch.Tensor:
+def sequence_loss(output: dict[str, list[torch.Tensor]], flow: torch.Tensor, gamma: float = 0.85) -> torch.Tensor:
     loss = 0.0
-    for i, pred in enumerate(predictions):
-        weight = gamma ** (len(predictions) - i - 1)
-        loss = loss + weight * endpoint_error(pred, flow)
+    nf_predictions = output["nf"]
+    for i, nf_loss in enumerate(nf_predictions):
+        weight = gamma ** (len(nf_predictions) - i - 1)
+        finite = (~torch.isnan(nf_loss.detach())) & (~torch.isinf(nf_loss.detach()))
+        if finite.any():
+            loss = loss + weight * nf_loss[finite].mean()
+        else:
+            loss = loss + 0.0 * nf_loss.sum()
     return loss
 
 
@@ -41,7 +46,7 @@ def predict(model: MiniWAFT, loader: DataLoader, device: torch.device) -> tuple[
         image1 = image1.to(device)
         image2 = image2.to(device)
         flow = flow.to(device)
-        pred = model(image1, image2)[-1]
+        pred = model(image1, image2)["flow"][-1]
         epe_map = torch.linalg.vector_norm(pred - flow, dim=1)
         mag = torch.linalg.vector_norm(flow, dim=1).clamp_min(1e-6)
         outlier = ((epe_map > 3.0) & ((epe_map / mag) > 0.05)).float()
@@ -67,6 +72,8 @@ def main() -> None:
     parser.add_argument("--dim", type=int, default=64)
     parser.add_argument("--iters", type=int, default=5)
     parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--var-min", type=float, default=-4.0)
+    parser.add_argument("--var-max", type=float, default=4.0)
     parser.add_argument("--no-warp", action="store_true")
     args = parser.parse_args()
 
@@ -79,7 +86,13 @@ def main() -> None:
     train_loader = DataLoader(train_set, batch_size=args.batch_size, shuffle=True, drop_last=True, generator=generator)
     val_loader = DataLoader(val_set, batch_size=args.batch_size, shuffle=False)
 
-    model = MiniWAFT(dim=args.dim, iters=args.iters, use_warp=not args.no_warp).to(device)
+    model = MiniWAFT(
+        dim=args.dim,
+        iters=args.iters,
+        use_warp=not args.no_warp,
+        var_min=args.var_min,
+        var_max=args.var_max,
+    ).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
     model.train()
     iterator = iter(train_loader)
@@ -94,8 +107,8 @@ def main() -> None:
         image2 = image2.to(device)
         flow = flow.to(device)
         opt.zero_grad(set_to_none=True)
-        preds = model(image1, image2)
-        loss = sequence_loss(preds, flow)
+        output = model(image1, image2, flow_gt=flow)
+        loss = sequence_loss(output, flow)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
@@ -115,6 +128,9 @@ def main() -> None:
         "dim": args.dim,
         "iters": args.iters,
         "seed": args.seed,
+        "loss": "mixture_of_laplace",
+        "var_min": args.var_min,
+        "var_max": args.var_max,
         "use_warp": not args.no_warp,
         "training_history": history,
         "quick_metrics": metrics,

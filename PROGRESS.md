@@ -16,6 +16,7 @@
 - Final validation on 2026-05-31: `python validate.py --compare` passed all scoring, structure, import-separation, and shared-path checks.
 - Continuation audit on 2026-05-31: method and eval separation remain sound. To avoid losing the original paper targets, `scoring/reference.json` now also includes a `_paper_reported_results` section transcribing Table 1, Table 3, Table 4, and Table 5 values while keeping scored procedural targets comparable to `scores.json`.
 - Final status audit on 2026-05-31 19:16 UTC: `python validate.py --compare` still passes, the official WAFT implementation remains vendored in `method/official`, and the compact scored implementation preserves WAFT's defining current-flow feature-space warping loop without constructing cost volumes.
+- Continuation audit fix on 2026-05-31 19:19 UTC: the compact scored implementation now includes the paper-specific 6-channel residual-flow/uncertainty head, Mixture-of-Laplace negative log-likelihood, and learned convex 2x upsampling. The next submitted job reruns the two-setting benchmark from scratch with this closer implementation.
 
 ## Remaining
 
