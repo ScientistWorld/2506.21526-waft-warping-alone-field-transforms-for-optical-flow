@@ -1,0 +1,32 @@
+{
+  "experiments": {
+    "synthetic_zero_shot": {
+      "results": {
+        "waft_mini": {
+          "epe": 6.833991050720215,
+          "px1_accuracy": 0.013336181640625,
+          "fl_all": 89.50386047363281
+        },
+        "zero_flow": {
+          "epe": 6.744743347167969,
+          "px1_accuracy": 0.01506805419921875,
+          "fl_all": 89.59732055664062
+        }
+      }
+    },
+    "warping_ablation": {
+      "results": {
+        "waft_mini": {
+          "epe": 6.833991050720215,
+          "px1_accuracy": 0.013336181640625,
+          "fl_all": 89.50386047363281
+        },
+        "no_warp_ablation": {
+          "epe": 6.836245536804199,
+          "px1_accuracy": 0.01323699951171875,
+          "fl_all": 89.4989013671875
+        }
+      }
+    }
+  }
+}
