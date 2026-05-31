@@ -56,6 +56,6 @@ else
   export MODEL_DIM="${MODEL_DIM:-64}"
   export ITERS="${ITERS:-5}"
 
-  run_case synthetic_flow 4 1200 512 synthetic_zero_shot warping_ablation
-  run_case synthetic_flow_hard 6 1500 768 synthetic_hard_zero_shot synthetic_hard_warping_ablation
+  run_case synthetic_flow 4 1200 512 synthetic_zero_shot component_ablation
+  run_case synthetic_flow_hard 6 1500 768 synthetic_hard_zero_shot synthetic_hard_component_ablation
 fi

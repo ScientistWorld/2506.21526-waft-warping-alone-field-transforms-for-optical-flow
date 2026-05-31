@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "CPU validation job to refresh train/test score files after evaluator split cleanup and rerun validate.py --compare."
+notes: "CPU validation job to refresh train/test scores after method-neutral ablation rename and evaluator split cleanup."

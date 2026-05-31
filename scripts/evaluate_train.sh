@@ -16,7 +16,7 @@ eval_args=(
   --outputs-dir "${OUTPUTS_DIR:-outputs}"
   --scores "${SCORES_PATH:-scoring/scores_train.json}"
   --zero-shot-experiment "${ZERO_SHOT_EXPERIMENT:-synthetic_zero_shot}"
-  --ablation-experiment "${ABLATION_EXPERIMENT:-warping_ablation}"
+  --ablation-experiment "${ABLATION_EXPERIMENT:-component_ablation}"
 )
 
 if [ -n "${DATA_DIR:-}" ] || [ -n "${OUTPUTS_DIR:-}" ] || [ -n "${ZERO_SHOT_EXPERIMENT:-}" ] || [ -n "${ABLATION_EXPERIMENT:-}" ]; then

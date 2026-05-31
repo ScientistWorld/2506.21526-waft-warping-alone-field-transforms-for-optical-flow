@@ -8,7 +8,7 @@ Tests whether a dense-flow model can estimate nontrivial held-out motion fields 
 - **Supporting quality metrics**: `px1_accuracy`, `fl_all`, `epe_p90`, `small_motion_epe`, `large_motion_epe`, `endpoint_bias`
 - **Constraint metrics**: `param_count_m` and `train_steps_k` (lower is better)
 
-## Ablation + Constraint: warping_ablation
+## Ablation + Constraint: component_ablation
 
 Tests whether the controlled full system improves over a same-budget variant that removes the paper's key source of benefit.
 
@@ -24,7 +24,7 @@ Tests whether dense-flow estimation remains useful when the held-out motion rang
 - **Supporting quality metrics**: `px1_accuracy`, `fl_all`, `epe_p90`, `small_motion_epe`, `large_motion_epe`, `endpoint_bias`
 - **Constraint metrics**: `param_count_m` and `train_steps_k` (lower is better)
 
-## Ablation + Constraint: synthetic_hard_warping_ablation
+## Ablation + Constraint: synthetic_hard_component_ablation
 
 Tests whether the controlled ablation still falls behind under the harder displacement setting.
 

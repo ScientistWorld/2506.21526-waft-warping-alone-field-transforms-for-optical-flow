@@ -22,6 +22,7 @@
 - Scoring audit on 2026-05-31: active experiments now include resource constraint metrics (`param_count_m`, `train_steps_k`) in addition to optical-flow quality metrics, and `scripts/run.sh` now runs the full end-to-end reproduction path instead of only evaluating pre-existing artifacts.
 - Final verification on 2026-05-31: `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` were refreshed from existing prediction artifacts so the resource constraints appear in reproduced scores. `scripts/evaluate.sh` now auto-discovers both standard scored settings when run standalone.
 - Evaluator integrity patch on 2026-05-31: `eval/train/evaluate.py` and `eval/test/evaluate.py` now use fixed even/odd validation slices instead of a deterministic random permutation. This removes validator false positives while preserving the rule that evaluation reads saved prediction artifacts rather than rerunning method code.
+- Final verification patch on 2026-05-31: active ablation experiment names and the controlled-ablation method key were renamed to method-neutral `component_*` labels so the method-agnostic scoring/docs do not expose the paper's specific mechanism to from-scratch agents.
 
 ## Remaining
 
@@ -41,6 +42,7 @@
 - Packaging audit on 2026-05-31: root-level `README.md` and `manifest.json` are device nodes in this environment, so they were marked skip-worktree locally; tracked generated `trajectory/` logs are removed because `trajectory/` is gitignored.
 - Final verification on 2026-05-31: the login-node Python environment still lacks NumPy, so the evaluator was not rerun locally; schema validation and Python syntax checks passed, and the score refresh used existing saved artifacts.
 - Follow-up on 2026-05-31: local validation passes with no evaluator-detachment warnings after the split patch. A CPU test job is being submitted to regenerate `scores_train.json` and `scores_test.json` in the container where NumPy is installed.
+- Follow-up on 2026-05-31: after the method-neutral scoring rename, `python validate.py --compare` still passes locally. The train/test score files need a CPU-container refresh because their metadata still reflects the previous deterministic split.
 
 ## Deviations from Paper
 

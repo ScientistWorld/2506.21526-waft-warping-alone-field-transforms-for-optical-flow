@@ -37,5 +37,10 @@
 - Local `python validate.py --compare` now reports no evaluator-detachment warnings.
 - Submitting a CPU test job to refresh `scoring/scores_train.json` and `scoring/scores_test.json` inside the packaged environment.
 
+### [2026-05-31 20:01] - core_claim_plus
+- Final verification found method-specific leakage in ablation experiment and method keys exposed to from-scratch agents.
+- Renamed the scored ablation surface to method-neutral component-ablation names while preserving the same metrics and reproduced values.
+- Submitting a CPU refresh job because the login-node Python lacks NumPy and train/test score files must be regenerated under the patched evaluator.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

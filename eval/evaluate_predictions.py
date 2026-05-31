@@ -26,7 +26,8 @@ class MethodOutput:
 
 KNOWN_NAME_ALIASES = {
     "waft": "waft_mini",
-    "no_warp": "no_warp_ablation",
+    "no_warp": "component_removed",
+    "no_warp_ablation": "component_removed",
 }
 
 
@@ -153,12 +154,12 @@ def default_cases(args: argparse.Namespace) -> list[EvalCase]:
 
     cases: list[EvalCase] = []
     standard = [
-        ("data/synthetic_flow", "outputs/synthetic_flow", "synthetic_zero_shot", "warping_ablation"),
+        ("data/synthetic_flow", "outputs/synthetic_flow", "synthetic_zero_shot", "component_ablation"),
         (
             "data/synthetic_flow_hard",
             "outputs/synthetic_flow_hard",
             "synthetic_hard_zero_shot",
-            "synthetic_hard_warping_ablation",
+            "synthetic_hard_component_ablation",
         ),
     ]
     for data_dir, outputs_dir, zero_exp, ablation_exp in standard:
@@ -190,7 +191,7 @@ def main() -> None:
     parser.add_argument("--outputs-dir", default="outputs")
     parser.add_argument("--scores", default="scoring/scores.json")
     parser.add_argument("--zero-shot-experiment", default="synthetic_zero_shot")
-    parser.add_argument("--ablation-experiment", default="warping_ablation")
+    parser.add_argument("--ablation-experiment", default="component_ablation")
     parser.add_argument("--single-case", action="store_true")
     parser.add_argument("--merge", action="store_true")
     args = parser.parse_args()

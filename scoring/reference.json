@@ -70,76 +70,6 @@
         }
       }
     },
-    "warping_ablation": {
-      "description": "Ablation testing whether the key refinement component improves dense-flow accuracy under the same model size and training budget. Paper Table 5 reports the same qualitative ablation at full scale.",
-      "weight": 0.25,
-      "primary_metric": "epe",
-      "metrics": {
-        "epe": {
-          "higher_is_better": false,
-          "coefficient": 1.0,
-          "description": "Mean endpoint error over all pixels in the slice."
-        },
-        "px1_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Fraction of pixels whose endpoint error is below one pixel."
-        },
-        "fl_all": {
-          "higher_is_better": false,
-          "coefficient": 0.4,
-          "description": "KITTI-style percentage of outlier pixels using absolute and relative endpoint-error thresholds."
-        },
-        "epe_p90": {
-          "higher_is_better": false,
-          "coefficient": 0.45,
-          "description": "Ninetieth-percentile endpoint error, included to expose methods that improve the mean while leaving a bad tail."
-        },
-        "small_motion_epe": {
-          "higher_is_better": false,
-          "coefficient": 0.35,
-          "description": "Mean endpoint error on pixels at or below the slice median ground-truth motion magnitude."
-        },
-        "large_motion_epe": {
-          "higher_is_better": false,
-          "coefficient": 0.35,
-          "description": "Mean endpoint error on pixels above the slice median ground-truth motion magnitude."
-        },
-        "endpoint_bias": {
-          "higher_is_better": false,
-          "coefficient": 0.2,
-          "description": "Magnitude of the signed average flow residual, included to catch systematic directional drift."
-        },
-        "param_count_m": {
-          "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Number of trainable parameters in millions, read from method artifacts. This constrains the efficiency side of the claim."
-        },
-        "train_steps_k": {
-          "higher_is_better": false,
-          "coefficient": -0.15,
-          "description": "Training optimization steps in thousands, read from method metadata. This discourages resource-only improvements."
-        }
-      },
-      "results": {
-        "no_warp_ablation": {
-          "type": "baseline",
-          "epe": 0.7,
-          "px1_accuracy": 0.8,
-          "fl_all": 1.0,
-          "param_count_m": 0.45,
-          "train_steps_k": 1.2
-        },
-        "waft_mini": {
-          "type": "proposed",
-          "epe": 0.5,
-          "px1_accuracy": 0.9,
-          "fl_all": 1.0,
-          "param_count_m": 0.45,
-          "train_steps_k": 1.2
-        }
-      }
-    },
     "synthetic_hard_zero_shot": {
       "description": "Harder scaled optical-flow benchmark with larger procedural displacements. Reference values are calibrated targets for the validated procedural substitute, not paper leaderboard numbers.",
       "weight": 0.2,
@@ -210,7 +140,77 @@
         }
       }
     },
-    "synthetic_hard_warping_ablation": {
+    "component_ablation": {
+      "description": "Ablation testing whether the key refinement component improves dense-flow accuracy under the same model size and training budget. Paper Table 5 reports the same qualitative ablation at full scale.",
+      "weight": 0.25,
+      "primary_metric": "epe",
+      "metrics": {
+        "epe": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Mean endpoint error over all pixels in the slice."
+        },
+        "px1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Fraction of pixels whose endpoint error is below one pixel."
+        },
+        "fl_all": {
+          "higher_is_better": false,
+          "coefficient": 0.4,
+          "description": "KITTI-style percentage of outlier pixels using absolute and relative endpoint-error thresholds."
+        },
+        "epe_p90": {
+          "higher_is_better": false,
+          "coefficient": 0.45,
+          "description": "Ninetieth-percentile endpoint error, included to expose methods that improve the mean while leaving a bad tail."
+        },
+        "small_motion_epe": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Mean endpoint error on pixels at or below the slice median ground-truth motion magnitude."
+        },
+        "large_motion_epe": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Mean endpoint error on pixels above the slice median ground-truth motion magnitude."
+        },
+        "endpoint_bias": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Magnitude of the signed average flow residual, included to catch systematic directional drift."
+        },
+        "param_count_m": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Number of trainable parameters in millions, read from method artifacts. This constrains the efficiency side of the claim."
+        },
+        "train_steps_k": {
+          "higher_is_better": false,
+          "coefficient": -0.15,
+          "description": "Training optimization steps in thousands, read from method metadata. This discourages resource-only improvements."
+        }
+      },
+      "results": {
+        "waft_mini": {
+          "type": "proposed",
+          "epe": 0.5,
+          "px1_accuracy": 0.9,
+          "fl_all": 1.0,
+          "param_count_m": 0.45,
+          "train_steps_k": 1.2
+        },
+        "component_removed": {
+          "type": "baseline",
+          "epe": 0.7,
+          "px1_accuracy": 0.8,
+          "fl_all": 1.0,
+          "param_count_m": 0.45,
+          "train_steps_k": 1.2
+        }
+      }
+    },
+    "synthetic_hard_component_ablation": {
       "description": "Harder displacement ablation testing whether the key refinement component improves dense-flow accuracy under the same model size and training budget. Reference values are calibrated targets for the validated procedural substitute.",
       "weight": 0.15,
       "primary_metric": "epe",
@@ -262,19 +262,19 @@
         }
       },
       "results": {
-        "no_warp_ablation": {
-          "type": "baseline",
-          "epe": 1.1,
-          "px1_accuracy": 0.55,
-          "fl_all": 3.0,
-          "param_count_m": 0.45,
-          "train_steps_k": 1.5
-        },
         "waft_mini": {
           "type": "proposed",
           "epe": 0.6,
           "px1_accuracy": 0.85,
           "fl_all": 1.0,
+          "param_count_m": 0.45,
+          "train_steps_k": 1.5
+        },
+        "component_removed": {
+          "type": "baseline",
+          "epe": 1.1,
+          "px1_accuracy": 0.55,
+          "fl_all": 3.0,
           "param_count_m": 0.45,
           "train_steps_k": 1.5
         }

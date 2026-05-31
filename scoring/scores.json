@@ -26,32 +26,6 @@
         }
       }
     },
-    "warping_ablation": {
-      "results": {
-        "waft_mini": {
-          "epe": 0.40275707443059733,
-          "px1_accuracy": 0.9534378051757812,
-          "fl_all": 0.7549285888671875,
-          "epe_p90": 0.7193476904189884,
-          "small_motion_epe": 0.31919103925238024,
-          "large_motion_epe": 0.4863231096088238,
-          "endpoint_bias": 0.055761902182524574,
-          "param_count_m": 0.438314,
-          "train_steps_k": 1.2
-        },
-        "no_warp_ablation": {
-          "epe": 0.7575641904607731,
-          "px1_accuracy": 0.7644538879394531,
-          "fl_all": 0.817108154296875,
-          "epe_p90": 1.400585353673146,
-          "small_motion_epe": 0.6720785357146718,
-          "large_motion_epe": 0.8430498452068703,
-          "endpoint_bias": 0.2208446478922239,
-          "param_count_m": 0.438314,
-          "train_steps_k": 1.2
-        }
-      }
-    },
     "synthetic_hard_zero_shot": {
       "results": {
         "waft_mini": {
@@ -78,7 +52,33 @@
         }
       }
     },
-    "synthetic_hard_warping_ablation": {
+    "component_ablation": {
+      "results": {
+        "waft_mini": {
+          "epe": 0.40275707443059733,
+          "px1_accuracy": 0.9534378051757812,
+          "fl_all": 0.7549285888671875,
+          "epe_p90": 0.7193476904189884,
+          "small_motion_epe": 0.31919103925238024,
+          "large_motion_epe": 0.4863231096088238,
+          "endpoint_bias": 0.055761902182524574,
+          "param_count_m": 0.438314,
+          "train_steps_k": 1.2
+        },
+        "component_removed": {
+          "epe": 0.7575641904607731,
+          "px1_accuracy": 0.7644538879394531,
+          "fl_all": 0.817108154296875,
+          "epe_p90": 1.400585353673146,
+          "small_motion_epe": 0.6720785357146718,
+          "large_motion_epe": 0.8430498452068703,
+          "endpoint_bias": 0.2208446478922239,
+          "param_count_m": 0.438314,
+          "train_steps_k": 1.2
+        }
+      }
+    },
+    "synthetic_hard_component_ablation": {
       "results": {
         "waft_mini": {
           "epe": 0.5840368429451648,
@@ -91,7 +91,7 @@
           "param_count_m": 0.438314,
           "train_steps_k": 1.5
         },
-        "no_warp_ablation": {
+        "component_removed": {
           "epe": 1.1144087019895301,
           "px1_accuracy": 0.5212478637695312,
           "fl_all": 2.054595947265625,

@@ -121,7 +121,7 @@ def main() -> None:
     np.savez_compressed(output_dir / "predictions.npz", flow=predictions)
     torch.save(model.state_dict(), output_dir / "model.pt")
     metadata = {
-        "method": "waft" if not args.no_warp else "no_warp_ablation",
+        "method": "waft" if not args.no_warp else "component_removed",
         "algorithm": "MiniWAFT recurrent feature-space warping" if not args.no_warp else "same recurrent model with current-flow warping removed",
         "steps": args.steps,
         "batch_size": args.batch_size,
