@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -18,5 +18,10 @@
 ### [2026-05-31 19:25] - none
 - Fixed environment setup after the scheduler reported `/usr/bin/python: No module named uv`.
 - Updated setup to call `uv` as an executable when available and otherwise use `python3 -m pip`.
+
+### [2026-05-31 19:40] - method_runs
+- Job `78e06d19-4f9` completed with exit code 0.
+- The compact WAFT method, zero-flow baseline, no-warp ablation, and evaluator all ran end-to-end and wrote `scoring/scores.json`.
+- Results did not support the core claim yet: WAFT was tied with zero-flow and no-warp, so the next job increases learnability and training budget before claiming `core_claim`.
 
 ## Stop Justification

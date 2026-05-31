@@ -9,13 +9,14 @@
 
 ## Results
 
-No compute-node results yet. The next submitted job will train the compact WAFT model and the no-warp ablation and write `scoring/scores.json`.
+- First compute-node run completed end-to-end, reaching `method_runs`, but did not support the core claim. With 300 steps on the initial synthetic setting, WAFT EPE was 6.834, zero-flow EPE was 6.745, and the no-warp ablation EPE was 6.836.
+- The poor result indicates the scaled training task/model was underpowered rather than a runtime failure. The next run adds explicit positional channels to the compact DPT-style update and uses a smaller maximum displacement with a longer training budget.
 
 ## Remaining
 
-- Run the submitted reproduction job.
-- Inspect `scoring/scores.json` and compare WAFT against zero-flow and no-warp baselines.
-- If the WAFT run does not clearly beat the baselines, adjust scale or training budget while keeping the same algorithm.
+- Run the stronger compact reproduction job.
+- Inspect whether WAFT improves over zero-flow and no-warp baselines on EPE and Fl-all.
+- If the WAFT run still does not clearly beat the baselines, continue adjusting scale/training budget while keeping feature-space warping and recurrent transformer updates intact.
 
 ## Issues
 
@@ -23,6 +24,7 @@ No compute-node results yet. The next submitted job will train the compact WAFT 
 - The login-node Python environment does not currently include NumPy, so only syntax checks could be run locally; package installation is handled by `environment/setup.sh` for the compute container.
 - Audit fix on 2026-05-31: the synthetic pair generator now uses the same flow direction convention as WAFT-style backward feature warping, and the no-warp ablation uses the same initialization seed as the WAFT run.
 - Environment fix on 2026-05-31: setup failed because `python -m uv` was unavailable. `environment/setup.sh` now uses the `uv` executable when present and falls back to `python3 -m pip`.
+- Reproduction iteration on 2026-05-31: the first completed job showed near-zero-flow predictions. The compact update module now receives explicit normalized coordinates, matching the positional information available in transformer dense-prediction backbones, and the next job uses a smaller displacement range.
 
 ## Deviations from Paper
 

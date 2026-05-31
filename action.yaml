@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Retry after setup fix: install packages with uv executable or pip fallback, then run compact WAFT/no-warp reproduction and evaluate saved predictions."
+milestone: method_runs
+notes: "Second compact WAFT run after method_runs: add explicit coordinate channels, reduce max displacement, train longer, and check whether WAFT beats zero-flow and no-warp baselines."

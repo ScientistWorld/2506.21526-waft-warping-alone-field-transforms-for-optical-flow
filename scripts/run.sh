@@ -13,11 +13,11 @@ set -e
 
 cd /home/user
 
-export TRAIN_SAMPLES="${TRAIN_SAMPLES:-256}"
+export TRAIN_SAMPLES="${TRAIN_SAMPLES:-512}"
 export VAL_SAMPLES="${VAL_SAMPLES:-64}"
 export IMAGE_SIZE="${IMAGE_SIZE:-64}"
-export MAX_DISP="${MAX_DISP:-8}"
-export STEPS="${STEPS:-300}"
+export MAX_DISP="${MAX_DISP:-4}"
+export STEPS="${STEPS:-1200}"
 export BATCH_SIZE="${BATCH_SIZE:-16}"
 export MODEL_DIM="${MODEL_DIM:-64}"
 export ITERS="${ITERS:-5}"

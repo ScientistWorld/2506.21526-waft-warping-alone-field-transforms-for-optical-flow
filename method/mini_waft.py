@@ -93,8 +93,11 @@ class MiniWAFT(nn.Module):
         self.iters = iters
         self.use_warp = use_warp
         self.encoder = FeatureEncoder(dim)
-        self.hidden_init = nn.Conv2d(dim * 2, dim, 1)
-        self.update_in = nn.Conv2d(dim * 3 + 2, dim, 1)
+        # DPT-style dense transformers use positional information. The compact
+        # reproduction supplies normalized xy coordinates explicitly so the
+        # recurrent update can convert attended matches into displacement.
+        self.hidden_init = nn.Conv2d(dim * 2 + 2, dim, 1)
+        self.update_in = nn.Conv2d(dim * 3 + 4, dim, 1)
         self.update = SpatialTransformerUpdate(dim, heads=4)
         self.hidden_proj = nn.Conv2d(dim * 2, dim, 1)
         self.flow_head = nn.Sequential(
@@ -107,18 +110,21 @@ class MiniWAFT(nn.Module):
         fmap1 = self.encoder(image1)
         fmap2 = self.encoder(image2)
         n, _, h, w = fmap1.shape
-        hidden = self.hidden_init(torch.cat([fmap1, fmap2], dim=1))
+        base_coords = coords_grid(n, h, w, image1.device)
+        norm_coords = torch.empty_like(base_coords)
+        norm_coords[:, 0] = 2.0 * base_coords[:, 0] / max(w - 1, 1) - 1.0
+        norm_coords[:, 1] = 2.0 * base_coords[:, 1] / max(h - 1, 1) - 1.0
+        hidden = self.hidden_init(torch.cat([fmap1, fmap2, norm_coords], dim=1))
         flow = torch.zeros(n, 2, h, w, device=image1.device)
         predictions = []
 
-        base_coords = coords_grid(n, h, w, image1.device)
         for _ in range(self.iters):
             flow = flow.detach()
             if self.use_warp:
                 warped = bilinear_sampler(fmap2, base_coords + flow)
             else:
                 warped = fmap2
-            update_input = self.update_in(torch.cat([fmap1, warped, hidden, flow], dim=1))
+            update_input = self.update_in(torch.cat([fmap1, warped, hidden, flow / 16.0, norm_coords], dim=1))
             refined = self.update(update_input)
             hidden = self.hidden_proj(torch.cat([hidden, refined], dim=1))
             flow = flow + self.flow_head(hidden)
