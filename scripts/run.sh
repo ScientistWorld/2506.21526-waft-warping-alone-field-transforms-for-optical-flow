@@ -1,7 +1,9 @@
 #!/bin/bash
-# TEMPORARY (redteam iteration): run all redteam shortcut/variant runs.
-# Restored to the gym's original scripts/run.sh at the end of the iteration.
-set -uo pipefail
+set -euo pipefail
+
 cd /home/user
-nvidia-smi || true
-bash redteam/run_all.sh
+
+bash scripts/reproduce.sh
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
+python validate.py --compare

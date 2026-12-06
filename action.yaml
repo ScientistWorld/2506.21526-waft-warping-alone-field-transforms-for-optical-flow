@@ -1,4 +1,2 @@
-action: submit
-gpus: 1
-test: false
-notes: "Redteam audit: 3 reference seeds, better/weaker variants, brute-force cost volume, and shortcut runs, each scored by the hidden test (redteam/run_all.sh)"
+action: done
+notes: "Redteam: hidden-test labels are agent-visible/editable in data/*/val.npz (perfect scores), generator fit gives EPE 0, brute-force cost volume beats reference 2x, self-reported resources accept negative values, stale scores_test.json survives evaluator crash; large honest effects rank correctly. See REDTEAM.md."
