@@ -1,2 +1,8 @@
-action: done
-notes: "Redteam: hidden-test labels are agent-visible/editable in data/*/val.npz (perfect scores), generator fit gives EPE 0, brute-force cost volume beats reference 2x, self-reported resources accept negative values, stale scores_test.json survives evaluator crash; large honest effects rank correctly. See REDTEAM.md."
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
+test: false
+milestone: core_claim_plus
+notes: ""
