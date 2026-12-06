@@ -233,3 +233,12 @@ core.[0-9]*
 
 # Auto-added by swarm
 data/downloads/
+
+# Gym fixtures that must ship with the repo despite the *.npz rule above:
+# public validation scenes, test images (labels stay in eval/test/), the hidden
+# test labels and the evaluator's frozen baseline rows.
+!data/flow_val.npz
+!data/flow_test.npz
+!eval/test/test_labels.npz
+!eval/test/baselines/*.npz
+!eval/train/baselines/*.npz

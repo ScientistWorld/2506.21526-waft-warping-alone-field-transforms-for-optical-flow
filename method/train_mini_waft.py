@@ -1,142 +1,274 @@
+#!/usr/bin/env python3
+"""Train the compact WAFT model on the on-the-fly layered-flow stream and predict.
+
+Training follows the official WAFT recipe (method/official/train.py and the
+chairs config): AdamW (wd 1e-5, eps 1e-8), OneCycle LR with 5% warm-up and
+linear annealing, peak LR 4e-4, batch 32, gradient clipping at 1.0, T=5
+iterations, exponentially weighted (gamma=0.85) Mixture-of-Laplace sequence
+loss. Only the number of steps and the model widths are scaled down.
+
+Outputs (the gym's method contract) in --output-dir:
+  model.pt               state dict
+  val_predictions.npz    {'clean','final'}: float32 [N,2,H,W] flow for data/flow_val.npz
+  test_predictions.npz   {'clean','final'}: float32 [N,2,H,W] flow for data/flow_test.npz
+  metadata.json          method name, train_samples, param_count, settings
+The run checkpoints itself and resumes after interruption.
+"""
+
 from __future__ import annotations
 
 import argparse
 import json
+import os
+import sys
+import time
 from pathlib import Path
 
 import numpy as np
 import torch
-from torch.utils.data import DataLoader, Dataset
 
-from mini_waft import MiniWAFT, endpoint_error
+WORKSPACE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(WORKSPACE))
 
+from data.layered_flow import DEFAULT_CONFIG, training_batch  # noqa: E402
+from method.mini_waft import MiniWAFT, count_parameters  # noqa: E402
 
-class FlowDataset(Dataset):
-    def __init__(self, path: Path) -> None:
-        data = np.load(path)
-        self.image1 = torch.from_numpy(data["image1"]).float()
-        self.image2 = torch.from_numpy(data["image2"]).float()
-        self.flow = torch.from_numpy(data["flow"]).float()
-
-    def __len__(self) -> int:
-        return self.flow.shape[0]
-
-    def __getitem__(self, index: int) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        return self.image1[index], self.image2[index], self.flow[index]
+PASSES = ("clean", "final")
 
 
-def sequence_loss(output: dict[str, list[torch.Tensor]], flow: torch.Tensor, gamma: float = 0.85) -> torch.Tensor:
-    loss = 0.0
-    nf_predictions = output["nf"]
-    for i, nf_loss in enumerate(nf_predictions):
-        weight = gamma ** (len(nf_predictions) - i - 1)
-        finite = (~torch.isnan(nf_loss.detach())) & (~torch.isinf(nf_loss.detach()))
-        if finite.any():
-            loss = loss + weight * nf_loss[finite].mean()
+def sequence_loss(nf_predictions: list[torch.Tensor], gamma: float) -> torch.Tensor:
+    total = 0.0
+    n = len(nf_predictions)
+    for i, nf in enumerate(nf_predictions):
+        weight = gamma ** (n - i - 1)
+        mask = torch.isfinite(nf.detach())
+        if mask.any():
+            total = total + weight * nf[mask].mean()
         else:
-            loss = loss + 0.0 * nf_loss.sum()
-    return loss
+            total = total + 0.0 * torch.nan_to_num(nf).sum()
+    return total
 
 
 @torch.no_grad()
-def predict(model: MiniWAFT, loader: DataLoader, device: torch.device) -> tuple[np.ndarray, dict[str, float]]:
+def predict_file(model: MiniWAFT, path: Path, device: torch.device, iters: int, batch: int = 64) -> dict[str, np.ndarray]:
     model.eval()
-    preds, epe_values, px1_values, fl_values = [], [], [], []
-    for image1, image2, flow in loader:
-        image1 = image1.to(device)
-        image2 = image2.to(device)
-        flow = flow.to(device)
-        pred = model(image1, image2)["flow"][-1]
-        epe_map = torch.linalg.vector_norm(pred - flow, dim=1)
-        mag = torch.linalg.vector_norm(flow, dim=1).clamp_min(1e-6)
-        outlier = ((epe_map > 3.0) & ((epe_map / mag) > 0.05)).float()
-        preds.append(pred.cpu().numpy())
-        epe_values.append(epe_map.mean().item())
-        px1_values.append((epe_map < 1.0).float().mean().item())
-        fl_values.append(100.0 * outlier.mean().item())
-    metrics = {
-        "epe": float(np.mean(epe_values)),
-        "px1_accuracy": float(np.mean(px1_values)),
-        "fl_all": float(np.mean(fl_values)),
-    }
-    return np.concatenate(preds, axis=0), metrics
+    with np.load(path, allow_pickle=False) as data:
+        arrays = {key: data[key] for key in data.files}
+    preds = {}
+    for pass_name in PASSES:
+        img1 = arrays[f"image1_{pass_name}"]
+        img2 = arrays[f"image2_{pass_name}"]
+        outs = []
+        for start in range(0, img1.shape[0], batch):
+            a = torch.from_numpy(img1[start : start + batch]).to(device).float()
+            b = torch.from_numpy(img2[start : start + batch]).to(device).float()
+            outs.append(model(a, b, iters=iters)["flow"][-1].float().cpu().numpy())
+        preds[pass_name] = np.concatenate(outs, axis=0).astype(np.float32)
+    return preds
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--data-dir", default="data/synthetic_flow")
-    parser.add_argument("--output-dir", default="outputs/waft")
-    parser.add_argument("--steps", type=int, default=700)
-    parser.add_argument("--batch-size", type=int, default=16)
-    parser.add_argument("--lr", type=float, default=2e-4)
-    parser.add_argument("--dim", type=int, default=64)
-    parser.add_argument("--iters", type=int, default=5)
-    parser.add_argument("--seed", type=int, default=7)
-    parser.add_argument("--var-min", type=float, default=-4.0)
-    parser.add_argument("--var-max", type=float, default=4.0)
-    parser.add_argument("--no-warp", action="store_true")
-    args = parser.parse_args()
+def quick_metrics(preds: dict[str, np.ndarray], path: Path) -> dict[str, float]:
+    with np.load(path, allow_pickle=False) as data:
+        flow = data["flow"].astype(np.float32)
+    return {f"epe_{p}": float(np.linalg.norm(preds[p] - flow, axis=1).mean()) for p in PASSES}
 
-    torch.manual_seed(args.seed)
-    np.random.seed(args.seed)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    train_set = FlowDataset(Path(args.data_dir) / "train.npz")
-    val_set = FlowDataset(Path(args.data_dir) / "val.npz")
-    generator = torch.Generator().manual_seed(args.seed)
-    train_loader = DataLoader(train_set, batch_size=args.batch_size, shuffle=True, drop_last=True, generator=generator)
-    val_loader = DataLoader(val_set, batch_size=args.batch_size, shuffle=False)
 
-    model = MiniWAFT(
-        dim=args.dim,
+def build_model(args: argparse.Namespace) -> MiniWAFT:
+    return MiniWAFT(
+        enc_dims=tuple(args.enc_dims),
+        feat_dim=args.feat_dim,
+        iter_dim=args.iter_dim,
+        vit_dim=args.vit_dim,
+        vit_depth=args.vit_depth,
+        vit_heads=args.vit_heads,
+        patch=args.patch,
         iters=args.iters,
         use_warp=not args.no_warp,
         var_min=args.var_min,
         var_max=args.var_max,
-    ).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
-    model.train()
-    iterator = iter(train_loader)
-    history = []
-    for step in range(1, args.steps + 1):
-        try:
-            image1, image2, flow = next(iterator)
-        except StopIteration:
-            iterator = iter(train_loader)
-            image1, image2, flow = next(iterator)
-        image1 = image1.to(device)
-        image2 = image2.to(device)
-        flow = flow.to(device)
-        opt.zero_grad(set_to_none=True)
-        output = model(image1, image2, flow_gt=flow)
-        loss = sequence_loss(output, flow)
-        loss.backward()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-        opt.step()
-        if step == 1 or step % 50 == 0:
-            history.append({"step": step, "loss": float(loss.detach().cpu())})
+    )
 
-    output_dir = Path(args.output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    predictions, metrics = predict(model, val_loader, device)
-    np.savez_compressed(output_dir / "predictions.npz", flow=predictions)
-    torch.save(model.state_dict(), output_dir / "model.pt")
+
+def atomic_save(obj, path: Path) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    torch.save(obj, tmp)
+    os.replace(tmp, path)
+
+
+def main() -> None:
+    p = argparse.ArgumentParser()
+    p.add_argument("--output-dir", required=True)
+    p.add_argument("--method-name", default="waft_mini")
+    p.add_argument("--steps", type=int, default=20000)
+    p.add_argument("--batch-size", type=int, default=32)
+    p.add_argument("--lr", type=float, default=4e-4)
+    p.add_argument("--wdecay", type=float, default=1e-5)
+    p.add_argument("--epsilon", type=float, default=1e-8)
+    p.add_argument("--clip", type=float, default=1.0)
+    p.add_argument("--gamma", type=float, default=0.85)
+    p.add_argument("--iters", type=int, default=5)
+    p.add_argument("--test-iters", type=int, default=None)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--data-seed", type=int, default=None)
+    p.add_argument("--final-prob", type=float, default=0.5)
+    p.add_argument("--enc-dims", type=int, nargs=4, default=[32, 48, 64, 96])
+    p.add_argument("--feat-dim", type=int, default=64)
+    p.add_argument("--iter-dim", type=int, default=64)
+    p.add_argument("--vit-dim", type=int, default=128)
+    p.add_argument("--vit-depth", type=int, default=4)
+    p.add_argument("--vit-heads", type=int, default=4)
+    p.add_argument("--patch", type=int, default=4)
+    p.add_argument("--var-min", type=float, default=0.0)
+    p.add_argument("--var-max", type=float, default=10.0)
+    p.add_argument("--no-warp", action="store_true")
+    p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    p.add_argument("--val", default=str(WORKSPACE / "data" / "flow_val.npz"))
+    p.add_argument("--test", default=str(WORKSPACE / "data" / "flow_test.npz"))
+    p.add_argument("--ckpt-every", type=int, default=1000)
+    p.add_argument("--log-every", type=int, default=100)
+    p.add_argument("--predict-only", default=None, help="skip training; load this state dict and predict")
+    args = p.parse_args()
+
+    out_dir = Path(args.output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if (out_dir / "metadata.json").exists():
+        print(f"{out_dir}/metadata.json exists; nothing to do")
+        return
+    test_iters = args.test_iters or args.iters
+    data_seed = args.data_seed if args.data_seed is not None else 1000 + args.seed
+    device = torch.device(args.device)
+    if device.type == "cuda":
+        if device.index is not None:
+            torch.cuda.set_device(device)
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
+        torch.backends.cudnn.benchmark = False  # no timing-based kernel choice: results must not depend on machine load
+
+    torch.manual_seed(args.seed)
+    np.random.seed(args.seed)
+    model = build_model(args).to(device)
+    n_params = count_parameters(model)
+    print(f"[{args.method_name}] parameters: {n_params}", flush=True)
+
+    history: list[dict] = []
+    train_seconds = 0.0
+    if args.predict_only:
+        model.load_state_dict(torch.load(args.predict_only, map_location=device, weights_only=True))
+        # the checkpoint was trained elsewhere; --steps/--batch-size declare its training budget
+        trained_steps = args.steps
+    else:
+        opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.wdecay, eps=args.epsilon)
+        sched = torch.optim.lr_scheduler.OneCycleLR(
+            opt, args.lr, args.steps + 100, pct_start=0.05, cycle_momentum=False, anneal_strategy="linear"
+        )
+        gen = torch.Generator(device=device)
+        gen.manual_seed(data_seed)
+        state_path = out_dir / "train_state.pt"
+        step = 0
+        if state_path.exists():
+            state = torch.load(state_path, map_location=device, weights_only=False)
+            model.load_state_dict(state["model"])
+            opt.load_state_dict(state["opt"])
+            sched.load_state_dict(state["sched"])
+            gen.set_state(state["gen"].cpu() if hasattr(state["gen"], "cpu") else state["gen"])
+            step = state["step"]
+            history = state["history"]
+            train_seconds = state["train_seconds"]
+            print(f"[{args.method_name}] resumed at step {step}", flush=True)
+        model.train()
+        t0 = time.time()
+        window_loss = torch.zeros((), device=device)
+        window_epe = torch.zeros((), device=device)
+        window_n = 0
+        while step < args.steps:
+            img1, img2, flow = training_batch(args.batch_size, gen, DEFAULT_CONFIG, args.final_prob)
+            output = model(img1, img2, flow_gt=flow)
+            loss = sequence_loss(output["nf"], args.gamma)
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), args.clip)
+            opt.step()
+            sched.step()
+            step += 1
+            window_loss += loss.detach()
+            window_epe += torch.linalg.vector_norm(output["flow"][-1].detach() - flow, dim=1).mean()
+            window_n += 1
+            if step % args.log_every == 0 or step == args.steps:
+                elapsed = train_seconds + time.time() - t0
+                rec = {
+                    "step": step,
+                    "loss": float(window_loss) / window_n,
+                    "train_epe": float(window_epe) / window_n,
+                    "lr": sched.get_last_lr()[0],
+                    "seconds": round(elapsed, 1),
+                }
+                history.append(rec)
+                print(f"[{args.method_name}] {json.dumps(rec)}", flush=True)
+                window_loss.zero_()
+                window_epe.zero_()
+                window_n = 0
+            if step % args.ckpt_every == 0 and step < args.steps:
+                atomic_save(
+                    {
+                        "model": model.state_dict(),
+                        "opt": opt.state_dict(),
+                        "sched": sched.state_dict(),
+                        "gen": gen.get_state(),
+                        "step": step,
+                        "history": history,
+                        "train_seconds": train_seconds + time.time() - t0,
+                    },
+                    state_path,
+                )
+        train_seconds += time.time() - t0
+        trained_steps = step
+        atomic_save(model.state_dict(), out_dir / "model.pt")
+
+    val_preds = predict_file(model, Path(args.val), device, test_iters)
+    np.savez_compressed(out_dir / "val_predictions.npz", **val_preds)
+    test_preds = predict_file(model, Path(args.test), device, test_iters)
+    np.savez_compressed(out_dir / "test_predictions.npz", **test_preds)
+    if args.predict_only:
+        atomic_save(model.state_dict(), out_dir / "model.pt")
+
     metadata = {
-        "method": "waft" if not args.no_warp else "component_removed",
-        "algorithm": "MiniWAFT recurrent feature-space warping" if not args.no_warp else "same recurrent model with current-flow warping removed",
-        "steps": args.steps,
+        "method": args.method_name,
+        "algorithm": (
+            "compact WAFT: recurrent DPT update on current-flow feature warping"
+            if not args.no_warp
+            else "compact WAFT with current-flow warping removed (refine w/o warp)"
+        ),
+        "train_samples": int(trained_steps * args.batch_size),
+        "param_count": int(n_params),
+        "train_steps": int(trained_steps),
         "batch_size": args.batch_size,
-        "dim": args.dim,
-        "iters": args.iters,
-        "param_count_m": sum(p.numel() for p in model.parameters()) / 1_000_000.0,
         "seed": args.seed,
-        "loss": "mixture_of_laplace",
-        "var_min": args.var_min,
-        "var_max": args.var_max,
+        "data_seed": data_seed,
+        "iters": args.iters,
+        "test_iters": test_iters,
         "use_warp": not args.no_warp,
-        "training_history": history,
-        "quick_metrics": metrics,
+        "model": {
+            "enc_dims": list(args.enc_dims),
+            "feat_dim": args.feat_dim,
+            "iter_dim": args.iter_dim,
+            "vit_dim": args.vit_dim,
+            "vit_depth": args.vit_depth,
+            "vit_heads": args.vit_heads,
+            "patch": args.patch,
+        },
+        "optimizer": {"lr": args.lr, "wdecay": args.wdecay, "epsilon": args.epsilon, "clip": args.clip, "schedule": "OneCycle pct_start=0.05 linear"},
+        "loss": {"type": "mixture_of_laplace", "gamma": args.gamma, "var_min": args.var_min, "var_max": args.var_max},
+        "final_prob": args.final_prob,
+        "predict_only_from": args.predict_only,
+        "val_quick_metrics": quick_metrics(val_preds, Path(args.val)),
+        "train_seconds": round(train_seconds, 1),
+        "history": history,
     }
-    (output_dir / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
+    (out_dir / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
+    state_path = out_dir / "train_state.pt"
+    if state_path.exists():
+        state_path.unlink()
+    print(f"[{args.method_name}] done: {json.dumps(metadata['val_quick_metrics'])}", flush=True)
 
 
 if __name__ == "__main__":

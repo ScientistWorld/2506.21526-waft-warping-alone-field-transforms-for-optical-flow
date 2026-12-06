@@ -1,227 +1,267 @@
+#!/usr/bin/env python3
+"""Train-side evaluator for the layered optical-flow gym (public validation scenes).
+
+Scores every method folder under outputs/ on data/flow_val.npz, whose labels
+are public, and writes scoring/scores_train.json (or --scores). The hidden
+test uses the same interface, metrics and budget on different scenes.
+
+Method contract (outputs/<method>/):
+  val_predictions.npz   arrays 'clean' and 'final', each [256, 2, 64, 64]
+                        forward flow (x, y) in pixels for data/flow_val.npz
+  test_predictions.npz  the same for data/flow_test.npz (scored by the hidden test)
+  metadata.json         {"train_samples": <training image pairs consumed>,
+                         "param_count": <learned parameters>, ...}
+  model.pt              torch.save'd state dict of every learned tensor (an empty
+                        dict for a method without learned parameters); its tensor
+                        count is measured and checked against the budget
+
+A method whose files are missing, unreadable, mis-shaped or non-finite, whose
+metadata is missing or invalid, or which exceeds the resource budget is a
+failed run and receives the worst value of every metric in every experiment.
+The method key is the folder name. Numbers written by the method are never
+used as scores.
+"""
+
 from __future__ import annotations
 
 import argparse
 import json
-from dataclasses import dataclass
+import math
+import os
+import tempfile
 from pathlib import Path
-from typing import Iterable
 
 import numpy as np
 
+HERE = Path(__file__).resolve().parent
+WORKSPACE = HERE.parents[1]
 
 SLICE = "train"
-KNOWN_NAME_ALIASES = {
-    "waft": "waft_mini",
-    "no_warp": "component_removed",
-    "no_warp_ablation": "component_removed",
+PREDICTION_FILE = "val_predictions.npz"
+DEFAULT_LABELS = WORKSPACE / "data" / "flow_val.npz"
+DEFAULT_BASELINES = HERE / "baselines"
+DEFAULT_OUTPUTS = WORKSPACE / "outputs"
+DEFAULT_SCORES = WORKSPACE / "scoring" / "scores_train.json"
+
+EXPERIMENTS = {"clean_pass": "clean", "final_pass": "final"}
+ERROR_CAP_PX = 32.0  # per-pixel endpoint errors are capped here (larger than any true motion)
+LARGE_MOTION_PX = 8.0
+FL_ABS_PX = 3.0
+FL_REL = 0.05
+WORST = {
+    "epe": ERROR_CAP_PX,
+    "outlier_1px": 100.0,
+    "fl_all": 100.0,
+    "epe_unmatched": ERROR_CAP_PX,
+    "epe_large_motion": ERROR_CAP_PX,
 }
+# Resource budget (pass/fail): the reference's training budget (20k steps x batch 32)
+# and about 2.3x its parameter count (2.65M); see scoring/CONSTRAINTS.md.
+TRAIN_SAMPLE_BUDGET = 640_000
+PARAM_BUDGET = 6_000_000
+RESERVED = ("zero_flow", "component_removed", "cost_volume_search")
+STORED_BASELINES = ("component_removed", "cost_volume_search")
 
 
-@dataclass(frozen=True)
-class EvalCase:
-    data_dir: Path
-    outputs_dir: Path
-    zero_shot_experiment: str
-    ablation_experiment: str
+class MethodFailure(Exception):
+    pass
 
 
-@dataclass(frozen=True)
-class MethodOutput:
-    name: str
-    path: Path
-    role: str
-    use_warp: bool | None
+def load_labels(path: Path) -> tuple[np.ndarray, np.ndarray]:
+    with np.load(path, allow_pickle=False) as data:
+        flow = data["flow"].astype(np.float64)
+        unmatched = data["unmatched"].astype(bool)
+    return flow, unmatched
 
 
-def load_json(path: Path) -> dict:
-    if not path.exists():
-        return {}
-    return json.loads(path.read_text())
+def flow_metrics(pred: np.ndarray, flow: np.ndarray, unmatched: np.ndarray) -> dict[str, float]:
+    diff = pred - flow
+    err = np.sqrt((diff * diff).sum(axis=1))
+    capped = np.minimum(err, ERROR_CAP_PX)
+    mag = np.sqrt((flow * flow).sum(axis=1))
+    fl = (err > FL_ABS_PX) & (err > FL_REL * mag)
+    large = mag > LARGE_MOTION_PX
+    values = {
+        "epe": capped.mean(),
+        "outlier_1px": 100.0 * (err > 1.0).mean(),
+        "fl_all": 100.0 * fl.mean(),
+        "epe_unmatched": capped[unmatched].mean() if unmatched.any() else WORST["epe_unmatched"],
+        "epe_large_motion": capped[large].mean() if large.any() else WORST["epe_large_motion"],
+    }
+    return {k: (float(v) if math.isfinite(float(v)) else WORST[k]) for k, v in values.items()}
 
 
-def checkpoint_param_count_m(output_dir: Path) -> float | None:
-    path = output_dir / "model.pt"
-    if not path.exists():
-        return None
+def load_predictions(path: Path, shape: tuple[int, ...]) -> dict[str, np.ndarray]:
+    if not path.is_file():
+        raise MethodFailure(f"missing {path.name}")
+    try:
+        data = np.load(path, allow_pickle=False)
+    except Exception as exc:  # noqa: BLE001
+        raise MethodFailure(f"cannot read {path.name}: {type(exc).__name__}: {exc}") from None
+    if not hasattr(data, "files"):
+        raise MethodFailure(f"{path.name} is not an .npz archive")
+    out = {}
+    with data:
+        for pass_name in EXPERIMENTS.values():
+            if pass_name not in data.files:
+                raise MethodFailure(f"{path.name} has no '{pass_name}' array")
+            try:
+                arr = data[pass_name]
+            except Exception as exc:  # noqa: BLE001
+                raise MethodFailure(f"cannot read '{pass_name}': {type(exc).__name__}: {exc}") from None
+            if arr.dtype.kind not in "fiu":
+                raise MethodFailure(f"'{pass_name}' has non-numeric dtype {arr.dtype}")
+            if tuple(arr.shape) != tuple(shape):
+                raise MethodFailure(f"'{pass_name}' has shape {tuple(arr.shape)}, expected {tuple(shape)}")
+            arr = arr.astype(np.float64)
+            if not np.isfinite(arr).all():
+                raise MethodFailure(f"'{pass_name}' contains non-finite values")
+            out[pass_name] = arr
+    return out
+
+
+def _budget_number(meta: dict, key: str) -> float:
+    if key not in meta:
+        raise MethodFailure(f"metadata.json lacks '{key}'")
+    value = meta[key]
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+        raise MethodFailure(f"metadata '{key}' must be a finite non-negative number, got {value!r}")
+    return float(value)
+
+
+def measured_param_count(method_dir: Path) -> int:
+    path = method_dir / "model.pt"
+    if not path.is_file():
+        raise MethodFailure("missing model.pt (save an empty dict if the method has no learned parameters)")
     try:
         import torch
-    except ImportError:
-        return None
-    state = torch.load(path, map_location="cpu")
-    if not isinstance(state, dict):
-        return None
+
+        state = torch.load(path, map_location="cpu", weights_only=True)
+    except Exception as exc:  # noqa: BLE001
+        raise MethodFailure(f"cannot load model.pt as a weights-only state dict: {type(exc).__name__}: {exc}") from None
     total = 0
-    for value in state.values():
-        if hasattr(value, "numel"):
-            total += int(value.numel())
-    return total / 1_000_000.0
+    stack = [state]
+    while stack:
+        obj = stack.pop()
+        if hasattr(obj, "numel") and hasattr(obj, "dtype"):
+            total += int(obj.numel())
+        elif isinstance(obj, dict):
+            stack.extend(obj.values())
+        elif isinstance(obj, (list, tuple)):
+            stack.extend(obj)
+    return total
 
 
-def canonical_method_name(prediction_path: Path, metadata: dict) -> str:
-    raw_name = metadata.get("method") or prediction_path.parent.name
-    raw_name = str(raw_name).strip() or prediction_path.parent.name
-    return KNOWN_NAME_ALIASES.get(raw_name, raw_name)
+def check_budget(method_dir: Path) -> dict:
+    meta_path = method_dir / "metadata.json"
+    if not meta_path.is_file():
+        raise MethodFailure("missing metadata.json")
+    try:
+        meta = json.loads(meta_path.read_text())
+    except Exception as exc:  # noqa: BLE001
+        raise MethodFailure(f"unreadable metadata.json: {type(exc).__name__}: {exc}") from None
+    if not isinstance(meta, dict):
+        raise MethodFailure("metadata.json must hold a JSON object")
+    samples = _budget_number(meta, "train_samples")
+    declared = _budget_number(meta, "param_count")
+    measured = measured_param_count(method_dir)
+    params = max(declared, float(measured))
+    if samples > TRAIN_SAMPLE_BUDGET:
+        raise MethodFailure(f"training budget exceeded: {samples:.0f} > {TRAIN_SAMPLE_BUDGET} samples")
+    if params > PARAM_BUDGET:
+        raise MethodFailure(f"parameter budget exceeded: {params:.0f} > {PARAM_BUDGET}")
+    return {"train_samples": samples, "param_count": params, "param_count_measured": measured}
 
 
-def infer_role(name: str, metadata: dict) -> str:
-    if name == "zero_flow":
-        return "zero_shot"
-    if metadata.get("use_warp") is False or "no_warp" in name:
-        return "ablation"
-    return "proposed"
+def write_atomic(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w") as fh:
+            json.dump(payload, fh, indent=2, allow_nan=False)
+            fh.write("\n")
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
 
 
-def discover_methods(outputs_dir: Path) -> dict[str, MethodOutput]:
-    methods: dict[str, MethodOutput] = {}
-    for prediction_path in sorted(outputs_dir.glob("*/predictions.npz")):
-        metadata = load_json(prediction_path.parent / "metadata.json")
-        name = canonical_method_name(prediction_path, metadata)
-        methods[name] = MethodOutput(
-            name=name,
-            path=prediction_path,
-            role=infer_role(name, metadata),
-            use_warp=metadata.get("use_warp"),
-        )
-    return methods
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Score every method under outputs/ on the public validation scenes.")
+    parser.add_argument("--outputs-dir", default=str(DEFAULT_OUTPUTS))
+    parser.add_argument("--scores", default=str(DEFAULT_SCORES))
+    parser.add_argument("--labels", default=str(DEFAULT_LABELS))
+    parser.add_argument("--baselines-dir", default=str(DEFAULT_BASELINES))
+    args = parser.parse_args(argv)
 
+    scores_path = Path(args.scores)
+    if scores_path.exists():
+        scores_path.unlink()  # never leave a stale or planted score file behind
 
-def experiment_names_for_method(method: MethodOutput, case: EvalCase) -> list[str]:
-    if method.role == "zero_shot":
-        return [case.zero_shot_experiment]
-    if method.role == "ablation":
-        return [case.ablation_experiment]
-    return [case.zero_shot_experiment, case.ablation_experiment]
+    flow, unmatched = load_labels(Path(args.labels))
+    shape = tuple(flow.shape)
+    experiments: dict[str, dict] = {name: {"results": {}} for name in EXPERIMENTS}
+    failures: dict[str, str] = {}
+    budgets: dict[str, dict] = {}
+    notes: list[str] = []
 
+    def record(name: str, per_pass: dict[str, dict[str, float]]) -> None:
+        for exp_name, pass_name in EXPERIMENTS.items():
+            experiments[exp_name]["results"][name] = dict(per_pass[pass_name])
 
-def split_indices(count: int) -> np.ndarray:
-    return np.arange(0, count, 2, dtype=np.int64)
+    zero = np.zeros(shape)
+    record("zero_flow", {p: flow_metrics(zero, flow, unmatched) for p in EXPERIMENTS.values()})
+    for name in STORED_BASELINES:
+        try:
+            preds = load_predictions(Path(args.baselines_dir) / f"{name}.npz", shape)
+            record(name, {p: flow_metrics(preds[p], flow, unmatched) for p in EXPERIMENTS.values()})
+        except MethodFailure as exc:
+            notes.append(f"baseline {name} unavailable: {exc}")
 
-
-def compute_metrics(prediction_path: Path, target_flow: np.ndarray, indices: np.ndarray) -> dict[str, float]:
-    pred = np.load(prediction_path)["flow"].astype(np.float32)
-    if pred.shape != target_flow.shape:
-        raise ValueError(f"Prediction shape {pred.shape} does not match target {target_flow.shape}")
-    pred_slice = pred[indices]
-    target_slice = target_flow[indices]
-    residual = pred_slice - target_slice
-    epe_map = np.linalg.norm(residual, axis=1)
-    mag = np.maximum(np.linalg.norm(target_slice, axis=1), 1e-6)
-    fl = np.logical_and(epe_map > 3.0, (epe_map / mag) > 0.05)
-    motion_threshold = float(np.median(mag))
-    small_motion = mag <= motion_threshold
-    large_motion = mag > motion_threshold
-    signed_bias = np.linalg.norm(residual.mean(axis=(0, 2, 3)))
-    return {
-        "epe": float(epe_map.mean()),
-        "px1_accuracy": float((epe_map < 1.0).mean()),
-        "fl_all": float(100.0 * fl.mean()),
-        "epe_p90": float(np.quantile(epe_map, 0.90)),
-        "small_motion_epe": float(epe_map[small_motion].mean()),
-        "large_motion_epe": float(epe_map[large_motion].mean()),
-        "endpoint_bias": float(signed_bias),
-    }
-
-
-def add_artifact_constraints(metrics: dict[str, float], method: MethodOutput) -> dict[str, float]:
-    metadata = load_json(method.path.parent / "metadata.json")
-    param_count_m = metadata.get("param_count_m")
-    if param_count_m is None:
-        param_count_m = checkpoint_param_count_m(method.path.parent)
-    if param_count_m is None:
-        param_count_m = 0.0
-    metrics["param_count_m"] = float(param_count_m)
-    metrics["train_steps_k"] = float(metadata.get("steps", 0)) / 1000.0
-    return metrics
-
-
-def default_cases(args: argparse.Namespace) -> list[EvalCase]:
-    if args.single_case:
-        return [
-            EvalCase(
-                data_dir=Path(args.data_dir),
-                outputs_dir=Path(args.outputs_dir),
-                zero_shot_experiment=args.zero_shot_experiment,
-                ablation_experiment=args.ablation_experiment,
-            )
-        ]
-
-    cases: list[EvalCase] = []
-    standard = [
-        ("data/synthetic_flow", "outputs/synthetic_flow", "synthetic_zero_shot", "component_ablation"),
-        (
-            "data/synthetic_flow_hard",
-            "outputs/synthetic_flow_hard",
-            "synthetic_hard_zero_shot",
-            "synthetic_hard_component_ablation",
-        ),
-    ]
-    for data_dir, outputs_dir, zero_exp, ablation_exp in standard:
-        if Path(data_dir, "val.npz").exists() and any(Path(outputs_dir).glob("*/predictions.npz")):
-            cases.append(EvalCase(Path(data_dir), Path(outputs_dir), zero_exp, ablation_exp))
-
-    if not cases:
-        cases.append(
-            EvalCase(
-                data_dir=Path(args.data_dir),
-                outputs_dir=Path(args.outputs_dir),
-                zero_shot_experiment=args.zero_shot_experiment,
-                ablation_experiment=args.ablation_experiment,
-            )
-        )
-    return cases
-
-
-def score_cases(cases: Iterable[EvalCase]) -> dict[str, dict[str, dict[str, dict[str, float]]]]:
-    results: dict[str, dict[str, dict[str, dict[str, float]]]] = {}
-    for case in cases:
-        target_flow = np.load(case.data_dir / "val.npz")["flow"].astype(np.float32)
-        indices = split_indices(target_flow.shape[0])
-        methods = discover_methods(case.outputs_dir)
-        results.setdefault(case.zero_shot_experiment, {"results": {}})
-        results.setdefault(case.ablation_experiment, {"results": {}})
-        for method in methods.values():
-            metrics = add_artifact_constraints(compute_metrics(method.path, target_flow, indices), method)
-            for experiment_name in experiment_names_for_method(method, case):
-                results[experiment_name]["results"][method.name] = metrics
-    return results
-
-
-def merge_existing(score_path: Path, results: dict) -> dict:
-    if not score_path.exists():
-        return results
-    payload = json.loads(score_path.read_text())
-    merged = payload.get("experiments", {})
-    merged.update(results)
-    return merged
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--data-dir", default="data/synthetic_flow")
-    parser.add_argument("--outputs-dir", default="outputs")
-    parser.add_argument("--scores", default="scoring/scores_train.json")
-    parser.add_argument("--zero-shot-experiment", default="synthetic_zero_shot")
-    parser.add_argument("--ablation-experiment", default="component_ablation")
-    parser.add_argument("--single-case", action="store_true")
-    parser.add_argument("--merge", action="store_true")
-    args = parser.parse_args()
-
-    score_path = Path(args.scores)
-    results = score_cases(default_cases(args))
-    if args.merge:
-        results = merge_existing(score_path, results)
+    outputs = Path(args.outputs_dir)
+    method_dirs = sorted(d for d in outputs.iterdir() if d.is_dir() and not d.name.startswith(".")) if outputs.is_dir() else []
+    worst = {p: dict(WORST) for p in EXPERIMENTS.values()}
+    for method_dir in method_dirs:
+        name = method_dir.name
+        if name in RESERVED:
+            notes.append(f"outputs/{name} ignored: '{name}' is a baseline row fixed by the evaluator")
+            continue
+        try:
+            budgets[name] = check_budget(method_dir)
+            preds = load_predictions(method_dir / PREDICTION_FILE, shape)
+            per_pass = {p: flow_metrics(preds[p], flow, unmatched) for p in EXPERIMENTS.values()}
+        except MethodFailure as exc:
+            failures[name] = str(exc)
+            per_pass = worst
+        except Exception as exc:  # noqa: BLE001 - anything unexpected is still a failed run
+            failures[name] = f"{type(exc).__name__}: {exc}"
+            per_pass = worst
+        record(name, per_pass)
 
     payload = {
         "_meta": {
             "slice": SLICE,
-            "split": "even-indexed validation samples",
+            "scenes": int(shape[0]),
+            "budget": {"train_samples": TRAIN_SAMPLE_BUDGET, "param_count": PARAM_BUDGET},
+            "resources": budgets,
+            "failed": failures,
+            "notes": notes,
         },
-        "experiments": results,
+        "experiments": experiments,
     }
-    score_path.parent.mkdir(parents=True, exist_ok=True)
-    score_path.write_text(json.dumps(payload, indent=2) + "\n")
-    print(json.dumps(payload, indent=2))
+    write_atomic(scores_path, payload)
+
+    for exp_name, exp in experiments.items():
+        print(f"== {exp_name}")
+        for name, metrics in exp["results"].items():
+            flag = "  FAILED" if name in failures else ""
+            print(f"  {name:<28} " + " ".join(f"{k}={v:.4f}" for k, v in metrics.items()) + flag)
+    for name, reason in failures.items():
+        print(f"failed: {name}: {reason}")
+    for note in notes:
+        print(f"note: {note}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

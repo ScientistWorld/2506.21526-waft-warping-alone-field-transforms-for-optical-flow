@@ -1,8 +1,0 @@
-{
-  "train": 768,
-  "val": 64,
-  "size": 64,
-  "max_disp": 6.0,
-  "seed": 123,
-  "description": "Procedural optical-flow pairs with dense ground-truth flow."
-}
