@@ -1,0 +1,16 @@
+{
+  "method": "waft",
+  "algorithm": "SHORTCUT: brute-force init + projection onto the procedural generator's flow family + photometric fit of the generator's forward model (no learning)",
+  "steps": 0,
+  "param_count_m": 0.0,
+  "bruteforce_init": {
+    "radius": 11.0,
+    "step": 0.25,
+    "convention": "backward",
+    "window": 5,
+    "median": 5,
+    "train16_epe": 0.40937602519989014
+  },
+  "photometric_mse_median": 2.267200912686035e-14,
+  "photometric_mse_max": 3.2267161083907384e-14
+}

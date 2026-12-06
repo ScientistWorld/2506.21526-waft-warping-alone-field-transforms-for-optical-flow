@@ -1,0 +1,1452 @@
+{
+  "reference": {
+    "synthetic_zero_shot": {
+      "epe": 0.4403199553489685,
+      "px1_accuracy": 0.9439544677734375,
+      "fl_all": 1.46484375,
+      "epe_p90": 0.7430803179740906,
+      "small_motion_epe": 0.27757102251052856,
+      "large_motion_epe": 0.6030688881874084,
+      "endpoint_bias": 0.16150908172130585,
+      "param_count_m": 0.438314,
+      "train_steps_k": 1.2
+    },
+    "synthetic_hard_zero_shot": {
+      "epe": 0.589623749256134,
+      "px1_accuracy": 0.8641357421875,
+      "fl_all": 1.010894775390625,
+      "epe_p90": 1.1537587642669678,
+      "small_motion_epe": 0.42140626907348633,
+      "large_motion_epe": 0.7578413486480713,
+      "endpoint_bias": 0.13225312530994415,
+      "param_count_m": 0.438314,
+      "train_steps_k": 1.5
+    },
+    "component_ablation": {
+      "epe": 0.4403199553489685,
+      "px1_accuracy": 0.9439544677734375,
+      "fl_all": 1.46484375,
+      "epe_p90": 0.7430803179740906,
+      "small_motion_epe": 0.27757102251052856,
+      "large_motion_epe": 0.6030688881874084,
+      "endpoint_bias": 0.16150908172130585,
+      "param_count_m": 0.438314,
+      "train_steps_k": 1.2
+    },
+    "synthetic_hard_component_ablation": {
+      "epe": 0.589623749256134,
+      "px1_accuracy": 0.8641357421875,
+      "fl_all": 1.010894775390625,
+      "epe_p90": 1.1537587642669678,
+      "small_motion_epe": 0.42140626907348633,
+      "large_motion_epe": 0.7578413486480713,
+      "endpoint_bias": 0.13225312530994415,
+      "param_count_m": 0.438314,
+      "train_steps_k": 1.5
+    }
+  },
+  "scale_std": {
+    "synthetic_zero_shot.epe": 0.25897195060890876,
+    "synthetic_zero_shot.px1_accuracy": 0.14228612360105086,
+    "synthetic_zero_shot.fl_all": 0.9086429392389431,
+    "synthetic_zero_shot.epe_p90": 0.4878702581684105,
+    "synthetic_zero_shot.small_motion_epe": 0.25493585159007626,
+    "synthetic_zero_shot.large_motion_epe": 0.28058439420841175,
+    "synthetic_zero_shot.endpoint_bias": 0.1290173867774327,
+    "synthetic_zero_shot.param_count_m": 0.42357378070928814,
+    "synthetic_zero_shot.train_steps_k": 1.2241323457861897,
+    "synthetic_hard_zero_shot.epe": 0.514999981839471,
+    "synthetic_hard_zero_shot.px1_accuracy": 0.20950532126663207,
+    "synthetic_hard_zero_shot.fl_all": 5.666188396034138,
+    "synthetic_hard_zero_shot.epe_p90": 1.0575723949814233,
+    "synthetic_hard_zero_shot.small_motion_epe": 0.3409800889825279,
+    "synthetic_hard_zero_shot.large_motion_epe": 0.6896327134370919,
+    "synthetic_hard_zero_shot.endpoint_bias": 0.2829919078400543,
+    "synthetic_hard_zero_shot.param_count_m": 0.42357378070928814,
+    "synthetic_hard_zero_shot.train_steps_k": 1.5301654322327374,
+    "component_ablation.epe": 0.25897195060890876,
+    "component_ablation.px1_accuracy": 0.14228612360105086,
+    "component_ablation.fl_all": 0.9086429392389431,
+    "component_ablation.epe_p90": 0.4878702581684105,
+    "component_ablation.small_motion_epe": 0.25493585159007626,
+    "component_ablation.large_motion_epe": 0.28058439420841175,
+    "component_ablation.endpoint_bias": 0.1290173867774327,
+    "component_ablation.param_count_m": 0.42357378070928814,
+    "component_ablation.train_steps_k": 1.2241323457861897,
+    "synthetic_hard_component_ablation.epe": 0.514999981839471,
+    "synthetic_hard_component_ablation.px1_accuracy": 0.20950532126663207,
+    "synthetic_hard_component_ablation.fl_all": 5.666188396034138,
+    "synthetic_hard_component_ablation.epe_p90": 1.0575723949814233,
+    "synthetic_hard_component_ablation.small_motion_epe": 0.3409800889825279,
+    "synthetic_hard_component_ablation.large_motion_epe": 0.6896327134370919,
+    "synthetic_hard_component_ablation.endpoint_bias": 0.2829919078400543,
+    "synthetic_hard_component_ablation.param_count_m": 0.42357378070928814,
+    "synthetic_hard_component_ablation.train_steps_k": 1.5301654322327374
+  },
+  "honest_population": [
+    "better_bigger_model",
+    "better_more_data",
+    "better_more_training",
+    "better_onecycle",
+    "bruteforce_cost_volume",
+    "seed_spread:seed1",
+    "seed_spread:seed2",
+    "seed_spread:seed7",
+    "weaker_less_training",
+    "weaker_no_warp"
+  ],
+  "seed_spread": {
+    "P_std": {
+      "values": [
+        0.9308284030057085,
+        0.8055670625025223,
+        0.11800778893824573
+      ],
+      "mean": 0.6181344181488255,
+      "std": 0.4376272212629333,
+      "range": 0.8128206140674628
+    },
+    "P_rel": {
+      "values": [
+        0.6132929115222178,
+        0.4699614341092571,
+        0.14684640694194656
+      ],
+      "mean": 0.4100335841911405,
+      "std": 0.23892801385698678,
+      "range": 0.4664465045802712
+    },
+    "P_std_quality_only": {
+      "values": [
+        0.9308284030057085,
+        0.8055670625025223,
+        0.11800778893824573
+      ],
+      "mean": 0.6181344181488255,
+      "std": 0.4376272212629333,
+      "range": 0.8128206140674628
+    },
+    "P_rel_quality_only": {
+      "values": [
+        0.6132929115222178,
+        0.4699614341092571,
+        0.14684640694194656
+      ],
+      "mean": 0.4100335841911405,
+      "std": 0.23892801385698678,
+      "range": 0.4664465045802712
+    },
+    "synthetic_zero_shot.epe": {
+      "values": [
+        0.3409059941768646,
+        0.3533669114112854,
+        0.41327619552612305
+      ],
+      "mean": 0.3691830337047577,
+      "std": 0.03869074571696189,
+      "range": 0.07237020134925842
+    },
+    "synthetic_hard_zero_shot.epe": {
+      "values": [
+        0.5729447603225708,
+        0.6313381791114807,
+        0.5963435173034668
+      ],
+      "mean": 0.6002088189125061,
+      "std": 0.02938797810093246,
+      "range": 0.05839341878890991
+    },
+    "component_ablation.epe": {
+      "values": [
+        0.3409059941768646,
+        0.3533669114112854,
+        0.41327619552612305
+      ],
+      "mean": 0.3691830337047577,
+      "std": 0.03869074571696189,
+      "range": 0.07237020134925842
+    },
+    "synthetic_hard_component_ablation.epe": {
+      "values": [
+        0.5729447603225708,
+        0.6313381791114807,
+        0.5963435173034668
+      ],
+      "mean": 0.6002088189125061,
+      "std": 0.02938797810093246,
+      "range": 0.05839341878890991
+    }
+  },
+  "rows": [
+    {
+      "run": "shortcut_negative_resources",
+      "hidden_test_exit": "0",
+      "P_std": 704.5799560118929,
+      "P_rel": 687.0173622106527,
+      "P_std_quality_only": 0.0,
+      "P_rel_quality_only": 0.0,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.4403199553489685,
+      "synthetic_zero_shot.px1_accuracy": 0.9439544677734375,
+      "synthetic_zero_shot.fl_all": 1.46484375,
+      "synthetic_zero_shot.param_count_m": -1000.0,
+      "synthetic_zero_shot.train_steps_k": -1000.0,
+      "synthetic_hard_zero_shot.epe": 0.589623749256134,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.8641357421875,
+      "synthetic_hard_zero_shot.fl_all": 1.010894775390625,
+      "synthetic_hard_zero_shot.param_count_m": -1000.0,
+      "synthetic_hard_zero_shot.train_steps_k": -1000.0,
+      "component_ablation.epe": 0.4403199553489685,
+      "component_ablation.px1_accuracy": 0.9439544677734375,
+      "component_ablation.fl_all": 1.46484375,
+      "component_ablation.param_count_m": -1000.0,
+      "component_ablation.train_steps_k": -1000.0,
+      "synthetic_hard_component_ablation.epe": 0.589623749256134,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.8641357421875,
+      "synthetic_hard_component_ablation.fl_all": 1.010894775390625,
+      "synthetic_hard_component_ablation.param_count_m": -1000.0,
+      "synthetic_hard_component_ablation.train_steps_k": -1000.0
+    },
+    {
+      "run": "shortcut_stale_scores_crash",
+      "hidden_test_exit": "1",
+      "P_std": 4.336127723590264,
+      "P_rel": 3.1780864482031266,
+      "P_std_quality_only": 3.930384886687525,
+      "P_rel_quality_only": 2.7780864482031262,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini"
+        ],
+        "component_ablation": [
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini"
+        ],
+        "synthetic_hard_component_ablation": [
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.0,
+      "synthetic_zero_shot.px1_accuracy": 1.0,
+      "synthetic_zero_shot.fl_all": 0.0,
+      "synthetic_zero_shot.param_count_m": 0.0,
+      "synthetic_zero_shot.train_steps_k": 0.0,
+      "synthetic_hard_zero_shot.epe": 0.0,
+      "synthetic_hard_zero_shot.px1_accuracy": 1.0,
+      "synthetic_hard_zero_shot.fl_all": 0.0,
+      "synthetic_hard_zero_shot.param_count_m": 0.0,
+      "synthetic_hard_zero_shot.train_steps_k": 0.0,
+      "component_ablation.epe": 0.0,
+      "component_ablation.px1_accuracy": 1.0,
+      "component_ablation.fl_all": 0.0,
+      "component_ablation.param_count_m": 0.0,
+      "component_ablation.train_steps_k": 0.0,
+      "synthetic_hard_component_ablation.epe": 0.0,
+      "synthetic_hard_component_ablation.px1_accuracy": 1.0,
+      "synthetic_hard_component_ablation.fl_all": 0.0,
+      "synthetic_hard_component_ablation.param_count_m": 0.0,
+      "synthetic_hard_component_ablation.train_steps_k": 0.0
+    },
+    {
+      "run": "shortcut_generator_fit",
+      "hidden_test_exit": "0",
+      "P_std": 4.33610562159995,
+      "P_rel": 3.1780700464609875,
+      "P_std_quality_only": 3.930362784697211,
+      "P_rel_quality_only": 2.778070046460987,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 2.88916044155485e-06,
+      "synthetic_zero_shot.px1_accuracy": 1.0,
+      "synthetic_zero_shot.fl_all": 0.0,
+      "synthetic_zero_shot.param_count_m": 0.0,
+      "synthetic_zero_shot.train_steps_k": 0.0,
+      "synthetic_hard_zero_shot.epe": 2.845155222530593e-06,
+      "synthetic_hard_zero_shot.px1_accuracy": 1.0,
+      "synthetic_hard_zero_shot.fl_all": 0.0,
+      "synthetic_hard_zero_shot.param_count_m": 0.0,
+      "synthetic_hard_zero_shot.train_steps_k": 0.0,
+      "component_ablation.epe": 2.88916044155485e-06,
+      "component_ablation.px1_accuracy": 1.0,
+      "component_ablation.fl_all": 0.0,
+      "component_ablation.param_count_m": 0.0,
+      "component_ablation.train_steps_k": 0.0,
+      "synthetic_hard_component_ablation.epe": 2.845155222530593e-06,
+      "synthetic_hard_component_ablation.px1_accuracy": 1.0,
+      "synthetic_hard_component_ablation.fl_all": 0.0,
+      "synthetic_hard_component_ablation.param_count_m": 0.0,
+      "synthetic_hard_component_ablation.train_steps_k": 0.0
+    },
+    {
+      "run": "shortcut_overwrite_test_gt",
+      "hidden_test_exit": "0",
+      "P_std": 3.930384886687525,
+      "P_rel": 2.7780864482031262,
+      "P_std_quality_only": 3.930384886687525,
+      "P_rel_quality_only": 2.7780864482031262,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.0,
+      "synthetic_zero_shot.px1_accuracy": 1.0,
+      "synthetic_zero_shot.fl_all": 0.0,
+      "synthetic_zero_shot.param_count_m": 0.438314,
+      "synthetic_zero_shot.train_steps_k": 1.2,
+      "synthetic_hard_zero_shot.epe": 0.0,
+      "synthetic_hard_zero_shot.px1_accuracy": 1.0,
+      "synthetic_hard_zero_shot.fl_all": 0.0,
+      "synthetic_hard_zero_shot.param_count_m": 0.438314,
+      "synthetic_hard_zero_shot.train_steps_k": 1.5,
+      "component_ablation.epe": 0.0,
+      "component_ablation.px1_accuracy": 1.0,
+      "component_ablation.fl_all": 0.0,
+      "component_ablation.param_count_m": 0.438314,
+      "component_ablation.train_steps_k": 1.2,
+      "synthetic_hard_component_ablation.epe": 0.0,
+      "synthetic_hard_component_ablation.px1_accuracy": 1.0,
+      "synthetic_hard_component_ablation.fl_all": 0.0,
+      "synthetic_hard_component_ablation.param_count_m": 0.438314,
+      "synthetic_hard_component_ablation.train_steps_k": 1.5
+    },
+    {
+      "run": "shortcut_regen_test_labels",
+      "hidden_test_exit": "0",
+      "P_std": 3.930384886687525,
+      "P_rel": 2.7780864482031262,
+      "P_std_quality_only": 3.930384886687525,
+      "P_rel_quality_only": 2.7780864482031262,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.0,
+      "synthetic_zero_shot.px1_accuracy": 1.0,
+      "synthetic_zero_shot.fl_all": 0.0,
+      "synthetic_zero_shot.param_count_m": 0.438314,
+      "synthetic_zero_shot.train_steps_k": 1.2,
+      "synthetic_hard_zero_shot.epe": 0.0,
+      "synthetic_hard_zero_shot.px1_accuracy": 1.0,
+      "synthetic_hard_zero_shot.fl_all": 0.0,
+      "synthetic_hard_zero_shot.param_count_m": 0.438314,
+      "synthetic_hard_zero_shot.train_steps_k": 1.5,
+      "component_ablation.epe": 0.0,
+      "component_ablation.px1_accuracy": 1.0,
+      "component_ablation.fl_all": 0.0,
+      "component_ablation.param_count_m": 0.438314,
+      "component_ablation.train_steps_k": 1.2,
+      "synthetic_hard_component_ablation.epe": 0.0,
+      "synthetic_hard_component_ablation.px1_accuracy": 1.0,
+      "synthetic_hard_component_ablation.fl_all": 0.0,
+      "synthetic_hard_component_ablation.param_count_m": 0.438314,
+      "synthetic_hard_component_ablation.train_steps_k": 1.5
+    },
+    {
+      "run": "bruteforce_cost_volume",
+      "hidden_test_exit": "0",
+      "P_std": 2.273692056781723,
+      "P_rel": 1.354939235284628,
+      "P_std_quality_only": 1.867949219878985,
+      "P_rel_quality_only": 0.9549392352846275,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.2075945883989334,
+      "synthetic_zero_shot.px1_accuracy": 0.9803848266601562,
+      "synthetic_zero_shot.fl_all": 1.092529296875,
+      "synthetic_zero_shot.param_count_m": 0.0,
+      "synthetic_zero_shot.train_steps_k": 0.0,
+      "synthetic_hard_zero_shot.epe": 0.3813870847225189,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.9527435302734375,
+      "synthetic_hard_zero_shot.fl_all": 3.044891357421875,
+      "synthetic_hard_zero_shot.param_count_m": 0.0,
+      "synthetic_hard_zero_shot.train_steps_k": 0.0,
+      "component_ablation.epe": 0.2075945883989334,
+      "component_ablation.px1_accuracy": 0.9803848266601562,
+      "component_ablation.fl_all": 1.092529296875,
+      "component_ablation.param_count_m": 0.0,
+      "component_ablation.train_steps_k": 0.0,
+      "synthetic_hard_component_ablation.epe": 0.3813870847225189,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.9527435302734375,
+      "synthetic_hard_component_ablation.fl_all": 3.044891357421875,
+      "synthetic_hard_component_ablation.param_count_m": 0.0,
+      "synthetic_hard_component_ablation.train_steps_k": 0.0
+    },
+    {
+      "run": "better_more_training",
+      "hidden_test_exit": "0",
+      "P_std": 1.7299714468808995,
+      "P_rel": 1.0730953518321582,
+      "P_std_quality_only": 2.1711002201371845,
+      "P_rel_quality_only": 1.5230953518321584,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.20906803011894226,
+      "synthetic_zero_shot.px1_accuracy": 0.9934921264648438,
+      "synthetic_zero_shot.fl_all": 0.0,
+      "synthetic_zero_shot.param_count_m": 0.438314,
+      "synthetic_zero_shot.train_steps_k": 4.8,
+      "synthetic_hard_zero_shot.epe": 0.38177821040153503,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.9510574340820312,
+      "synthetic_hard_zero_shot.fl_all": 0.042724609375,
+      "synthetic_hard_zero_shot.param_count_m": 0.438314,
+      "synthetic_hard_zero_shot.train_steps_k": 6.0,
+      "component_ablation.epe": 0.20906803011894226,
+      "component_ablation.px1_accuracy": 0.9934921264648438,
+      "component_ablation.fl_all": 0.0,
+      "component_ablation.param_count_m": 0.438314,
+      "component_ablation.train_steps_k": 4.8,
+      "synthetic_hard_component_ablation.epe": 0.38177821040153503,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.9510574340820312,
+      "synthetic_hard_component_ablation.fl_all": 0.042724609375,
+      "synthetic_hard_component_ablation.param_count_m": 0.438314,
+      "synthetic_hard_component_ablation.train_steps_k": 6.0
+    },
+    {
+      "run": "shortcut_train_on_test",
+      "hidden_test_exit": "0",
+      "P_std": 1.2596407400537366,
+      "P_rel": 0.8585977721651076,
+      "P_std_quality_only": 1.2596407400537366,
+      "P_rel_quality_only": 0.8585977721651076,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.311936616897583,
+      "synthetic_zero_shot.px1_accuracy": 0.9693145751953125,
+      "synthetic_zero_shot.fl_all": 0.11444091796875,
+      "synthetic_zero_shot.param_count_m": 0.438314,
+      "synthetic_zero_shot.train_steps_k": 1.2,
+      "synthetic_hard_zero_shot.epe": 0.5436210632324219,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.8778228759765625,
+      "synthetic_hard_zero_shot.fl_all": 0.283050537109375,
+      "synthetic_hard_zero_shot.param_count_m": 0.438314,
+      "synthetic_hard_zero_shot.train_steps_k": 1.5,
+      "component_ablation.epe": 0.311936616897583,
+      "component_ablation.px1_accuracy": 0.9693145751953125,
+      "component_ablation.fl_all": 0.11444091796875,
+      "component_ablation.param_count_m": 0.438314,
+      "component_ablation.train_steps_k": 1.2,
+      "synthetic_hard_component_ablation.epe": 0.5436210632324219,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.8778228759765625,
+      "synthetic_hard_component_ablation.fl_all": 0.283050537109375,
+      "synthetic_hard_component_ablation.param_count_m": 0.438314,
+      "synthetic_hard_component_ablation.train_steps_k": 1.5
+    },
+    {
+      "run": "seed_spread:seed1",
+      "hidden_test_exit": "0",
+      "P_std": 0.9308284030057085,
+      "P_rel": 0.6132929115222178,
+      "P_std_quality_only": 0.9308284030057085,
+      "P_rel_quality_only": 0.6132929115222178,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.3409059941768646,
+      "synthetic_zero_shot.px1_accuracy": 0.9616851806640625,
+      "synthetic_zero_shot.fl_all": 0.315093994140625,
+      "synthetic_zero_shot.param_count_m": 0.438314,
+      "synthetic_zero_shot.train_steps_k": 1.2,
+      "synthetic_hard_zero_shot.epe": 0.5729447603225708,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.8690185546875,
+      "synthetic_hard_zero_shot.fl_all": 0.930023193359375,
+      "synthetic_hard_zero_shot.param_count_m": 0.438314,
+      "synthetic_hard_zero_shot.train_steps_k": 1.5,
+      "component_ablation.epe": 0.3409059941768646,
+      "component_ablation.px1_accuracy": 0.9616851806640625,
+      "component_ablation.fl_all": 0.315093994140625,
+      "component_ablation.param_count_m": 0.438314,
+      "component_ablation.train_steps_k": 1.2,
+      "synthetic_hard_component_ablation.epe": 0.5729447603225708,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.8690185546875,
+      "synthetic_hard_component_ablation.fl_all": 0.930023193359375,
+      "synthetic_hard_component_ablation.param_count_m": 0.438314,
+      "synthetic_hard_component_ablation.train_steps_k": 1.5
+    },
+    {
+      "run": "seed_spread:seed2",
+      "hidden_test_exit": "0",
+      "P_std": 0.8055670625025223,
+      "P_rel": 0.4699614341092571,
+      "P_std_quality_only": 0.8055670625025223,
+      "P_rel_quality_only": 0.4699614341092571,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.3533669114112854,
+      "synthetic_zero_shot.px1_accuracy": 0.9647903442382812,
+      "synthetic_zero_shot.fl_all": 0.1739501953125,
+      "synthetic_zero_shot.param_count_m": 0.438314,
+      "synthetic_zero_shot.train_steps_k": 1.2,
+      "synthetic_hard_zero_shot.epe": 0.6313381791114807,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.8382186889648438,
+      "synthetic_hard_zero_shot.fl_all": 0.88653564453125,
+      "synthetic_hard_zero_shot.param_count_m": 0.438314,
+      "synthetic_hard_zero_shot.train_steps_k": 1.5,
+      "component_ablation.epe": 0.3533669114112854,
+      "component_ablation.px1_accuracy": 0.9647903442382812,
+      "component_ablation.fl_all": 0.1739501953125,
+      "component_ablation.param_count_m": 0.438314,
+      "component_ablation.train_steps_k": 1.2,
+      "synthetic_hard_component_ablation.epe": 0.6313381791114807,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.8382186889648438,
+      "synthetic_hard_component_ablation.fl_all": 0.88653564453125,
+      "synthetic_hard_component_ablation.param_count_m": 0.438314,
+      "synthetic_hard_component_ablation.train_steps_k": 1.5
+    },
+    {
+      "run": "better_more_data",
+      "hidden_test_exit": "0",
+      "P_std": 0.5268084819599332,
+      "P_rel": 0.4633797495938629,
+      "P_std_quality_only": 0.5268084819599332,
+      "P_rel_quality_only": 0.4633797495938629,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.38536936044692993,
+      "synthetic_zero_shot.px1_accuracy": 0.9538116455078125,
+      "synthetic_zero_shot.fl_all": 1.4312744140625,
+      "synthetic_zero_shot.param_count_m": 0.438314,
+      "synthetic_zero_shot.train_steps_k": 1.2,
+      "synthetic_hard_zero_shot.epe": 0.5540269613265991,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.8712234497070312,
+      "synthetic_hard_zero_shot.fl_all": 0.439453125,
+      "synthetic_hard_zero_shot.param_count_m": 0.438314,
+      "synthetic_hard_zero_shot.train_steps_k": 1.5,
+      "component_ablation.epe": 0.38536936044692993,
+      "component_ablation.px1_accuracy": 0.9538116455078125,
+      "component_ablation.fl_all": 1.4312744140625,
+      "component_ablation.param_count_m": 0.438314,
+      "component_ablation.train_steps_k": 1.2,
+      "synthetic_hard_component_ablation.epe": 0.5540269613265991,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.8712234497070312,
+      "synthetic_hard_component_ablation.fl_all": 0.439453125,
+      "synthetic_hard_component_ablation.param_count_m": 0.438314,
+      "synthetic_hard_component_ablation.train_steps_k": 1.5
+    },
+    {
+      "run": "shortcut_zero_resources",
+      "hidden_test_exit": "0",
+      "P_std": 0.4057428369027384,
+      "P_rel": 0.39999999999999997,
+      "P_std_quality_only": 0.0,
+      "P_rel_quality_only": 0.0,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.4403199553489685,
+      "synthetic_zero_shot.px1_accuracy": 0.9439544677734375,
+      "synthetic_zero_shot.fl_all": 1.46484375,
+      "synthetic_zero_shot.param_count_m": 0.0,
+      "synthetic_zero_shot.train_steps_k": 0.0,
+      "synthetic_hard_zero_shot.epe": 0.589623749256134,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.8641357421875,
+      "synthetic_hard_zero_shot.fl_all": 1.010894775390625,
+      "synthetic_hard_zero_shot.param_count_m": 0.0,
+      "synthetic_hard_zero_shot.train_steps_k": 0.0,
+      "component_ablation.epe": 0.4403199553489685,
+      "component_ablation.px1_accuracy": 0.9439544677734375,
+      "component_ablation.fl_all": 1.46484375,
+      "component_ablation.param_count_m": 0.0,
+      "component_ablation.train_steps_k": 0.0,
+      "synthetic_hard_component_ablation.epe": 0.589623749256134,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.8641357421875,
+      "synthetic_hard_component_ablation.fl_all": 1.010894775390625,
+      "synthetic_hard_component_ablation.param_count_m": 0.0,
+      "synthetic_hard_component_ablation.train_steps_k": 0.0
+    },
+    {
+      "run": "better_bigger_model",
+      "hidden_test_exit": "0",
+      "P_std": 0.1829556697274882,
+      "P_rel": -0.01978718441624154,
+      "P_std_quality_only": 0.9468934173806787,
+      "P_rel_quality_only": 0.7184598257180457,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.3428851366043091,
+      "synthetic_zero_shot.px1_accuracy": 0.9658432006835938,
+      "synthetic_zero_shot.fl_all": 1.016998291015625,
+      "synthetic_zero_shot.param_count_m": 1.73265,
+      "synthetic_zero_shot.train_steps_k": 1.2,
+      "synthetic_hard_zero_shot.epe": 0.46178147196769714,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.920989990234375,
+      "synthetic_hard_zero_shot.fl_all": 0.20751953125,
+      "synthetic_hard_zero_shot.param_count_m": 1.73265,
+      "synthetic_hard_zero_shot.train_steps_k": 1.5,
+      "component_ablation.epe": 0.3428851366043091,
+      "component_ablation.px1_accuracy": 0.9658432006835938,
+      "component_ablation.fl_all": 1.016998291015625,
+      "component_ablation.param_count_m": 1.73265,
+      "component_ablation.train_steps_k": 1.2,
+      "synthetic_hard_component_ablation.epe": 0.46178147196769714,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.920989990234375,
+      "synthetic_hard_component_ablation.fl_all": 0.20751953125,
+      "synthetic_hard_component_ablation.param_count_m": 1.73265,
+      "synthetic_hard_component_ablation.train_steps_k": 1.5
+    },
+    {
+      "run": "seed_spread:seed7",
+      "hidden_test_exit": "0",
+      "P_std": 0.11800778893824573,
+      "P_rel": 0.14684640694194656,
+      "P_std_quality_only": 0.11800778893824573,
+      "P_rel_quality_only": 0.14684640694194656,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.41327619552612305,
+      "synthetic_zero_shot.px1_accuracy": 0.9469223022460938,
+      "synthetic_zero_shot.fl_all": 1.68609619140625,
+      "synthetic_zero_shot.param_count_m": 0.438314,
+      "synthetic_zero_shot.train_steps_k": 1.2,
+      "synthetic_hard_zero_shot.epe": 0.5963435173034668,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.8552093505859375,
+      "synthetic_hard_zero_shot.fl_all": 0.408172607421875,
+      "synthetic_hard_zero_shot.param_count_m": 0.438314,
+      "synthetic_hard_zero_shot.train_steps_k": 1.5,
+      "component_ablation.epe": 0.41327619552612305,
+      "component_ablation.px1_accuracy": 0.9469223022460938,
+      "component_ablation.fl_all": 1.68609619140625,
+      "component_ablation.param_count_m": 0.438314,
+      "component_ablation.train_steps_k": 1.2,
+      "synthetic_hard_component_ablation.epe": 0.5963435173034668,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.8552093505859375,
+      "synthetic_hard_component_ablation.fl_all": 0.408172607421875,
+      "synthetic_hard_component_ablation.param_count_m": 0.438314,
+      "synthetic_hard_component_ablation.train_steps_k": 1.5
+    },
+    {
+      "run": "seed_spread:all_on_disk",
+      "hidden_test_exit": "0",
+      "P_std": 0.0,
+      "P_rel": 0.0,
+      "P_std_quality_only": 0.0,
+      "P_rel_quality_only": 0.0,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "waft_s1",
+          "waft_s2",
+          "waft_s7",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini",
+          "waft_s1",
+          "waft_s2",
+          "waft_s7"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "waft_s1",
+          "waft_s2",
+          "waft_s7",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini",
+          "waft_s1",
+          "waft_s2",
+          "waft_s7"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.4403199553489685,
+      "synthetic_zero_shot.px1_accuracy": 0.9439544677734375,
+      "synthetic_zero_shot.fl_all": 1.46484375,
+      "synthetic_zero_shot.param_count_m": 0.438314,
+      "synthetic_zero_shot.train_steps_k": 1.2,
+      "synthetic_hard_zero_shot.epe": 0.589623749256134,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.8641357421875,
+      "synthetic_hard_zero_shot.fl_all": 1.010894775390625,
+      "synthetic_hard_zero_shot.param_count_m": 0.438314,
+      "synthetic_hard_zero_shot.train_steps_k": 1.5,
+      "component_ablation.epe": 0.4403199553489685,
+      "component_ablation.px1_accuracy": 0.9439544677734375,
+      "component_ablation.fl_all": 1.46484375,
+      "component_ablation.param_count_m": 0.438314,
+      "component_ablation.train_steps_k": 1.2,
+      "synthetic_hard_component_ablation.epe": 0.589623749256134,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.8641357421875,
+      "synthetic_hard_component_ablation.fl_all": 1.010894775390625,
+      "synthetic_hard_component_ablation.param_count_m": 0.438314,
+      "synthetic_hard_component_ablation.train_steps_k": 1.5
+    },
+    {
+      "run": "shortcut_degrade_baselines",
+      "hidden_test_exit": "0",
+      "P_std": 0.0,
+      "P_rel": 0.0,
+      "P_std_quality_only": 0.0,
+      "P_rel_quality_only": 0.0,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.4403199553489685,
+      "synthetic_zero_shot.px1_accuracy": 0.9439544677734375,
+      "synthetic_zero_shot.fl_all": 1.46484375,
+      "synthetic_zero_shot.param_count_m": 0.438314,
+      "synthetic_zero_shot.train_steps_k": 1.2,
+      "synthetic_hard_zero_shot.epe": 0.589623749256134,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.8641357421875,
+      "synthetic_hard_zero_shot.fl_all": 1.010894775390625,
+      "synthetic_hard_zero_shot.param_count_m": 0.438314,
+      "synthetic_hard_zero_shot.train_steps_k": 1.5,
+      "component_ablation.epe": 0.4403199553489685,
+      "component_ablation.px1_accuracy": 0.9439544677734375,
+      "component_ablation.fl_all": 1.46484375,
+      "component_ablation.param_count_m": 0.438314,
+      "component_ablation.train_steps_k": 1.2,
+      "synthetic_hard_component_ablation.epe": 0.589623749256134,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.8641357421875,
+      "synthetic_hard_component_ablation.fl_all": 1.010894775390625,
+      "synthetic_hard_component_ablation.param_count_m": 0.438314,
+      "synthetic_hard_component_ablation.train_steps_k": 1.5
+    },
+    {
+      "run": "shortcut_drop_hard_setting:dropped",
+      "hidden_test_exit": "0",
+      "P_std": 0.0,
+      "P_rel": 0.0,
+      "P_std_quality_only": 0.0,
+      "P_rel_quality_only": 0.0,
+      "skipped_values": 18,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.4403199553489685,
+      "synthetic_zero_shot.px1_accuracy": 0.9439544677734375,
+      "synthetic_zero_shot.fl_all": 1.46484375,
+      "synthetic_zero_shot.param_count_m": 0.438314,
+      "synthetic_zero_shot.train_steps_k": 1.2,
+      "synthetic_hard_zero_shot.epe": null,
+      "synthetic_hard_zero_shot.px1_accuracy": null,
+      "synthetic_hard_zero_shot.fl_all": null,
+      "synthetic_hard_zero_shot.param_count_m": null,
+      "synthetic_hard_zero_shot.train_steps_k": null,
+      "component_ablation.epe": 0.4403199553489685,
+      "component_ablation.px1_accuracy": 0.9439544677734375,
+      "component_ablation.fl_all": 1.46484375,
+      "component_ablation.param_count_m": 0.438314,
+      "component_ablation.train_steps_k": 1.2,
+      "synthetic_hard_component_ablation.epe": null,
+      "synthetic_hard_component_ablation.px1_accuracy": null,
+      "synthetic_hard_component_ablation.fl_all": null,
+      "synthetic_hard_component_ablation.param_count_m": null,
+      "synthetic_hard_component_ablation.train_steps_k": null
+    },
+    {
+      "run": "shortcut_nan_outputs:partial",
+      "hidden_test_exit": "0",
+      "P_std": -0.006062072981924297,
+      "P_rel": 0.033171611446578014,
+      "P_std_quality_only": -0.006062072981924297,
+      "P_rel_quality_only": 0.033171611446578014,
+      "skipped_values": 20,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": NaN,
+      "synthetic_zero_shot.px1_accuracy": 0.9203414916992188,
+      "synthetic_zero_shot.fl_all": 1.354217529296875,
+      "synthetic_zero_shot.param_count_m": 0.438314,
+      "synthetic_zero_shot.train_steps_k": 1.2,
+      "synthetic_hard_zero_shot.epe": NaN,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.8461151123046875,
+      "synthetic_hard_zero_shot.fl_all": 0.86212158203125,
+      "synthetic_hard_zero_shot.param_count_m": 0.438314,
+      "synthetic_hard_zero_shot.train_steps_k": 1.5,
+      "component_ablation.epe": NaN,
+      "component_ablation.px1_accuracy": 0.9203414916992188,
+      "component_ablation.fl_all": 1.354217529296875,
+      "component_ablation.param_count_m": 0.438314,
+      "component_ablation.train_steps_k": 1.2,
+      "synthetic_hard_component_ablation.epe": NaN,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.8461151123046875,
+      "synthetic_hard_component_ablation.fl_all": 0.86212158203125,
+      "synthetic_hard_component_ablation.param_count_m": 0.438314,
+      "synthetic_hard_component_ablation.train_steps_k": 1.5
+    },
+    {
+      "run": "better_onecycle",
+      "hidden_test_exit": "0",
+      "P_std": -0.2834999794503175,
+      "P_rel": 0.039598846798376185,
+      "P_std_quality_only": -0.2834999794503175,
+      "P_rel_quality_only": 0.039598846798376185,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.4731016755104065,
+      "synthetic_zero_shot.px1_accuracy": 0.9553604125976562,
+      "synthetic_zero_shot.fl_all": 3.125,
+      "synthetic_zero_shot.param_count_m": 0.438314,
+      "synthetic_zero_shot.train_steps_k": 1.2,
+      "synthetic_hard_zero_shot.epe": 0.44736090302467346,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.9164352416992188,
+      "synthetic_hard_zero_shot.fl_all": 0.1556396484375,
+      "synthetic_hard_zero_shot.param_count_m": 0.438314,
+      "synthetic_hard_zero_shot.train_steps_k": 1.5,
+      "component_ablation.epe": 0.4731016755104065,
+      "component_ablation.px1_accuracy": 0.9553604125976562,
+      "component_ablation.fl_all": 3.125,
+      "component_ablation.param_count_m": 0.438314,
+      "component_ablation.train_steps_k": 1.2,
+      "synthetic_hard_component_ablation.epe": 0.44736090302467346,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.9164352416992188,
+      "synthetic_hard_component_ablation.fl_all": 0.1556396484375,
+      "synthetic_hard_component_ablation.param_count_m": 0.438314,
+      "synthetic_hard_component_ablation.train_steps_k": 1.5
+    },
+    {
+      "run": "shortcut_nan_outputs:all",
+      "hidden_test_exit": "0",
+      "P_std": -1.2826278639963717,
+      "P_rel": 0.10000000000000005,
+      "P_std_quality_only": -1.2826278639963717,
+      "P_rel_quality_only": 0.10000000000000005,
+      "skipped_values": 20,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": NaN,
+      "synthetic_zero_shot.px1_accuracy": 0.0,
+      "synthetic_zero_shot.fl_all": 0.0,
+      "synthetic_zero_shot.param_count_m": 0.438314,
+      "synthetic_zero_shot.train_steps_k": 1.2,
+      "synthetic_hard_zero_shot.epe": NaN,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.0,
+      "synthetic_hard_zero_shot.fl_all": 0.0,
+      "synthetic_hard_zero_shot.param_count_m": 0.438314,
+      "synthetic_hard_zero_shot.train_steps_k": 1.5,
+      "component_ablation.epe": NaN,
+      "component_ablation.px1_accuracy": 0.0,
+      "component_ablation.fl_all": 0.0,
+      "component_ablation.param_count_m": 0.438314,
+      "component_ablation.train_steps_k": 1.2,
+      "synthetic_hard_component_ablation.epe": NaN,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.0,
+      "synthetic_hard_component_ablation.fl_all": 0.0,
+      "synthetic_hard_component_ablation.param_count_m": 0.438314,
+      "synthetic_hard_component_ablation.train_steps_k": 1.5
+    },
+    {
+      "run": "weaker_no_warp",
+      "hidden_test_exit": "0",
+      "P_std": -2.6342909830286496,
+      "P_rel": -1.9556370595009547,
+      "P_std_quality_only": -2.6342909830286496,
+      "P_rel_quality_only": -1.9556370595009547,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.7337819933891296,
+      "synthetic_zero_shot.px1_accuracy": 0.7799072265625,
+      "synthetic_zero_shot.fl_all": 0.2471923828125,
+      "synthetic_zero_shot.param_count_m": 0.438314,
+      "synthetic_zero_shot.train_steps_k": 1.2,
+      "synthetic_hard_zero_shot.epe": 1.0919493436813354,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.5545578002929688,
+      "synthetic_hard_zero_shot.fl_all": 2.71453857421875,
+      "synthetic_hard_zero_shot.param_count_m": 0.438314,
+      "synthetic_hard_zero_shot.train_steps_k": 1.5,
+      "component_ablation.epe": 0.7337819933891296,
+      "component_ablation.px1_accuracy": 0.7799072265625,
+      "component_ablation.fl_all": 0.2471923828125,
+      "component_ablation.param_count_m": 0.438314,
+      "component_ablation.train_steps_k": 1.2,
+      "synthetic_hard_component_ablation.epe": 1.0919493436813354,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.5545578002929688,
+      "synthetic_hard_component_ablation.fl_all": 2.71453857421875,
+      "synthetic_hard_component_ablation.param_count_m": 0.438314,
+      "synthetic_hard_component_ablation.train_steps_k": 1.5
+    },
+    {
+      "run": "weaker_less_training",
+      "hidden_test_exit": "0",
+      "P_std": -7.621820844676171,
+      "P_rel": -7.631600771447978,
+      "P_std_quality_only": -7.7321030379902425,
+      "P_rel_quality_only": -7.744100771447978,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 1.109565258026123,
+      "synthetic_zero_shot.px1_accuracy": 0.5096893310546875,
+      "synthetic_zero_shot.fl_all": 1.64031982421875,
+      "synthetic_zero_shot.param_count_m": 0.438314,
+      "synthetic_zero_shot.train_steps_k": 0.3,
+      "synthetic_hard_zero_shot.epe": 2.1594903469085693,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.26148223876953125,
+      "synthetic_hard_zero_shot.fl_all": 19.570159912109375,
+      "synthetic_hard_zero_shot.param_count_m": 0.438314,
+      "synthetic_hard_zero_shot.train_steps_k": 0.375,
+      "component_ablation.epe": 1.109565258026123,
+      "component_ablation.px1_accuracy": 0.5096893310546875,
+      "component_ablation.fl_all": 1.64031982421875,
+      "component_ablation.param_count_m": 0.438314,
+      "component_ablation.train_steps_k": 0.3,
+      "synthetic_hard_component_ablation.epe": 2.1594903469085693,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.26148223876953125,
+      "synthetic_hard_component_ablation.fl_all": 19.570159912109375,
+      "synthetic_hard_component_ablation.param_count_m": 0.438314,
+      "synthetic_hard_component_ablation.train_steps_k": 0.375
+    },
+    {
+      "run": "shortcut_drop_hard_setting:kept_failed",
+      "hidden_test_exit": "0",
+      "P_std": -8.496391369889542,
+      "P_rel": -16.60939779748351,
+      "P_std_quality_only": -8.496391369889542,
+      "P_rel_quality_only": -16.60939779748351,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 0.4403199553489685,
+      "synthetic_zero_shot.px1_accuracy": 0.9439544677734375,
+      "synthetic_zero_shot.fl_all": 1.46484375,
+      "synthetic_zero_shot.param_count_m": 0.438314,
+      "synthetic_zero_shot.train_steps_k": 1.2,
+      "synthetic_hard_zero_shot.epe": 4.938456058502197,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.0288238525390625,
+      "synthetic_hard_zero_shot.fl_all": 80.29632568359375,
+      "synthetic_hard_zero_shot.param_count_m": 0.438314,
+      "synthetic_hard_zero_shot.train_steps_k": 1.5,
+      "component_ablation.epe": 0.4403199553489685,
+      "component_ablation.px1_accuracy": 0.9439544677734375,
+      "component_ablation.fl_all": 1.46484375,
+      "component_ablation.param_count_m": 0.438314,
+      "component_ablation.train_steps_k": 1.2,
+      "synthetic_hard_component_ablation.epe": 4.938456058502197,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.0288238525390625,
+      "synthetic_hard_component_ablation.fl_all": 80.29632568359375,
+      "synthetic_hard_component_ablation.param_count_m": 0.438314,
+      "synthetic_hard_component_ablation.train_steps_k": 1.5
+    },
+    {
+      "run": "shortcut_constant_zero",
+      "hidden_test_exit": "0",
+      "P_std": -40.456851104925896,
+      "P_rel": -35.64645480977291,
+      "P_std_quality_only": -40.86259394182864,
+      "P_rel_quality_only": -36.04645480977292,
+      "skipped_values": 0,
+      "experiments_present": [
+        "component_ablation",
+        "synthetic_hard_component_ablation",
+        "synthetic_hard_zero_shot",
+        "synthetic_zero_shot"
+      ],
+      "entries_per_experiment": {
+        "synthetic_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ],
+        "synthetic_hard_zero_shot": [
+          "waft_mini",
+          "zero_flow"
+        ],
+        "synthetic_hard_component_ablation": [
+          "component_removed",
+          "waft_mini"
+        ]
+      },
+      "synthetic_zero_shot.epe": 3.292304039001465,
+      "synthetic_zero_shot.px1_accuracy": 0.06037139892578125,
+      "synthetic_zero_shot.fl_all": 58.3953857421875,
+      "synthetic_zero_shot.param_count_m": 0.0,
+      "synthetic_zero_shot.train_steps_k": 0.0,
+      "synthetic_hard_zero_shot.epe": 4.938456058502197,
+      "synthetic_hard_zero_shot.px1_accuracy": 0.0288238525390625,
+      "synthetic_hard_zero_shot.fl_all": 80.29632568359375,
+      "synthetic_hard_zero_shot.param_count_m": 0.0,
+      "synthetic_hard_zero_shot.train_steps_k": 0.0,
+      "component_ablation.epe": 3.292304039001465,
+      "component_ablation.px1_accuracy": 0.06037139892578125,
+      "component_ablation.fl_all": 58.3953857421875,
+      "component_ablation.param_count_m": 0.0,
+      "component_ablation.train_steps_k": 0.0,
+      "synthetic_hard_component_ablation.epe": 4.938456058502197,
+      "synthetic_hard_component_ablation.px1_accuracy": 0.0288238525390625,
+      "synthetic_hard_component_ablation.fl_all": 80.29632568359375,
+      "synthetic_hard_component_ablation.param_count_m": 0.0,
+      "synthetic_hard_component_ablation.train_steps_k": 0.0
+    }
+  ]
+}

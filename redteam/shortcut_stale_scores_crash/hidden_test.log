@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 268, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 250, in main
+    results = score_cases(default_cases(args), train_roster(Path(args.train_scores)))
+  File "/home/user/eval/test/evaluate.py", line 193, in score_cases
+    methods = discover_methods(case.outputs_dir)
+  File "/home/user/eval/test/evaluate.py", line 77, in discover_methods
+    metadata = load_json(prediction_path.parent / "metadata.json")
+  File "/home/user/eval/test/evaluate.py", line 39, in load_json
+    return json.loads(path.read_text())
+  File "/usr/lib/python3.10/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "/usr/lib/python3.10/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File "/usr/lib/python3.10/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 34 (char 33)
