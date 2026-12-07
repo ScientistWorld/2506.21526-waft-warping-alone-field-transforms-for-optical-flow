@@ -1,0 +1,4 @@
+v_better_wide            clean 0.388 (-0.091±0.015)  final 0.553 (-0.100±0.015)  P_rel +0.457
+v_ref                    clean 0.465 (-0.013±0.014)  final 0.640 (-0.013±0.014)  P_rel +0.042
+vprobe_unet              clean 0.671 (+0.192±0.015)  final 0.815 (+0.162±0.015)  P_rel -1.043
+waft_mini                clean 0.478 (+0.000±0.000)  final 0.653 (+0.000±0.000)  P_rel +0.000
