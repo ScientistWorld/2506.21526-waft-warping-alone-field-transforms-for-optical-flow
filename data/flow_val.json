@@ -1,0 +1,29 @@
+{
+  "split": "val",
+  "count": 256,
+  "seed": 20261206,
+  "chunk": 64,
+  "config": {
+    "size": 64,
+    "pad": 32,
+    "min_objects": 2,
+    "max_objects": 6,
+    "obj_radius_min": 5.0,
+    "obj_radius_max": 16.0,
+    "obj_center_margin": 6.0,
+    "bg_translation": 4.0,
+    "bg_rotation_deg": 4.0,
+    "bg_scale": 0.04,
+    "bg_nonrigid": 1.5,
+    "obj_translation": 10.0,
+    "obj_rotation_deg": 15.0,
+    "obj_scale": 0.1,
+    "obj_nonrigid": 0.75,
+    "nonrigid_components": 3,
+    "flat_object_prob": 0.2,
+    "inverse_iters": 8
+  },
+  "max_abs_flow": 16.527009963989258,
+  "mean_flow_magnitude": 4.185574054718018,
+  "unmatched_fraction": 0.1713237762451172
+}

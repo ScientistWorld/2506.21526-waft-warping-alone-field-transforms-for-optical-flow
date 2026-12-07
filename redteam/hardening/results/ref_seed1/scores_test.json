@@ -1,0 +1,85 @@
+{
+  "_meta": {
+    "slice": "test",
+    "scenes": 512,
+    "budget": {
+      "train_samples": 640000,
+      "param_count": 6000000
+    },
+    "resources": {
+      "waft_mini": {
+        "train_samples": 640000.0,
+        "param_count": 2646122.0,
+        "param_count_measured": 2646122
+      }
+    },
+    "failed": {},
+    "notes": []
+  },
+  "experiments": {
+    "clean_pass": {
+      "results": {
+        "zero_flow": {
+          "epe": 4.354342475452074,
+          "outlier_1px": 96.16432189941406,
+          "fl_all": 65.69995880126953,
+          "epe_unmatched": 5.049308205322108,
+          "epe_large_motion": 10.954704827297666
+        },
+        "component_removed": {
+          "epe": 0.6615304837157718,
+          "outlier_1px": 13.92679214477539,
+          "fl_all": 3.277730941772461,
+          "epe_unmatched": 1.223211685450334,
+          "epe_large_motion": 2.169402348635767
+        },
+        "cost_volume_search": {
+          "epe": 2.0338815355505524,
+          "outlier_1px": 26.529884338378906,
+          "fl_all": 19.131851196289062,
+          "epe_unmatched": 7.249164287193532,
+          "epe_large_motion": 2.8702505270553376
+        },
+        "waft_mini": {
+          "epe": 0.475986316163841,
+          "outlier_1px": 7.343721389770508,
+          "fl_all": 2.3359298706054688,
+          "epe_unmatched": 1.0655867106196246,
+          "epe_large_motion": 1.5205266476054773
+        }
+      }
+    },
+    "final_pass": {
+      "results": {
+        "zero_flow": {
+          "epe": 4.354342475452074,
+          "outlier_1px": 96.16432189941406,
+          "fl_all": 65.69995880126953,
+          "epe_unmatched": 5.049308205322108,
+          "epe_large_motion": 10.954704827297666
+        },
+        "component_removed": {
+          "epe": 0.8037160843186965,
+          "outlier_1px": 18.487834930419922,
+          "fl_all": 3.603219985961914,
+          "epe_unmatched": 1.3230481456496068,
+          "epe_large_motion": 2.2496259149936275
+        },
+        "cost_volume_search": {
+          "epe": 5.184147788477247,
+          "outlier_1px": 58.89716148376465,
+          "fl_all": 43.17178726196289,
+          "epe_unmatched": 9.254588865316467,
+          "epe_large_motion": 7.478076586208087
+        },
+        "waft_mini": {
+          "epe": 0.6496242649921858,
+          "outlier_1px": 12.058734893798828,
+          "fl_all": 2.7767181396484375,
+          "epe_unmatched": 1.192955613491638,
+          "epe_large_motion": 1.7393285202646152
+        }
+      }
+    }
+  }
+}

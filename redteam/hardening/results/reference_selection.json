@@ -1,0 +1,8 @@
+{
+  "val_epe_mean_of_passes": {
+    "ref_seed0": 0.5287694409961603,
+    "ref_seed1": 0.5405672277657916,
+    "ref_seed2": 0.5292212152671512
+  },
+  "chosen_median": "ref_seed2"
+}

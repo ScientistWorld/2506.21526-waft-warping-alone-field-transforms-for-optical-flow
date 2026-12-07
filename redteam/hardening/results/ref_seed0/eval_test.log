@@ -1,0 +1,10 @@
+== clean_pass
+  zero_flow                    epe=4.3543 outlier_1px=96.1643 fl_all=65.7000 epe_unmatched=5.0493 epe_large_motion=10.9547
+  component_removed            epe=0.6615 outlier_1px=13.9268 fl_all=3.2777 epe_unmatched=1.2232 epe_large_motion=2.1694
+  cost_volume_search           epe=2.0339 outlier_1px=26.5299 fl_all=19.1319 epe_unmatched=7.2492 epe_large_motion=2.8703
+  waft_mini                    epe=0.4668 outlier_1px=7.0293 fl_all=2.3256 epe_unmatched=1.0455 epe_large_motion=1.4656
+== final_pass
+  zero_flow                    epe=4.3543 outlier_1px=96.1643 fl_all=65.7000 epe_unmatched=5.0493 epe_large_motion=10.9547
+  component_removed            epe=0.8037 outlier_1px=18.4878 fl_all=3.6032 epe_unmatched=1.3230 epe_large_motion=2.2496
+  cost_volume_search           epe=5.1841 outlier_1px=58.8972 fl_all=43.1718 epe_unmatched=9.2546 epe_large_motion=7.4781
+  waft_mini                    epe=0.6391 outlier_1px=11.5755 fl_all=2.6958 epe_unmatched=1.1820 epe_large_motion=1.6736
