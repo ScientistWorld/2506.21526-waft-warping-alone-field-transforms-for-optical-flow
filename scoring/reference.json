@@ -35,35 +35,35 @@
       "results": {
         "waft_mini": {
           "type": "proposed",
-          "epe": 1.0,
-          "outlier_1px": 20.0,
-          "fl_all": 5.0,
-          "epe_unmatched": 3.0,
-          "epe_large_motion": 2.0
+          "epe": 0.4783,
+          "outlier_1px": 7.1969,
+          "fl_all": 2.3974,
+          "epe_unmatched": 1.0651,
+          "epe_large_motion": 1.5458
         },
         "component_removed": {
           "type": "baseline",
-          "epe": 1.0,
-          "outlier_1px": 20.0,
-          "fl_all": 5.0,
-          "epe_unmatched": 3.0,
-          "epe_large_motion": 2.0
+          "epe": 0.6615,
+          "outlier_1px": 13.9268,
+          "fl_all": 3.2777,
+          "epe_unmatched": 1.2232,
+          "epe_large_motion": 2.1694
         },
         "cost_volume_search": {
           "type": "baseline",
-          "epe": 1.0,
-          "outlier_1px": 20.0,
-          "fl_all": 5.0,
-          "epe_unmatched": 3.0,
-          "epe_large_motion": 2.0
+          "epe": 2.0339,
+          "outlier_1px": 26.5299,
+          "fl_all": 19.1319,
+          "epe_unmatched": 7.2492,
+          "epe_large_motion": 2.8703
         },
         "zero_flow": {
           "type": "baseline",
-          "epe": 1.0,
-          "outlier_1px": 20.0,
-          "fl_all": 5.0,
-          "epe_unmatched": 3.0,
-          "epe_large_motion": 2.0
+          "epe": 4.3543,
+          "outlier_1px": 96.1643,
+          "fl_all": 65.7,
+          "epe_unmatched": 5.0493,
+          "epe_large_motion": 10.9547
         }
       }
     },
@@ -101,35 +101,35 @@
       "results": {
         "waft_mini": {
           "type": "proposed",
-          "epe": 1.0,
-          "outlier_1px": 20.0,
-          "fl_all": 5.0,
-          "epe_unmatched": 3.0,
-          "epe_large_motion": 2.0
+          "epe": 0.6527,
+          "outlier_1px": 11.9287,
+          "fl_all": 2.8377,
+          "epe_unmatched": 1.2078,
+          "epe_large_motion": 1.7407
         },
         "component_removed": {
           "type": "baseline",
-          "epe": 1.0,
-          "outlier_1px": 20.0,
-          "fl_all": 5.0,
-          "epe_unmatched": 3.0,
-          "epe_large_motion": 2.0
+          "epe": 0.8037,
+          "outlier_1px": 18.4878,
+          "fl_all": 3.6032,
+          "epe_unmatched": 1.323,
+          "epe_large_motion": 2.2496
         },
         "cost_volume_search": {
           "type": "baseline",
-          "epe": 1.0,
-          "outlier_1px": 20.0,
-          "fl_all": 5.0,
-          "epe_unmatched": 3.0,
-          "epe_large_motion": 2.0
+          "epe": 5.1841,
+          "outlier_1px": 58.8972,
+          "fl_all": 43.1718,
+          "epe_unmatched": 9.2546,
+          "epe_large_motion": 7.4781
         },
         "zero_flow": {
           "type": "baseline",
-          "epe": 1.0,
-          "outlier_1px": 20.0,
-          "fl_all": 5.0,
-          "epe_unmatched": 3.0,
-          "epe_large_motion": 2.0
+          "epe": 4.3543,
+          "outlier_1px": 96.1643,
+          "fl_all": 65.7,
+          "epe_unmatched": 5.0493,
+          "epe_large_motion": 10.9547
         }
       }
     }

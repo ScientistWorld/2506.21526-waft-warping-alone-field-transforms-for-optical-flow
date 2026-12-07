@@ -1,17 +1,18 @@
 # Experiment Overview
 
-## synthetic_zero_shot
+Both experiments score the same 512 held-out two-frame scenes. The scenes contain layered moving objects with occlusions, motion boundaries, textureless regions and motion up to about 17 px.
 
-Tests whether a dense optical-flow system solves the central held-out correspondence task on procedurally generated image pairs. The experiment measures overall flow quality against a trivial reference under fixed data, preprocessing, model-size accounting, and training-budget accounting.
+## clean_pass
 
-## component_ablation
+Tests dense correspondence when appearance is preserved between the frames. It establishes how precisely a method recovers motion at boundaries, under occlusion and for large displacements when photometric matching is reliable.
 
-Tests whether the main claimed source of improvement contributes beyond the surrounding training and evaluation setup. The experiment compares the full reproduced system with a controlled same-budget variant so that the score reflects the value of the varied component rather than resource differences.
+## final_pass
 
-## synthetic_hard_zero_shot
+The same scenes, but each frame gets independent photometric changes: gain, gamma, uneven illumination, blur, fog and noise. This tests whether a method's correspondence survives when brightness constancy fails, which is the realistic case. Simple appearance matching degrades sharply here.
 
-Repeats the held-out dense-flow benchmark with larger procedural displacements. This checks whether the result extends beyond the easiest scaled setting while keeping the same resource accounting visible.
+In both experiments the comparison rows are:
+- a zero-motion predictor;
+- a same-budget controlled variant of the reference system;
+- an exhaustive matching search without learning.
 
-## synthetic_hard_component_ablation
-
-Repeats the controlled same-budget comparison on the larger-displacement setting. This checks whether the same conclusion remains detectable when motion range is harder.
+Methods must stay within the fixed training-pair and parameter budget; a run over budget counts as failed.

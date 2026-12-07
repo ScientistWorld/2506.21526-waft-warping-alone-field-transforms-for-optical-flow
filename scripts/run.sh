@@ -1,4 +1,6 @@
 #!/bin/bash
+# Reproduce the reference end to end (see scripts/reproduce.sh), then validate.
 set -euo pipefail
 cd /home/user
-bash redteam/hardening/run_hardening.sh
+bash scripts/reproduce.sh
+python validate.py --post-design

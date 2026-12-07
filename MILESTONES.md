@@ -47,5 +47,23 @@
 - `python validate.py` and `python validate.py --compare` both pass with import separation, artifact-driven evaluation, train/test independence, and shared-path checks all OK.
 - Final wrap-up documentation was completed for targets, experiment descriptions, scientist constraints, research direction, progress, and verification.
 
+### [2026-12-07 02:30] - core_claim_plus (hardening, iteration 11)
+- Rebuilt the benchmark after the redteam audit (see `HARDENING.md`).
+  - Data: layered procedural scenes with occlusions and clean / final renderings.
+  - Hidden test: 512 scenes from a secret seed, labels only in `eval/test/`.
+  - Evaluators: fixed baseline rows, worst values for failed runs, measured pass/fail resource budget.
+- Compact WAFT now follows the official WAFT-a2 code and training recipe (2.65M params, 20k steps x batch 32). The reference is the median of 3 seeds.
+- Hidden test EPE (clean / final):
+
+  | row | clean | final |
+  |---|---|---|
+  | reference | 0.478 | 0.653 |
+  | same-budget no-warp ablation | 0.662 | 0.804 |
+  | brute-force cost volume | 2.034 | 5.184 |
+  | zero flow | 4.354 | 4.354 |
+
+- A wider model within the budget beats the reference by 0.10 EPE, against a seed std of 0.006.
+- Every shortcut fails or ties.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

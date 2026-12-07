@@ -2,22 +2,30 @@
 
 ## Research Problem
 
-This benchmark studies compact dense optical-flow estimation. The central question is how to improve pixel-level correspondence accuracy between two frames while preserving practical memory and training-resource budgets.
+This benchmark studies dense optical flow under a fixed learning budget. How can a model recover per-pixel motion accurately in the hard regions? Those are:
+- motion boundaries,
+- occlusions,
+- large displacements,
+- textureless surfaces,
+- frames whose appearance changes.
 
 ## Core Contribution Area
 
-Future work should remain focused on resource-efficient dense correspondence and iterative flow refinement. The goal is to improve how a compact model represents, updates, and regularizes a dense motion field under the fixed benchmark constraints, rather than to win by scaling data, model size, or compute.
+Improve how a model finds correspondences between the frames and refines a dense motion field, so that accuracy rises on both renderings within the fixed training-pair and parameter budget.
 
 ## Approach Scope
 
-In-scope changes include alternative feature representations, update rules, regularizers, curricula, uncertainty handling, augmentation policies, and optimization schedules, provided the submission still produces dense optical-flow predictions under the same data and resource budgets.
+In scope:
+- feature representations and how correspondence is looked up or matched;
+- iterative or direct update schemes;
+- losses, uncertainty modelling, regularisers and occlusion handling;
+- training curricula, augmentation and optimisation schedules;
+- how the model's capacity is spent within the parameter cap.
 
 ## Out of Bounds
 
-The following do not count as comparable improvements:
-
-- using external labeled optical-flow data or validation labels for training;
-- increasing model size, training steps, resolution, or ensemble count without reporting the result as non-comparable;
-- changing the task to sparse matching, segmentation, classification, or frame synthesis;
-- hardcoding the procedural generator, validation targets, or evaluation statistics;
-- replacing the benchmark evaluator or changing the scored output format.
+- exceeding the training-pair or parameter budget, or misreporting either;
+- training, adapting or tuning on the test images, or reconstructing their scene parameters with the generator;
+- external flow datasets, pretrained flow models or labels;
+- editing `eval/`, the stored comparison rows, or the scored output format;
+- changing the task (sparse matching, segmentation, frame synthesis).

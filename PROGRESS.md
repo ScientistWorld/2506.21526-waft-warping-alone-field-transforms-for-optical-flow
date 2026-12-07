@@ -1,3 +1,5 @@
+> **Superseded (iteration 11):** this file describes the earlier benchmark (`data/synthetic_flow.py`, odd-index test slice, scored resource metrics). The current benchmark, evaluators and results are described in `HARDENING.md`, `briefing/` and `scoring/`.
+
 # Progress
 
 ## What Works

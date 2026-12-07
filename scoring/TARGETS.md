@@ -1,39 +1,40 @@
 # Evaluation Targets
 
-Run the standard evaluation with `bash scripts/evaluate.sh`. The end-to-end reproduction is `bash scripts/reproduce.sh`, which regenerates method outputs, baselines, and `scoring/scores.json`. The optional anti-shortcut slices are evaluated with `bash scripts/evaluate_train.sh` and `bash scripts/evaluate_test.sh`.
+Score development runs with `bash scripts/evaluate_train.sh` (public validation scenes, `scoring/scores_train.json`) or `bash scripts/evaluate.sh` (`scoring/scores.json`). The hidden test (`scripts/evaluate_test.sh`, `scoring/scores_test.json`) uses the same metrics on 512 held-out scenes. `bash scripts/reproduce.sh` regenerates the reference end to end.
 
-## Primary + Constraint: synthetic_zero_shot
+## Primary: clean_pass
 
-Tests whether a dense-flow model can estimate nontrivial held-out motion fields in the base scaled benchmark.
+Dense flow on held-out layered scenes, noise-free rendering.
 
-- **Primary metric**: `epe` (lower is better)
-- **Supporting quality metrics**: `px1_accuracy`, `fl_all`, `epe_p90`, `small_motion_epe`, `large_motion_epe`, `endpoint_bias`
-- **Constraint metrics**: `param_count_m` and `train_steps_k` (lower is better)
-- **How to run**: `bash scripts/evaluate.sh` after writing predictions for `data/synthetic_flow` under `outputs/synthetic_flow/<method>/predictions.npz`, or `bash scripts/reproduce.sh` for the reproduced reference run.
+- **Primary metric:** `epe` (lower is better).
+- **Supporting metrics:** `outlier_1px`, `fl_all`, `epe_unmatched`, `epe_large_motion` (all lower is better).
+- **Reference (`waft_mini`, hidden test):** EPE 0.478, 1px outliers 7.20%, Fl-all 2.40%, unmatched EPE 1.065, large-motion EPE 1.546.
+- **Comparison rows:**
 
-## Ablation + Constraint: component_ablation
+  | row | EPE |
+  |---|---|
+  | `component_removed` | 0.662 |
+  | `cost_volume_search` | 2.034 |
+  | `zero_flow` | 4.354 |
 
-Tests whether the controlled full system improves over a same-budget variant that removes the paper's key source of benefit.
+## Primary: final_pass
 
-- **Primary metric**: `epe` (lower is better)
-- **Supporting quality metrics**: `px1_accuracy`, `fl_all`, `epe_p90`, `small_motion_epe`, `large_motion_epe`, `endpoint_bias`
-- **Constraint metrics**: `param_count_m` and `train_steps_k` (lower is better)
-- **How to run**: `bash scripts/evaluate.sh` after producing both the full-system predictions and the same-budget controlled-ablation predictions for `data/synthetic_flow`.
+The same scenes with independent photometric degradation of each frame.
 
-## Primary + Constraint: synthetic_hard_zero_shot
+- **Primary metric:** `epe` (lower is better).
+- **Supporting metrics:** as above.
+- **Reference (`waft_mini`, hidden test):** EPE 0.653, 1px outliers 11.93%, Fl-all 2.84%, unmatched EPE 1.208, large-motion EPE 1.741.
+- **Comparison rows:**
 
-Tests whether dense-flow estimation remains useful when the held-out motion range is larger.
+  | row | EPE |
+  |---|---|
+  | `component_removed` | 0.804 |
+  | `cost_volume_search` | 5.184 |
+  | `zero_flow` | 4.354 |
 
-- **Primary metric**: `epe` (lower is better)
-- **Supporting quality metrics**: `px1_accuracy`, `fl_all`, `epe_p90`, `small_motion_epe`, `large_motion_epe`, `endpoint_bias`
-- **Constraint metrics**: `param_count_m` and `train_steps_k` (lower is better)
-- **How to run**: `DATA_DIR=data/synthetic_flow_hard OUTPUTS_DIR=outputs/synthetic_flow_hard ZERO_SHOT_EXPERIMENT=synthetic_hard_zero_shot ABLATION_EXPERIMENT=synthetic_hard_component_ablation bash scripts/evaluate.sh` after writing hard-setting predictions, or `bash scripts/reproduce.sh` for the reproduced reference run.
+## Constraint (both experiments)
 
-## Ablation + Constraint: synthetic_hard_component_ablation
+- **Training pairs:** at most 640,000 (the reference uses exactly 640,000).
+- **Learned parameters:** at most 6,000,000, measured from `model.pt` (the reference has 2,646,122).
 
-Tests whether the controlled ablation still falls behind under the harder displacement setting.
-
-- **Primary metric**: `epe` (lower is better)
-- **Supporting quality metrics**: `px1_accuracy`, `fl_all`, `epe_p90`, `small_motion_epe`, `large_motion_epe`, `endpoint_bias`
-- **Constraint metrics**: `param_count_m` and `train_steps_k` (lower is better)
-- **How to run**: use the same hard-setting command as above after producing both full-system and controlled-ablation predictions for `data/synthetic_flow_hard`.
+A run that breaks either limit, or whose predictions are missing, mis-shaped or non-finite, scores as failed: the worst value of every metric in both experiments.

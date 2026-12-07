@@ -13,5 +13,7 @@ The paper studies dense optical-flow estimation between two video frames. It cha
 
 - WAFT-Twins-a2 reports 1.02 Sintel Clean EPE and 3.53 KITTI Fl-all on public benchmark settings.
 - WAFT-Twins-a2 reports 2.98 KITTI train EPE and 9.9 Fl-all in zero-shot evaluation.
-- The ablation table reports a large degradation when refinement is run without feature warping.
-- This compact reproduction reaches `core_claim_plus`: the WAFT-style method beats zero-flow and a same-capacity no-warp ablation on two deterministic dense-flow settings.
+- The ablation table reports a large degradation when refinement is run without feature warping (Sintel clean EPE 1.18 vs 2.04).
+- This gym's compact reproduction (`core_claim_plus`):
+  - It is trained on 64x64 layered procedural scenes with occlusions. On 512 held-out scenes it reaches EPE 0.478 on the clean pass and 0.653 on the final pass.
+  - The same model with warping removed scores 0.662 and 0.804 at an identical budget. An exhaustive cost-volume search without learning scores 2.034 and 5.184.
