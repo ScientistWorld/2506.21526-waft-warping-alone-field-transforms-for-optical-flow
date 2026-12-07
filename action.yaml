@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening job: smoke test, layered-scene data + hidden test set, 3 reference seeds, no-warp ablation, brute-force cost volume, better/weaker variants, reference selection, baseline rows, score files, shortcut scenarios, summary, validate."
+notes: "Gym rebuilt and hardened: layered occlusion scenes, secret-seed hidden test (labels only in eval/test), fixed baseline rows, worst-on-failure, measured pass/fail budget. Reference median-of-3 EPE 0.478/0.653 (clean/final) vs no-warp 0.662/0.804 and brute force 2.03/5.18; wider in-budget model beats the reference by 0.10 EPE (seed std 0.006); every shortcut fails or ties. See HARDENING.md."
